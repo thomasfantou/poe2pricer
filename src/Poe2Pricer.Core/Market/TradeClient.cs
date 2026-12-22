@@ -28,6 +28,10 @@ public sealed class TradeClient : ITradePrices, IDisposable
     // only on a click).
     public static readonly TimeSpan Down = TimeSpan.FromSeconds(60), DownMax = TimeSpan.FromMinutes(10);
 
+    // All requests together, whatever the site states for each kind (RequestBudget).
+    public const int TotalMax = 25;
+    public static readonly TimeSpan TotalPeriod = TimeSpan.FromMinutes(5);
+
     // Fetched together: the site takes up to ten ids per fetch.
     public const int Listings = 10;
 
@@ -48,6 +52,7 @@ public sealed class TradeClient : ITradePrices, IDisposable
     private readonly Func<PriceBook?> rates;
     private readonly Action<string> log;
     private readonly RateLimit search = new(), fetch = new();
+    private readonly RequestBudget budget = new(TotalMax, TotalPeriod);
     private readonly Dictionary<string, (DateTimeOffset At, TradeAnswer Answer)> cache = [];
     private readonly SemaphoreSlim one = new(1, 1);
     private int failures;
@@ -151,16 +156,28 @@ public sealed class TradeClient : ITradePrices, IDisposable
             log("trade: no rates yet (poe.ninja not loaded), not asked");
             return (new(null, NotAsked.NoRates), 0, true);
         }
+        // Room for the whole question (the search, the fetch, once the currency list), before its
+        // first request: a search whose prices cannot be fetched is a request wasted.
+        var totalWait = budget.Wait(clock.GetUtcNow(), currencies is null ? 3 : 2);
+        if (totalWait > MaxWait)
+        {
+            log($"trade: limit of all requests, not asked (free in {totalWait.TotalSeconds:0} s)");
+            return (new(null, NotAsked.Limit, totalWait), 0, true);
+        }
+        if (totalWait > TimeSpan.Zero)
+            await Task.Delay(totalWait, clock, token);
         if (await search.WaitAsync(clock, MaxWait, token) is { } searchWait)
         {
             log($"trade: search limit, not asked (free in {searchWait.TotalSeconds:0} s)");
             return (new(null, NotAsked.Limit, searchWait), 0, true);
         }
+        budget.Sent(clock.GetUtcNow());
         using var searched = await client.PostAsJsonAsync($"/api/trade2/search/poe2/{Uri.EscapeDataString(league)}", query, token);
         search.Learn(searched.Headers, clock);
         if (searched.StatusCode == HttpStatusCode.TooManyRequests)
         {
             log("trade: too many requests (search)");
+            budget.Refused(clock.GetUtcNow(), search.Blocked(clock));
             return (new(null, NotAsked.Refused, search.Blocked(clock)), 0, true);
         }
         searched.EnsureSuccessStatusCode();
@@ -176,11 +193,13 @@ public sealed class TradeClient : ITradePrices, IDisposable
             log($"trade: fetch limit, not asked (free in {fetchWait.TotalSeconds:0} s)");
             return (new(null, NotAsked.Limit, fetchWait), total, true);
         }
+        budget.Sent(clock.GetUtcNow());
         using var fetched = await client.GetAsync($"/api/trade2/fetch/{string.Join(",", ids)}?query={Uri.EscapeDataString(id)}&realm=poe2", token);
         fetch.Learn(fetched.Headers, clock);
         if (fetched.StatusCode == HttpStatusCode.TooManyRequests)
         {
             log("trade: too many requests (fetch)");
+            budget.Refused(clock.GetUtcNow(), fetch.Blocked(clock));
             return (new(null, NotAsked.Refused, fetch.Blocked(clock)), total, true);
         }
         fetched.EnsureSuccessStatusCode();
@@ -245,7 +264,10 @@ public sealed class TradeClient : ITradePrices, IDisposable
         var found = new Dictionary<string, string>();
         try
         {
+            budget.Sent(clock.GetUtcNow());
             using var answer = await client.GetAsync("/api/trade2/data/static", token);
+            if (answer.StatusCode == HttpStatusCode.TooManyRequests)
+                budget.Refused(clock.GetUtcNow(), answer.Headers.RetryAfter?.Delta ?? TimeSpan.FromSeconds(10));
             answer.EnsureSuccessStatusCode();
             var data = await answer.Content.ReadFromJsonAsync<JsonObject>(token);
             foreach (var group in data?["result"]?.AsArray() ?? [])

@@ -50,7 +50,12 @@ ROLLED_BEFORE = {"map_expedition_num_frozen_bosses_+": 2, "map_number_of_additio
 # heutige Tablets führt (Probe 20.10.2026, Liga Forbidden Rites: Delirium Tablet mit
 # stat_3226351972 10.000 Angebote, mit stat_1174954559 keines; der alte Mod
 # TowerDeliriumFogDissipationDelay ist ohne Gewicht).
-PREFERRED = {"map_affliction_secondary_wave_delay_seconds_+": "explicit.stat_3226351972"}
+# Gold ebenso (22.12.2026, Liga Conquerors of Wraeclast: stat_1133965702 ohne ein Angebot, 96
+# Tablets der Seite mit stat_1276056105).
+PREFERRED = {
+    "map_affliction_secondary_wave_delay_seconds_+": "explicit.stat_3226351972",
+    "map_extra_gold_piles_chance_%": "explicit.stat_1276056105",
+}
 IMPLICIT = 3
 ITEM_CLASS = "TowerAugmentation"
 TAG_PREFIX = "tower_augment_"
