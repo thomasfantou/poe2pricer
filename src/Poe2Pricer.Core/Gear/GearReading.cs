@@ -181,7 +181,8 @@ public sealed partial record GearReading(GearRow[] Rows, bool Corrupted, bool Un
             for (int i = 0; i < read.Length; i++)
                 if (read[i].Length > 0 && !Whole(read[i]) && number is not null)
                     read[i] = Filled(read[i], tooltip, middle, popup, number);
-            var all = read.SelectMany(w => w).ToArray();
+            // From the readings that have all of the row, if there is one: the mark goes around it.
+            var all = read.Where(Whole).DefaultIfEmpty(read.SelectMany(w => w).ToArray()).SelectMany(w => w).ToArray();
             int x = all.Min(w => w.Box.Left), top = all.Min(w => w.Box.Top);
             return new Row(row.Average(p => p.Y), new(x - tooltip.X, top - tooltip.Y, all.Max(w => w.Box.Right) - x, all.Max(w => w.Box.Bottom) - top),
                 read.Select(w => Whole(w) ? Text(w) : "").ToArray(), read.Select(Text).MaxBy(t => t.Length)!, read.Any(Middled), read.Any(w => Below.Any(b => Near(GearMods.KeyOf(Text(w)), b))));

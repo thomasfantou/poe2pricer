@@ -196,23 +196,24 @@ public sealed class LabelLayer : FrameworkElement
         Draw(dc, text, x + 6 + lead + s + 6, cy - text.Height / 2, outline: !l.Light);
     }
 
-    // Beside a line of a waystone's or tablet's tooltip that makes it worth looking at
-    // (Label.Stat): a bar in the colour of its tier just left of the text, as high as the line
-    // (two lines, when the mod is wrapped), and the letter on a plate before it. The tooltip's
-    // text is centred, so there is room; at the picture's edge the mark stays in the picture.
+    // Around a line of a tooltip that makes the item worth looking at (Label.Stat): a border in the
+    // colour of its tier (around two lines, when the mod is wrapped), and the letter on a plate
+    // before it. Rows stand close: the border of one must not reach into the next. The tooltip's
+    // text is centred, so there is room for the letter; at the picture's edge it stays in the picture.
     private static void DrawStat(DrawingContext dc, Label l, string stat)
     {
-        const double gap = 8, bar = 5, letter = 24;
+        const double beside = 7, above = 2, line = 3, letter = 24;
         var b = l.Bounds;
         var brush = Poe2Pricer.Ui.RatingColours.Of(stat.Length > 0 ? stat : "S");
-        double x = Math.Max(stat.Length > 0 ? letter + 2 : 0, b.X - gap - bar);
-        dc.DrawRectangle(Plate, null, new Rect(x - 1, b.Y - 3, bar + 2, b.Height + 6));
-        dc.DrawRectangle(brush, null, new Rect(x, b.Y - 2, bar, b.Height + 4));
+        var border = new Rect(b.X - beside, b.Y - above, b.Width + 2 * beside, b.Height + 2 * above);
+        // A thin dark edge on both sides of the colour, for a bright ground.
+        dc.DrawRoundedRectangle(null, new Pen(Plate, line + 2), border, 4, 4);
+        dc.DrawRoundedRectangle(null, new Pen(brush, line), border, 4, 4);
         if (stat.Length == 0)
             return;
-        double cy = b.Y + b.Height / 2.0;
-        dc.DrawRoundedRectangle(DotPlate, null, new Rect(x - letter - 2, cy - letter / 2, letter, letter), 4, 4);
-        Text(dc, stat, 19, brush, x - 2 - letter / 2, cy);
+        double x = Math.Max(0, border.X - line / 2 - 3 - letter), cy = b.Y + b.Height / 2.0;
+        dc.DrawRoundedRectangle(DotPlate, null, new Rect(x, cy - letter / 2, letter, letter), 4, 4);
+        Text(dc, stat, 19, brush, x + letter / 2, cy);
     }
 
     private static readonly Typeface Regular = new(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);

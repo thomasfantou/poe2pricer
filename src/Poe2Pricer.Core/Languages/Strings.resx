@@ -824,7 +824,7 @@ Details: {1}</value>
     <value>Mark S and A mods at the tooltip</value>
   </data>
   <data name="TipHighlightTiers" xml:space="preserve">
-    <value>At the tooltip of a tablet or waystone: a gold S or a green A beside every mod you put in that tier, and a gold bar beside every total of a waystone that reaches its minimum (tabs Waystones and Tablets, Mod tiers). It is only read off the screen: no request to the trade site, and it works with the live price off. With Alt held, magic and rare gear is marked too (tab Gear).</value>
+    <value>At the tooltip of a tablet or waystone: a gold border with an S or a green one with an A around every mod you put in that tier, and a gold border without a letter around every total of a waystone that reaches its minimum (tabs Waystones and Tablets, Mod tiers). It is only read off the screen: no request to the trade site, and it works with the live price off. With Alt held, magic and rare gear is marked too (tab Gear).</value>
   </data>
   <data name="LiveTradePrice" xml:space="preserve">
     <value>Live price from the trade site</value>
@@ -1015,6 +1015,6 @@ What GGG has said about third-party tools, with the sources, and what that means
     <value>The item type. Each has its own mods and its own tiers.</value>
   </data>
   <data name="TipGear" xml:space="preserve">
-    <value>Hold Alt over a magic or rare item in the inventory: a gold S or a green A stands beside each mod that reaches the tier chosen here, T1 being the best tier in the game. "S from T2" means T2 or better, "–" never. ✗ at the title: read, and nothing on the list. ? : a line could not be read for certain. A corrupted magic item gets no mark. Gear is never priced, and the trade site is never asked for it. A choice counts at once. The marks need "Mark S and A mods at the tooltip" on the Settings tab, and an English game client.</value>
+    <value>Hold Alt over a magic or rare item in the inventory: a gold border with an S or a green one with an A is around each mod that reaches the tier chosen here, T1 being the best tier in the game. "S from T2" means T2 or better, "–" never. ✗ at the title: read, and nothing on the list. ? : a line could not be read for certain. A corrupted magic item gets no mark. Gear is never priced, and the trade site is never asked for it. A choice counts at once. The marks need "Mark S and A mods at the tooltip" on the Settings tab, and an English game client.</value>
   </data>
 </root>

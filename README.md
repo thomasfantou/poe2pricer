@@ -106,16 +106,17 @@ the newest release from github.com.
   it does not count.
   For a waystone it is the totals that count: it is asked for when it reaches a minimum of item
   rarity, monster rarity, monster effectiveness or drop chance, and with those it reaches.
-- **Marks in the tooltip**: a gold S or a green A beside every mod in that tier, a gold bar beside
-  every total of a waystone that reaches its minimum. Read off the screen, without a request, so
-  also with the live price off ("Mark S and A mods at the tooltip" in the settings).
-- **Gear marks**: hold `Alt` over a magic or rare item in the inventory, and a gold S or a green A
-  stands beside each mod worth crafting on, such as T1 or T2 increased Physical Damage on a magic
-  bow. Which mod counts from which tier is a list per item type in the tab **Gear**, apart for
-  magic and rare items; it comes filled in for weapons, amulets, boots, gloves, helmets, body
-  armour and quivers, and every other mod can be added. The tier is told by the range the game
-  prints with `Alt` held. Gear gets no price, and the trade site is never asked for it. English
-  game client only; not for unique items, jewels, flasks and charms.
+- **Marks in the tooltip**: a gold border with an S or a green one with an A around every mod in
+  that tier, a gold border without a letter around every total of a waystone that reaches its
+  minimum. Read off the screen, without a request, so also with the live price off ("Mark S and A
+  mods at the tooltip" in the settings).
+- **Gear marks**: hold `Alt` over a magic or rare item in the inventory, and a gold border with an
+  S or a green one with an A is around each mod worth crafting on, such as T1 or T2 increased
+  Physical Damage on a magic bow. Which mod counts from which tier is a list per item type in the
+  tab **Gear**, apart for magic and rare items; it comes filled in for weapons, amulets, boots,
+  gloves, helmets, body armour and quivers, and every other mod can be added. The tier is told by
+  the range the game prints with `Alt` held. Gear gets no price, and the trade site is never asked
+  for it. English game client only; not for unique items, jewels, flasks and charms.
 - **Only search if a group matches**: a tickbox above the groups of both tabs. The live price is
   then asked only for an item that fits one of the groups (a waystone also by one of its
   values, such as item rarity); any other shows `✗` and costs no request.

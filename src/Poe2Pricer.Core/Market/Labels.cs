@@ -29,8 +29,9 @@ public sealed record Label(
     // is on.
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Frame = null,
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Caption = null,
-    // Stat: a mark left of the tooltip line at Bounds and nothing else, a bar with the letter of
-    // its tier ("S", "A"); "": the bar alone (a waystone's total that reaches its minimum).
+    // Stat: a mark at the tooltip line at Bounds and nothing else, a border around it with the
+    // letter of its tier ("S", "A") before it; "": the border alone (a waystone's total that
+    // reaches its minimum).
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Stat = null
 );
 

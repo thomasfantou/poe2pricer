@@ -13,8 +13,8 @@ a magic bow, T1 on a rare one. The user wants to see that at once, without a tri
 
 ## Goals
 
-- Alt held over a magic or rare piece of gear: a gold S or a green A stands beside each mod worth it,
-  as on tablets.
+- Alt held over a magic or rare piece of gear: a gold border with an S or a green one with an A is
+  around each mod worth it, as on tablets.
 - What counts depends on the item type, the mod, its tier in the game (T1 is best) and on whether the
   item is magic or rare.
 - A list comes with the program. The player can change all of it in the window.
@@ -41,7 +41,7 @@ a magic bow, T1 on a rare one. The user wants to see that at once, without a tri
         TYRANNICAL GEMINI BOW OF THE VAMPIRE        <- title bar; ✗ or ? at its right end
                  BOW: ITEM LEVEL 80
 PREFIX
-   S |  162(155-169)% INCREASED PHYSICAL DAMAGE   T2
+   S [ 162(155-169)% INCREASED PHYSICAL DAMAGE ]  T2
 SUFFIX
         LEECHES 9.85(9-9.9)% OF PHYSICAL ...      T1
 ```

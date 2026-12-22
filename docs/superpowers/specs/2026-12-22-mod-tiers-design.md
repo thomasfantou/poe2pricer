@@ -22,8 +22,9 @@ does both: it says which items are worth a request, and what to ask for.
   mark, no request. A number that was not read counts as reaching the lowest. The value decides only
   whether the mod counts; what is asked for stays the item's own value less the tolerance. The
   totals of a waystone keep their minimums. "an additional …" is read as 1.
-- Beside the lines of the tooltip: the letter and a bar in the colour of the tier, for a waystone's
-  total that reaches its minimum the bar alone (`Settings.HighlightTiers`, on by default). The
+- At the lines of the tooltip: a border in the colour of the tier with the letter before it (first a
+  bar at the left; the user asked for the border on 2026-12-22), for a waystone's total that reaches
+  its minimum the border alone (`Settings.HighlightTiers`, on by default). The
   places come from the text recognition that reads the tooltip anyway
   (`TooltipGameWindow.PlacesOf`), so no request and no live price is needed. The tooltip's text is
   centred: a line whose leading number was not read begins as far left of the middle as it reaches
