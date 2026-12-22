@@ -226,6 +226,7 @@ public static class Program
         }
         ApplyCapture(settings);
         Poe2Pricer.Core.WindowCapture.Log = FileLog.Write;
+        Poe2Pricer.Core.StreamBars.Shared.Log = FileLog.Write;
         screen.CaptureFellBack += reason =>
         {
             // Out of captures at once, on the thread that falls back: the next glance reads the

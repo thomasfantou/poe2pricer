@@ -47,6 +47,7 @@ public static class GameCapture
     // GeForce NOW draws the stream in its main window and names the game in the title ("Path of
     // Exile 2 on GeForce NOW", "GeForce NOW" while nothing is streamed; seen live 22.12.2026).
     // Only while it streams this game is its window the game's.
+    public const string StreamClient = "GeForceNOW";
     public static bool StreamsGame(string title) => title.StartsWith("Path of Exile 2", StringComparison.OrdinalIgnoreCase);
 
     public static nint FindGame()
@@ -56,7 +57,7 @@ public static class GameCapture
             try
             {
                 bool game = p.ProcessName.StartsWith("PathOfExile", StringComparison.OrdinalIgnoreCase)
-                    || (p.ProcessName.Equals("GeForceNOW", StringComparison.OrdinalIgnoreCase) && StreamsGame(p.MainWindowTitle));
+                    || (p.ProcessName.Equals(StreamClient, StringComparison.OrdinalIgnoreCase) && StreamsGame(p.MainWindowTitle));
                 if (game && p.MainWindowHandle != 0)
                     return p.MainWindowHandle;
             }
@@ -152,7 +153,16 @@ public static class GameCapture
         if (window == 0 || !GetClientRect(window, out var rect) || !ClientToScreen(window, ref origin))
             return false;
         (width, height) = (rect.Right - rect.Left, rect.Bottom - rect.Top);
-        return width > 0 && height > 0;
+        if (width <= 0 || height <= 0)
+            return false;
+        if (StreamBars.IsStream(window))
+        {
+            var (left, top) = (origin.X, origin.Y);
+            var bars = StreamBars.Shared.Of(window, width, height, part => Grab(left + part.X, top + part.Y, part.Width, part.Height));
+            (origin.X, origin.Y) = (left + bars.X, top + bars.Y);
+            (width, height) = (width - 2 * bars.X, height - 2 * bars.Y);
+        }
+        return true;
     }
 
     private static (int X, int Y)? Pointer(POINT origin, int width, int height) =>
