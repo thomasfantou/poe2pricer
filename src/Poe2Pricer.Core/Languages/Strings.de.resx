@@ -918,6 +918,9 @@ Was GGG zu Drittprogrammen gesagt hat, mit Quellen, und was das für dieses Prog
   <data name="OverlayRuneChain" xml:space="preserve">
     <value>Runenkette · {0}</value>
   </data>
+  <data name="OverlayTabTotal" xml:space="preserve">
+    <value>Fach</value>
+  </data>
   <data name="ResetChain" xml:space="preserve">
     <value>Runenkette zurücksetzen</value>
   </data>

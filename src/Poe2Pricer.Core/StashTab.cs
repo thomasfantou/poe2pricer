@@ -13,7 +13,10 @@ public sealed record StashTabWindow(string Kind, UiMode Mode, int OffsetX, int O
 // Petition Splinter on the Ritual tab).
 // Covered: a popup (tooltip, "Inspect" box, the help text over the top row) lies on the slot's
 // lower edge, where its label goes.
-public sealed record StashSlot(int Index, string? Name, Box Bounds, bool Present, double Blue, bool Free = false, string? NamedBy = null, string[]? Alternatives = null, bool Covered = false);
+// Count: how many are there, as the game writes it on the slot (StackDigits); null: not told.
+// Around: how bright the tab's ground is just outside the slot, which an item coming or going does
+// not change and a tooltip over it does (Market.StashTotal).
+public sealed record StashSlot(int Index, string? Name, Box Bounds, bool Present, double Blue, bool Free = false, string? NamedBy = null, string[]? Alternatives = null, bool Covered = false, int? Count = null, double Around = 0);
 
 // Special stash tabs (Orbs, Essence, Delirium, Breach, Ritual, Abyss, Expedition): each item
 // has a fixed slot, so the position is the identity — tiered currency shares its art ("II",
@@ -22,7 +25,7 @@ public sealed record StashSlot(int Index, string? Name, Box Bounds, bool Present
 // (…StashTabLayout tables). A slot without a name (none at present) is named by symbol once
 // filled. A tab is recognised by its background art between the slots, not by its name or
 // colour (both chosen by the player) nor by the tab symbol (the keyboard UI shows it only in
-// the tab list, which can be closed). Only unit prices are wanted: no stack numbers read.
+// the tab list, which can be closed).
 public sealed class StashTabReader
 {
     private sealed record Region(int X, int Y, int Width, int Height);
@@ -50,6 +53,7 @@ public sealed class StashTabReader
     // The tab's bare ground of each UI: wooden boards (controller), dark cloth (keyboard).
     private readonly Tile[][] blank;
     private readonly int width, height;
+    private readonly StackDigits counts;
 
     // Keyboard UI: the tab hangs on the picture's left edge, whatever its width. Controller UI:
     // every tab 298 px right and 55 px lower at 16:9; wider than that it keeps its distance to
@@ -92,6 +96,7 @@ public sealed class StashTabReader
     {
         layout = JsonSerializer.Deserialize<Layout>(File.ReadAllText(Path.Combine(uiDirectory, "stash-tabs.json")), JsonFiles.Options)
             ?? throw Texts.Failure(m => new InvalidDataException(m), "StashTabsEmpty");
+        counts = new StackDigits(uiDirectory);
         var a = layout.TemplateArea;
         width = a.Width / Scale;
         height = a.Height / Scale;
@@ -319,7 +324,11 @@ public sealed class StashTabReader
                 cy = (int)Math.Round(s.Y) + window.OffsetY;
             var inner = new Rect(cx - s.W / 2 + Tune.SlotInset, cy - s.H / 2 + Tune.SlotInset, s.W - 2 * Tune.SlotInset, s.H - 2 * Tune.SlotInset);
             var (blue, ground) = RingGround(bgr, inner, red: !s.HiddenEmpty);
-            bool present = blue >= Tune.MinimumBlue && Bright(bgr, inner) >= Tune.MinimumBright;
+            var bounds = new Box(cx - s.W / 2, cy - s.H / 2, s.W, s.H);
+            // The art of some items is as dark as an empty slot (Armourer's Scrap, Arcanist's
+            // Etcher; 22.12.2026), but where a count stands, something is there.
+            int? count = blue >= Tune.MinimumBlue ? counts.Read(bgr, bounds) : null;
+            bool present = blue >= Tune.MinimumBlue && (count is not null || Bright(bgr, inner) >= Tune.MinimumBright);
             // The lower side of the ring, where the label goes, and the ring itself, both without
             // the game's lettering (GameText): at a larger UI Text Size the tier mark's backing
             // reaches into the strip and would count as a popup.
@@ -335,7 +344,7 @@ public sealed class StashTabReader
                 (strips[i], rings[i]) = (double.MaxValue, -1);
             if (present)
                 grounds.Add(ground);
-            slots[i] = new(i, s.Name, new Box(cx - s.W / 2, cy - s.H / 2, s.W, s.H), present, blue, s.Free, s.Name is null ? null : StashIdentifier.ByTable, s.Alternatives);
+            slots[i] = new(i, s.Name, bounds, present, blue, s.Free, s.Name is null ? null : StashIdentifier.ByTable, s.Alternatives, Count: count, Around: Around(bgr, bounds));
         }
         // Covered: where the label goes, a part of it is much darker than the ground of this
         // tab's filled slots. A popup darkens what lies under it; the ground behind every item
@@ -352,6 +361,31 @@ public sealed class StashTabReader
         {
             Covered = slot.Present && (strips[i] < usual || rings[i] >= 0 && rings[i] < usual * Tune.RingCoveredBelow),
         }).ToArray();
+    }
+
+    // Median of the brightest channel in the band AroundFrom to AroundTo px outside a slot: letters
+    // of a tooltip over it are the smaller part and do not count.
+    private const int AroundFrom = 2, AroundTo = 7;
+
+    private static double Around(Mat bgr, Box slot)
+    {
+        var outer = new Rect(slot.X - AroundTo, slot.Y - AroundTo, slot.Width + 2 * AroundTo, slot.Height + 2 * AroundTo).Intersect(new Rect(0, 0, bgr.Width, bgr.Height));
+        var histogram = new int[256];
+        int all = 0;
+        for (int y = outer.Top; y < outer.Bottom; y++)
+        for (int x = outer.Left; x < outer.Right; x++)
+        {
+            if (x >= slot.X - AroundFrom && x < slot.Right + AroundFrom && y >= slot.Y - AroundFrom && y < slot.Bottom + AroundFrom)
+                continue;
+            var p = bgr.At<Vec3b>(y, x);
+            histogram[Math.Max(p.Item0, Math.Max(p.Item1, p.Item2))]++;
+            all++;
+        }
+        int below = 0;
+        for (int v = 0; v < 256; v++)
+            if ((below += histogram[v]) * 2 > all)
+                return v;
+        return 0;
     }
 
     // 95th percentile of max(R, G, B) inside `area`.

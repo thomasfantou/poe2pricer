@@ -56,7 +56,9 @@ the newest release from github.com.
   is read at window heights 1080, 1440 and 2160; a logbook is one expedition, one row). The
   classes are yours to set in the Runes tab.
 - **Special stash tabs** (orbs, essences, breach, delirium, expedition, ritual, abyss, tablets,
-  socketables): a price at every filled slot.
+  socketables): a price at every filled slot, and beside the "Stash" title what everything in the
+  open tab is worth together (`≥`: a stack size could not be read, so at least this much; keyboard
+  and mouse UI, standard text size).
 - **Inventory** (keyboard and mouse): the price of one at every currency, stackable and unique
   item, wherever the game shows the inventory (alone, at a vendor, beside a stash tab; a special
   tab and the inventory have their prices together). Gear, waystones and tablets, and whatever
