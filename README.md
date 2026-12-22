@@ -1,5 +1,19 @@
 # poe2pricer
 
+> **This is a fork** of [saxe78/poe2pricer](https://github.com/saxe78/poe2pricer), taken at
+> version 1.6.1 (commit `50bcf45`) and changed to work with the game streamed through
+> **GeForce NOW**. The original program is by saxe78, under the [MIT License](LICENSE).
+>
+> Added here:
+> - finds the game in the GeForce NOW window and leaves out the black bars around the stream
+> - prices in the inventory, also beside a special stash tab
+> - recognises new items that poe.ninja has a price for and the original does not know
+> - fewer requests to the trade site: mod tiers, "Only search if a group matches", and at most 25
+>   requests in five minutes
+>
+> The [releases](https://github.com/saxe78/poe2pricer/releases) linked below are those of the
+> original and have none of this; for this version, [build it from source](#build-from-source).
+
 Price overlay for Path of Exile 2. It reads the picture of the game window and writes prices
 from poe.ninja next to what it recognises. It presses no keys, clicks nothing and sends nothing
 about you anywhere. What it does request: prices from poe.ninja and the item images they refer
@@ -48,6 +62,9 @@ the newest release from github.com.
   tab and the inventory have their prices together). Gear, waystones and tablets, and whatever
   is not recognised for certain, get no price. Of orbs with three tiers the "II" or "III" on the
   item counts.
+- **New items**: what poe.ninja prices and the program does not know yet is recognised in the
+  inventory and the Ritual window as soon as the prices are loaded, by the picture poe.ninja names.
+  A unique that looks like an ordinary item of its base is left out.
 - **Island Rumours** panel of the Atlas: the community rating of each rumour next to its line,
   with your own ratings and notes on top. The panel shows three rumours at a time and rolls
   them anew when you move an item in the inventory; poe2pricer recognises the island by the sea
@@ -74,6 +91,11 @@ the newest release from github.com.
 - **Tablets**: a tab like the Waystones tab, one profile per kind of tablet (Breach,
   Expedition, Delirium, Ritual, Irradiated, Overseer, Abyss, Temple): uses left at least this
   many, and the kind's mods in groups.
+- **Mod tiers**: a list of every mod in both tabs, each to be put in tier S or A. At a tooltip the
+  trade site is then asked only for an item with one of them at least, and only for those it
+  has; any other shows `✗` and costs no request. Where no mod is in a tier, the groups decide.
+  For a waystone it is the totals that count: it is asked for when it reaches a minimum of item
+  rarity, monster rarity, monster effectiveness or drop chance, and with those it reaches.
 - **Only search if a group matches**: a tickbox above the groups of both tabs. The live price is
   then asked only for an item that fits one of the groups (a waystone also by one of its
   values, such as item rarity); any other shows `✗` and costs no request.
@@ -110,7 +132,7 @@ under 0.2 div, yellow under 1 div, orange from 1 div; the best item of a window 
 | red `!` | A greyed-out omen whose kind the symbol alone does not tell; put the mouse or cursor on it, the program reads its tooltip. |
 | `▲` `▼` | Remnant list: the best reward is scrolled out of view in that direction. |
 | `…` `–` `⏳` | Waystone or tablet tooltip: the trade site is being asked, has no listing, is busy or not reachable. |
-| grey `✗` | Waystone or tablet tooltip: nothing your profile looks for, so the trade site was not asked ("Only search if a group matches"). |
+| grey `✗` | Waystone or tablet tooltip: nothing your profile looks for, so the trade site was not asked (mod tiers, or "Only search if a group matches"). |
 | dot under a rune | Remnant list: the rune the row passes on, in the colour of its class. Gold: good for the loot (more rarity or more rares). Green: more monsters. Red: harder monsters. White: neither. |
 | red `✗` on a rune | Remnant list: the rune chain carries this rune already, choosing the row carries nothing new. Hollow while the link is provisional. |
 | framed tiles at the top | While the remnant list is open, the rune chain of this map: one tile per rune in the order chosen, framed in the class colour, one row per expedition. A thin frame is a provisional link (neither Esc nor the gamepad could be read). A faint row with a green `✓` is an expedition whose explosives are all placed. The mouse on a tile shows its name and effect. |
@@ -293,7 +315,8 @@ here, about 23,000 lines of C#; the files that talk to the network are
   www.pathofexile.com (the trade site, for waystone and tablet prices: a search as a POST
   with the query as JSON — a profile's values or the item's — then a GET for the listings; only
   with the live price switched on in the settings, with `Alt+D`, or on "Refresh price" in the
-  Waystones or Tablets tab, within the limits the site states in its answers, and after a
+  Waystones or Tablets tab, within the limits the site states in its answers, never more than 25
+  requests in five minutes, none at all while the site refuses, and after a
   failure only after a pause; without an account or session). An answer
   is read up to 32 MB, except the update package, which Velopack downloads.
 - It reads two inputs beside the picture, both only to tell a choice from a cancel in the
