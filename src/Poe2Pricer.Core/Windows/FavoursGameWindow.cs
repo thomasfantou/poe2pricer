@@ -13,6 +13,8 @@ namespace Poe2Pricer.Core;
 // reroll button (RerollMark). The look of the cells is no measure of a new roll: frames coming
 // and going around deferred items, greying and the cursor together pass for one, everything
 // would be read again, and a greyed-out omen named by its tooltip would be "!" once more.
+// Where the number cannot be read (a stream too soft for it), the items tell the roll: cells that
+// look like something else only give the reason to read the grid and compare (OtherItems).
 // Where a tooltip lies is guessed from its outline (OccluderDetector) only at the first look,
 // for cells that have no picture yet: the guess breaks over a bright scene, under the
 // performance overlay and on the title bar of Vaal uniques.
@@ -182,17 +184,23 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
         {
             var cell = FavoursLocator.CellBox(grid, c % Columns, c / Columns, 1, 1);
             int margin = (int)Math.Round(cell.Width * Tune.BareMargin);
-            var middle = new Rect(cell.X + margin, cell.Y + margin, cell.Width - 2 * margin, cell.Height - 2 * margin).Intersect(new Rect(0, 0, frame.Width, frame.Height));
-            if (middle.Width <= 0 || middle.Height <= 0)
-                continue;
-            int ground = 0;
-            for (int y = middle.Top; y < middle.Bottom; y++)
-            for (int x = middle.Left; x < middle.Right; x++)
-                if (ItemGround.Any(frame.At<Vec3b>(y, x)))
-                    ground++;
-            bare[c] = ground >= middle.Width * middle.Height * Tune.BareGround;
+            bare[c] = GroundShare(frame, new Rect(cell.X + margin, cell.Y + margin, cell.Width - 2 * margin, cell.Height - 2 * margin)) >= Tune.BareGround;
         }
         return bare;
+    }
+
+    // The share of a place that shows the item ground.
+    private static double GroundShare(Mat frame, Rect place)
+    {
+        var seen = place.Intersect(new Rect(0, 0, frame.Width, frame.Height));
+        if (seen.Width <= 0 || seen.Height <= 0)
+            return 0;
+        int ground = 0;
+        for (int y = seen.Top; y < seen.Bottom; y++)
+        for (int x = seen.Left; x < seen.Right; x++)
+            if (ItemGround.Any(frame.At<Vec3b>(y, x)))
+                ground++;
+        return (double)ground / (seen.Width * seen.Height);
     }
 
     // The number on the reroll button, taken where no popup lies on the button: a tooltip's
@@ -332,7 +340,8 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
     // it has, the glance has nothing more to say about it (told once: every further report
     // would throw away the read that is running). Carried: the items of this roll as they were
     // known before the window was closed, for cells that are read only later. Bare: cells that
-    // showed the item ground without a picture when they were read.
+    // showed the item ground without a picture when they were read. Compared: the cell means of
+    // the frame whose items were last compared with the roll and were of it (OtherItems).
     private sealed record Open(
         FavoursGameWindow Kind,
         Pipeline Pipeline,
@@ -347,7 +356,8 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
         ItemMatch[] Carried,
         bool[] Bare,
         bool Rolled = false,
-        Mat? FirstLook = null
+        Mat? FirstLook = null,
+        double[]? Compared = null
     ) : IOpenWindow
     {
         // FirstLook: the picture of the first reading while cells were doubtful — kept only
@@ -416,11 +426,47 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
                 FirstLook?.Dispose();
                 return await Kind.ReadAsync(frame, grid ?? known);
             }
-            // The button was covered when the window was read: its number is taken as soon as
-            // no popup lies on it. A roll before that cannot be told.
+            if (Number is null && LooksOther(looks) && !UnderTooltip(frame.Image, picture, looks) && (Compared is null || Moved(Compared, now.Cells)))
+            {
+                var read = await Kind.ReadAsync(frame, grid ?? known);
+                if (OtherItems(read) is { } other)
+                {
+                    context.Log($"new roll detected, rescanning ({other})");
+                    Evidence(context, "roll-items", frame.Image);
+                    FirstLook?.Dispose();
+                    return read;
+                }
+                now = now with { Compared = now.Cells };
+            }
+            // The button was covered when the window was read, or its number is too soft to be
+            // found: it is taken as soon as it can be. A roll before that is told by the items.
             if (Number is null)
                 now = now with { Number = Mark(frame.Image, known, Pipeline.Occluders.Detect(frame.Image, known, frame.Popup, frame.TextSize)) };
             return now.ReadFreed(frame, picture, looks, context);
+        }
+
+        // Cells that can be seen and show something else than was read there: a new roll, or a
+        // tooltip's title bar. Only the reason to compare the items.
+        private static bool LooksOther(CellLook?[] looks) => looks.Count(l => l is { Visible: true, Structure: < Tune.OtherStructure }) >= Tune.OtherCells;
+
+        // A tooltip lies over the grid: its title bar would be read as items that were not there
+        // before, so the comparison waits until it is gone (and does not read the grid for every
+        // item the mouse goes over). Told by a cell that got dark and is not of a new roll. An empty
+        // cell gets dark under a popup only. One that held an item may hold a darker one now, or
+        // none; under a popup it is not empty, and its picture is still there or the item ground
+        // is gone (Tuning.Favours.VeiledGround).
+        private bool UnderTooltip(Mat frame, GridPicture picture, CellLook?[] looks) =>
+            Enumerable.Range(0, looks.Length).Any(c =>
+                looks[c] is { Covered: true } look
+                && (!Memory.Occupied(c) || !Memory.LooksEmpty(picture, c) && (look.Structure >= Tune.OtherStructure || GroundShare(frame, FavoursLocator.CellBox(Scan.Grid!, c % Columns, c / Columns, 1, 1).Rect()) < Tune.VeiledGround))
+            );
+
+        // The items read now contradict the roll as it was read: what they are, for the log. Null:
+        // they are of the same roll.
+        private string? OtherItems(Open read)
+        {
+            var (same, other) = Agreement(this, read.Scan.Items);
+            return other.Length < Tune.OtherItems ? null : $"{same} items as remembered, {other.Length} different ({string.Join("; ", other.Take(5))})";
         }
 
         // A roll was once told before the player rolled, and the real roll after it was not

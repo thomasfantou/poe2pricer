@@ -187,6 +187,28 @@ public static class Tuning
         // itself is chosen: more than one.
         public const int SameRollItems = 2;
 
+        // As long as the number on the reroll button cannot be read (a soft stream: on GeForce NOW,
+        // 3440×1440 on a screen of 5120×2160, a digit has 4 pixels of DigitWhite and no black
+        // border), an open window tells a new roll by its items: when at least OtherCells cells
+        // that can be seen have a structure below OtherStructure, the grid is read and compared
+        // (FavoursGameWindow.OtherItems). Measured on that stream's picture (22.12.2026): the same
+        // roll at least .86, greyed out, moved by half a pixel or compressed to JPEG 25 too, .57 at
+        // JPEG 10; frames around deferred items .55 (SameStructure). Another roll: 20 cells below
+        // .5, two one-cell items alone 2. A tooltip's title bar is below it as well, there the
+        // items decide.
+        public const double OtherStructure = .5;
+        public const int OtherCells = 2;
+
+        // A cell darkened below CoveredBelow lies under a tooltip and does not hold a darker item of
+        // a new roll when less than this share of it is item ground. Measured on the same picture: a
+        // cell of an item at least .26, darkened to .27 and compressed 0–.59, median .22.
+        // Counted on 488 random rolls put together from it: none was taken for a tooltip.
+        public const double VeiledGround = .15;
+
+        // That many items have to contradict the remembered roll. Chosen: more than one, so that
+        // one item misread beside a tooltip does not throw away what is known of the roll.
+        public const int OtherItems = 2;
+
         // A bought item leaves the empty cell: its picture differs from a stored empty cell by
         // at most EmptyDeviation grey levels (median). Measured: bought 0–3, occupied under a
         // tooltip 15–17.
