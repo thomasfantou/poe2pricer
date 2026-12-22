@@ -344,7 +344,8 @@ here, about 23,000 lines of C#; the files that talk to the network are
   `dism.exe`, and it asks first.
 - What it keeps, all under `%LOCALAPPDATA%\poe2pricer`: your settings (with the waystone and
   tablet profiles), a log of its own
-  doings, the price cache, the item art and the rumour table. No picture of your game is
+  doings, a line for every waystone and tablet the trade site gave an answer for (`history.jsonl`:
+  its mods with their tier, the price and the number of listings, no sellers), the price cache, the item art and the rumour table. No picture of your game is
   written unless you press the diagnostics key. A diagnosis is a picture of the game window and
   a JSON with your settings (without the file paths in them, which carry your Windows user
   name) and what was read. "Extended diagnostics" (off by default) adds a few pictures of

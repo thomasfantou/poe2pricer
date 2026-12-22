@@ -200,7 +200,7 @@ public static class Program
         // The game's explosives counter, for the chain's expedition boundaries (RuneChain.Complete).
         using var explosives = new ExplosivesReader(ui);
         FileLog.Write($"Rune chain: the explosives counter's digits are known for screens {string.Join(", ", explosives.DigitHeights)} px high (the controller block's line and the keyboard button's box)");
-        using var engine = new OverlayEngine(GameWindows.Standard(pipeline, trade, chain), screen, prices, () => rumourBook, settings, TimeProvider.System, FileLog.Write, chain, explosives);
+        using var engine = new OverlayEngine(GameWindows.Standard(pipeline, trade, chain, new PriceHistory(Settings.Folder, FileLog.Write)), screen, prices, () => rumourBook, settings, TimeProvider.System, FileLog.Write, chain, explosives);
         chain.Changed += engine.ChainChanged;
         using var chainTracker = new ChainTracker(chain, FileLog.Write);
         // A rumour panel read before the lines were drawn has lines without a name, and on a

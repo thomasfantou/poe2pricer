@@ -18,10 +18,11 @@ namespace Poe2Pricer.Core;
 // second window — the engine shows one window at a time, and with the stash open the scan
 // never looked for a tooltip (diagnosis 08.11.2026 14:45). The inventory is open whenever the
 // stash is (the author, 08.11.2026), so the hosted look does not ask for the panel.
-public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = null) : IGameWindow
+public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = null, PriceHistory? history = null) : IGameWindow
 {
     internal Pipeline Pipeline { get; } = pipeline;
     internal ITradePrices? Prices { get; } = prices;
+    internal PriceHistory? History { get; } = history;
 
     // Tooltips whose title was read and was neither a waystone's nor a tablet's, by the place
     // and the look of their title row: hovering a ring in the inventory would otherwise cost
@@ -517,6 +518,8 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             bool unwanted;
             int tolerance;
             Func<ITradePrices, string, CancellationToken, Task<TradeAnswer>> ask;
+            // The answer for the history, with the tiers of this moment.
+            Action<TradeAnswer> keep;
             if (Reading.Waystone is { } waystone)
             {
                 var settings = context.Settings.Waystones;
@@ -524,6 +527,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
                 unwanted = !Exact && WaystoneProfile.Unwanted(settings, waystone);
                 (profileName, tolerance, matches) = (profile?.Name ?? "", settings.Tolerance, profile?.Matches(waystone, settings.Tolerance) ?? !unwanted);
                 ask = (source, league, token) => source.ForAsync(waystone, profile, tolerance, league, token);
+                keep = answer => Kind.History?.Add(waystone, settings, Exact, book.League, book.ExaltedPerDivine, answer);
             }
             else
             {
@@ -533,6 +537,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
                 unwanted = !Exact && settings.Unwanted(tablet);
                 (profileName, tolerance, matches) = (profile?.Kind ?? "", settings.Tolerance, profile?.Matches(tablet, settings.Tolerance) ?? !unwanted);
                 ask = (source, league, token) => source.ForAsync(tablet, profile, tolerance, league, token);
+                keep = answer => Kind.History?.Add(tablet, settings, Exact, book.League, book.ExaltedPerDivine, answer);
             }
             string asIn = profileName.Length > 0 ? profileName : unwanted ? "–" : Texts.Get("TooltipExact");
             var fetch = Fetch;
@@ -556,6 +561,9 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
                         var answer = await question(source, league, started.Cancel.Token);
                         log(answer.Price is { } price ? $"{what} price: {price.Divine:0.###} div from {price.Listings} listings ({price.Query})"
                             : answer.Asked ? $"{what} price: none" : $"{what} price: not asked ({answer.Why}, again in {answer.RetryIn.TotalSeconds:0} s)");
+                        // Cancelled meanwhile: the item was left, or read differently since.
+                        if (answer.Asked && !started.Cancel.IsCancellationRequested)
+                            keep(answer);
                         return answer;
                     }
                     catch (OperationCanceledException)

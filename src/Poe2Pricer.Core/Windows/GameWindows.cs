@@ -135,9 +135,10 @@ public sealed class GameWindows(IReadOnlyList<IGameWindow> all)
     // The stash window reads the tooltips in the inventory beside it through the tooltip
     // window (StashGameWindow), the same instance: what it put aside as no waystone's is put
     // aside for both.
-    public static GameWindows Standard(Pipeline pipeline, Market.ITradePrices? tradePrices = null, Runes.RuneChain? chain = null)
+    // history: what the trade site answers for tooltips is written there; null: nowhere.
+    public static GameWindows Standard(Pipeline pipeline, Market.ITradePrices? tradePrices = null, Runes.RuneChain? chain = null, Market.PriceHistory? history = null)
     {
-        var tooltips = new TooltipGameWindow(pipeline, tradePrices);
+        var tooltips = new TooltipGameWindow(pipeline, tradePrices, history);
         // The inventory after the windows it gives way to, before the tooltips it holds itself;
         // the stash window holds it beside a special tab (StashBesideInventory).
         var before = new List<IGameWindow>();
