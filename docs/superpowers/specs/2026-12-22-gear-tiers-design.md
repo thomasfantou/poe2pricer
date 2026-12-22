@@ -1,6 +1,7 @@
 # Gear tiers
 
-Status: proposed on 2026-12-22, not yet approved, nothing built. Follows
+Status: approved and built on 2026-12-22; still to be checked in the game (see "Constraints": three
+screenshots). Follows
 `2026-12-22-mod-tiers-design.md` (S and A on tablets and waystones) and
 `2026-12-22-price-history-design.md`.
 
@@ -132,8 +133,9 @@ can be worth much as it is (the boots on the user's screenshot: T1 movement spee
 
 **When a tier is certain.** With a range: the range is one the table has for that mod and the value lies
 within it; one reading is enough, the numbers vouch for each other. Without one ("35% increased Movement
-Speed", "+3 to Level of all Projectile Skills"): two of the three readings agree on the number, since a
-misread digit would be another tier and nothing would show it. A mark comes only when the tier is certain,
+Speed", "+3 to Level of all Projectile Skills"): two readings agree on the number, since a misread digit
+would be another tier and nothing would show it. And only a line that was read whole counts, see "Found
+while building". A mark comes only when the tier is certain,
 and goes if a later reading contradicts it. (`ModRows.Merged` keeps the first value for good; gear needs
 its own rule.)
 
@@ -162,11 +164,25 @@ What else the screenshots show, and the builder has to respect:
 - An older screenshot (3.6.2026) has keywords underlined with dots, and there the recognition loses
   the underlined words. The newer one has plain lines. If dots are still possible, those lines stay
   unread and the item shows `?`.
-- One reading takes 0.15 to 0.65 s. Tablets show nothing before all three are done; gear should show
-  each mark as soon as its tier is certain.
+- One reading takes 0.15 to 0.65 s. Tablets show nothing before all three are done; a rare item shows
+  each mark as soon as its tier is certain, a magic one only after all three: "Corrupted" takes its
+  marks away, and a single reading may lose that word.
 - Not known: what an amulet or ring with catalyst quality shows, and whether quality changes the printed
   range. Until a screenshot tells, such a line is uncertain like any other whose range is not in the
   table.
+
+**Found while building**
+
+- The recognition leaves words out, some of them in every reading: without "Cold", "+3 to Level of all
+  Cold Spell Skills" is another mod. The tooltip's text is centred, so a line that is off the middle or
+  has a wide gap is not whole and does not count.
+- What it leaves out most is a number with its range at the start of a line ("175(170-179)%"). That is
+  read by the pictures of the game's digits the program has for other windows (`NumberGlyphs`). Seen on
+  lines put together from the game's own digits, not yet on a real item.
+- An orb used on an item with Alt held changes the mods and not the title. The lines are compared once
+  a second and read again when they changed.
+- "Requires: Level 64" can stand right below the item type and is close to "Item Level": one misread
+  letter is allowed there, not more.
 
 ## Approaches
 
@@ -187,10 +203,10 @@ changes.
 - `data/gear/tiers.json`, built in: the shipped list.
 - What the player changes goes to `settings.json` under `gear`, only where it differs, so that a better
   shipped list reaches everyone who changed nothing.
-- History (`history.jsonl`): one line for every item with a mark, once per run, written when all readings
-  are done: item "gear", type, base, name, magic or rare, item level, each mod with its values as
-  printed ("26 to 44", "9.85"), its tier in the game and its mark. No price. A record of its own:
-  `PricedItem` has whole numbers and no place for the rest.
+- History (`history.jsonl`): one line for every item with a mark, once per run, written when it is read
+  to the end or when the mouse leaves it before that: item "gear", type, base, name, magic or rare, item
+  level, each mod with its values as printed ("26 to 44", "9.85"), its tier in the game and its mark. No
+  price. A record of its own: `PricedItem` has whole numbers and no place for the rest.
 - A mod line whose range the table does not have is said in the log, so that a patch gets noticed.
 
 ## Constraints

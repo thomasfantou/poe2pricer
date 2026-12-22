@@ -35,13 +35,13 @@ public sealed class StashGameWindow(Pipeline pipeline, TooltipGameWindow? toolti
     // The waystone's or tablet's tooltip on the frame, as the tooltip window reads it: the one
     // shown followed (another item at its place, its values read again); none, or gone, a new
     // one looked for on the same frame.
-    private async Task<TooltipGameWindow.Open?> TooltipAsync(GameCapture.Frame frame, LookContext context, TooltipGameWindow.Open? shown)
+    private async Task<IOpenTooltip?> TooltipAsync(GameCapture.Frame frame, LookContext context, IOpenTooltip? shown)
     {
         if (Tooltips is null)
             return null;
-        if (shown is not null && await shown.FollowAsync(frame, context) is TooltipGameWindow.Open followed)
+        if (shown is not null && await shown.FollowAsync(frame, context) is IOpenTooltip followed)
             return followed;
-        return await Tooltips.LookAsync(frame, context, hosted: true) as TooltipGameWindow.Open;
+        return await Tooltips.LookAsync(frame, context, hosted: true) as IOpenTooltip;
     }
 
     // The slots, and besides what the reader sees itself (a popup's dark body): a slot counts
@@ -85,7 +85,7 @@ public sealed class StashGameWindow(Pipeline pipeline, TooltipGameWindow? toolti
 
     // Tooltip: the waystone's or tablet's tooltip in the inventory beside the tab (or over it),
     // as the tooltip window holds it; null: none stands.
-    private sealed record Open(StashGameWindow Kind, StashTabWindow Tab, StashSlot[] Slots, TooltipGameWindow.Open? Tooltip = null) : IOpenWindow, ITooltipHost
+    private sealed record Open(StashGameWindow Kind, StashTabWindow Tab, StashSlot[] Slots, IOpenTooltip? Tooltip = null) : IOpenWindow, ITooltipHost
     {
         private readonly Blank blank = new();
 
@@ -93,7 +93,7 @@ public sealed class StashGameWindow(Pipeline pipeline, TooltipGameWindow? toolti
 
         IOpenWindow? ITooltipHost.Tooltip => Tooltip;
 
-        public IOpenWindow WithTooltip(IOpenWindow tooltip) => this with { Tooltip = (TooltipGameWindow.Open)tooltip };
+        public IOpenWindow WithTooltip(IOpenWindow tooltip) => this with { Tooltip = (IOpenTooltip)tooltip };
 
         // The tab with its subtab buttons, and the title row of the tooltip shown: whether it
         // still looks as it did.
@@ -142,7 +142,10 @@ public sealed class StashGameWindow(Pipeline pipeline, TooltipGameWindow? toolti
                         context.Log(gone.Why);
                     return new Glance.Relabel(this with { Tooltip = null });
                 case Core.Glance.Relabel relabel:
-                    return new Glance.Relabel(this with { Tooltip = (TooltipGameWindow.Open)relabel.Next });
+                    return new Glance.Relabel(this with { Tooltip = (IOpenTooltip)relabel.Next });
+                // Alt went down over a piece of gear, or the mouse left one.
+                case Core.Glance.Reread reread:
+                    return new Glance.Reread(this with { Tooltip = (IOpenTooltip)reread.Next }, reread.ClearNow);
                 default:
                     return Core.Glance.Unchanged;
             }
@@ -211,13 +214,13 @@ public sealed class StashGameWindow(Pipeline pipeline, TooltipGameWindow? toolti
             int present = named.Count(s => s.Present);
             // The tooltip's picture: its price label joins the slot labels; its status stands
             // in the strip while it is shown (the item under the mouse is what is looked at).
-            var tooltip = Tooltip is null ? null : await Tooltip.LabelAsync(frame, prices, context);
+            var tooltip = Tooltip is null or { Silent: true } ? null : await Tooltip.LabelAsync(frame, prices, context);
             string status = labels.All(l => l.Text is null) && present > 0 && settings.FloorValue > 0
                 ? Texts.Count("StashAllBelowThreshold", present, settings.FloorValue, settings.FloorUnit, Tab.Kind)
                 : Texts.Get("StashStatus", Tab.Kind, Texts.Count("Items", present), Texts.Count("Prices", labels.Count(l => l.Text is not null)), book.League);
             string shown = Slots.Length == 0 && blank.Seen ? $"{Tab.Kind} tab ({Tab.Mode}), bare (changing)" : $"{Tab.Kind} tab ({Tab.Mode}), {present} occupied, {labels.Length} labels";
             return new Picture(
-                this with { Slots = named, Tooltip = tooltip?.Next as TooltipGameWindow.Open },
+                this with { Slots = named, Tooltip = tooltip is null ? Tooltip : tooltip.Next as IOpenTooltip },
                 tooltip is null ? labels : [.. labels, .. tooltip.Labels],
                 null,
                 tooltip?.Status ?? status,

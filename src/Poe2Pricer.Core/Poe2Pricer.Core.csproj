@@ -21,6 +21,8 @@
     <EmbeddedResource Include="../../data/waystones/mods.json" LogicalName="Waystones.mods.json" />
     <EmbeddedResource Include="../../data/tablets/mods.json" LogicalName="Tablets.mods.json" />
     <EmbeddedResource Include="../../data/tiers/defaults.json" LogicalName="Tiers.defaults.json" />
+    <EmbeddedResource Include="../../data/gear/mods.json" LogicalName="Gear.mods.json" />
+    <EmbeddedResource Include="../../data/gear/tiers.json" LogicalName="Gear.tiers.json" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="OpenCvSharp4" Version="4.11.0.20250507" />

@@ -399,19 +399,22 @@ public sealed class OccluderDetector : IDisposable
     // the tab list it is bright at once. There only the title bar counts; the body below it is
     // dark and left to the slots' own measure. The title bar counts in any case: the margin
     // search can end inside a two-line title.
-    public Box[] TooltipsOver(Mat bgr, Box tab, double popup = GameConfig.StandardPopup)
+    public Box[] TooltipsOver(Mat bgr, Box tab, double popup = GameConfig.StandardPopup) => StyledTooltipsOver(bgr, tab, popup).Select(t => t.Box).ToArray();
+
+    // The same with the style of each title bar (Headers): "magic", "rare", …
+    public (string Style, Box Box)[] StyledTooltipsOver(Mat bgr, Box tab, double popup = GameConfig.StandardPopup)
     {
         using var gray = new Mat();
         Cv2.CvtColor(bgr, gray, ColorConversionCodes.BGR2GRAY);
-        var found = new List<Box>();
+        var found = new List<(string, Box)>();
         // A title bar that starts below the tab covers none of it; the search costs by area.
-        foreach (var (_, x, y, _, title, right, rightLower) in LeftEnds(gray, left => new Rect(0, 0, Math.Min(gray.Width, tab.Right), Math.Min(gray.Height, tab.Bottom + left.Height)), popup))
+        foreach (var (style, x, y, _, title, right, rightLower) in LeftEnds(gray, left => new Rect(0, 0, Math.Min(gray.Width, tab.Right), Math.Min(gray.Height, tab.Bottom + left.Height)), popup))
         {
             int end = RightEnd(gray, right, rightLower, x, y, popup) ?? tab.Right;
             int bottom = y + Px(Tune.TitleHeight, popup);
             if (x + Px(Tune.MarginFrom, popup) >= tab.X)
                 bottom = Math.Max(bottom, MarginBottom(gray, x, y, title, popup));
-            found.Add(new Box(x, y, end - x, bottom - y));
+            found.Add((style, new Box(x, y, end - x, bottom - y)));
         }
         return found.ToArray();
     }

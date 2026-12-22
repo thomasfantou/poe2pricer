@@ -1385,4 +1385,70 @@ public static class Tuning
         // free, but not sooner than this.
         public static readonly TimeSpan TradeRetry = TimeSpan.FromSeconds(3);
     }
+
+    // The tooltip of a magic or rare piece of gear (Gear.GearReading, GearTooltip), in reference
+    // pixels (1440 high, popup 1) from the tooltip's corner. Measured on the user's boots
+    // (3.6.2026) and wand (18.11.2026), 3440x1440.
+    public static class Gear
+    {
+        // The line below the title, "BOOTS" or with Alt held "BOOTS: ITEM LEVEL 84": so far below
+        // the title bar (Titles.OneLine, Titles.TwoLines).
+        public const int TypeBelow = 6;
+        public const int TypeHeight = 42;
+
+        // The part of it compared by the glance, either side of the middle: "BOOTS" ends 32 from
+        // it, "BOOTS: ITEM LEVEL 84" 114.
+        public const int TypeHalfWidth = 170;
+
+        // From one line of a mod to the next; how far one may be off; above the first line stands
+        // "PREFIX" or "SUFFIX", so much higher.
+        public const double Pitch = 29.5;
+        public const double PitchSlack = 5;
+        public const double MarkAbove = 6;
+
+        // The columns of "PREFIX" and "SUFFIX" on the left and of "T1" on the right.
+        public const int SideColumn = 58;
+
+        // Letters of a mod are at least so high; the key hints that may lie over the tooltip
+        // ("ALT Inspect") and its small print are lower.
+        public const int LetterHeight = 14;
+
+        // A row that was read whole is off the tooltip's middle by 3 at most and has spaces of 13 at
+        // most between its words; with a word lost it was 22 off or more, or the gap 60 or more.
+        public const int OffMiddle = 10;
+        public const int WordGap = 28;
+
+        // Where a lost number is looked for: so much above and below the words (the brackets are
+        // taller), and so far beyond the edge of the hole.
+        public const int NumberAbove = 5;
+        public const int NumberBeside = 4;
+
+        // A row further below the last one than this many: the mods ended before.
+        public const int MissingAtMost = 3;
+
+        // How much of the tooltip is read. A rare weapon with every kind of mod and a rune or two
+        // needs some 750.
+        public const int BodyHeight = 860;
+
+        // So bright is the text of a mod at least, for comparing two looks of a row and for finding
+        // one nobody read. The brightest twentieth of a mod's words is 188 and more, of a fractured
+        // one about 160; of the key hints over a tooltip 123, of names that show through it 50.
+        public const int Lit = 140;
+
+        // The body is read three times a round, for as many rounds while a line is not certain.
+        public const int Rounds = 3;
+
+        // The type line's look (grey, zero mean, unit norm) with and without Alt: how alike two
+        // looks are at least while it stays as it is.
+        public const double TypeMatch = .90;
+
+        // The same for the title: 0.993 between pictures of one item, 0.835 for two rare items of
+        // the same base. And for a row of mods, looked at every second: an item crafted on keeps
+        // its title.
+        public const double TitleMatch = .92;
+        public const double RowMatch = .90;
+
+        // So many glances in a row see another type line before the marks go.
+        public const int AltAfterMisses = 2;
+    }
 }

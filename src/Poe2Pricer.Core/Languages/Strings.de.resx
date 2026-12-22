@@ -827,7 +827,7 @@ Einzelheiten: {1}</value>
     <value>S- und A-Mods am Tooltip markieren</value>
   </data>
   <data name="TipHighlightTiers" xml:space="preserve">
-    <value>Am Tooltip eines Tablets oder Waystones: ein goldenes S oder ein grünes A neben jedem Mod dieser Stufe und ein goldener Balken neben jedem Gesamtwert eines Waystones, der sein Minimum erreicht (Tabs Waystones und Tablets, Mod-Stufen). Nur vom Bildschirm gelesen: keine Anfrage an die Trade-Seite, auch ohne Live-Preis.</value>
+    <value>Am Tooltip eines Tablets oder Waystones: ein goldenes S oder ein grünes A neben jedem Mod dieser Stufe und ein goldener Balken neben jedem Gesamtwert eines Waystones, der sein Minimum erreicht (Tabs Waystones und Tablets, Mod-Stufen). Nur vom Bildschirm gelesen: keine Anfrage an die Trade-Seite, auch ohne Live-Preis. Mit gehaltener Alt-Taste wird auch magische und seltene Ausrüstung markiert (Tab Ausrüstung).</value>
   </data>
   <data name="LiveTradePrice" xml:space="preserve">
     <value>Live-Preis von der Trade-Seite</value>
@@ -971,5 +971,50 @@ Was GGG zu Drittprogrammen gesagt hat, mit Quellen, und was das für dieses Prog
   </data>
   <data name="TipModTiers" xml:space="preserve">
     <value>S verkauft ein Item allein, A erhöht seinen Preis. Am Tooltip wird die Trade-Seite nur nach einem Item mit mindestens einem dieser Mods gefragt, und nur nach denen, die es hat; alles andere daran bleibt weg. Jedes andere Item zeigt ✗ und kostet keine Anfrage. Die Taste „Live-Preis erzwingen“ fragt nach dem Item, wie es ist. Neben dem Buchstaben (≥) der Wert, ab dem er zählt; leer: jeder Wert. Ein Mod kann beide haben: einem Buchstaben einen Wert geben, dann den anderen anklicken, z. B. S ab 3 und A ab 1. Unter beiden zählt er nicht. Ein zweiter Klick auf den Buchstaben nimmt den Mod aus der Stufe. Hat kein Mod eine Stufe, entscheiden die Gruppen unten. Suchtext und „Preis abfragen“ kommen immer aus den Gruppen.</value>
+  </data>
+  <data name="GearReading" xml:space="preserve">
+    <value>wird gelesen …</value>
+  </data>
+  <data name="GearNotCertain" xml:space="preserve">
+    <value>nicht sicher: eine Zeile war nicht lesbar</value>
+  </data>
+  <data name="GearNothing" xml:space="preserve">
+    <value>kein Mod der Liste</value>
+  </data>
+  <data name="GearStatus" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="TabGear" xml:space="preserve">
+    <value>Ausrüstung</value>
+  </data>
+  <data name="GroupGear" xml:space="preserve">
+    <value>MARKEN AN AUSRÜSTUNG</value>
+  </data>
+  <data name="GearSummary" xml:space="preserve">
+    <value>{0} Mods werden markiert.</value>
+  </data>
+  <data name="GearSummaryNone" xml:space="preserve">
+    <value>An diesem Item-Typ wird nichts markiert.</value>
+  </data>
+  <data name="GearMagic" xml:space="preserve">
+    <value>Magisch</value>
+  </data>
+  <data name="GearRare" xml:space="preserve">
+    <value>Selten</value>
+  </data>
+  <data name="GearSFrom" xml:space="preserve">
+    <value>S ab</value>
+  </data>
+  <data name="GearAFrom" xml:space="preserve">
+    <value>A ab</value>
+  </data>
+  <data name="GearLevel" xml:space="preserve">
+    <value>Itemstufe {0}</value>
+  </data>
+  <data name="TipGearClass" xml:space="preserve">
+    <value>Der Item-Typ. Jeder hat seine eigenen Mods und seine eigenen Stufen.</value>
+  </data>
+  <data name="TipGear" xml:space="preserve">
+    <value>Alt über einem magischen oder seltenen Item im Inventar halten: ein goldenes S oder ein grünes A steht neben jedem Mod, der die hier gewählte Stufe erreicht; T1 ist die beste Stufe im Spiel. „S ab T2“ heißt T2 oder besser, „–“ nie. ✗ am Titel: gelesen, nichts von der Liste. ? : eine Zeile war nicht sicher lesbar. Ein verderbtes magisches Item bekommt keine Marke. Ausrüstung bekommt nie einen Preis, und die Trade-Seite wird nie nach ihr gefragt. Eine Wahl gilt sofort. Die Marken brauchen „S- und A-Mods am Tooltip markieren“ im Tab Einstellungen und einen englischen Spielclient.</value>
   </data>
 </root>

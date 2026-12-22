@@ -927,6 +927,11 @@
         </StackPanel>
         </ScrollViewer>
       </TabItem>
+
+      <!-- Gear: from which tier a mod is marked at the tooltip, per item type; counts at once. -->
+      <TabItem Header="{views:Text TabGear}" Style="{StaticResource Tab}">
+        <views:GearTiers x:Name="gear" Margin="0,10,0,0" DataContext="{Binding Gear}"/>
+      </TabItem>
     </TabControl>
     </Grid>
   </DockPanel>

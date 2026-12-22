@@ -1,0 +1,84 @@
+<!-- The "Gear" tab (GearViewModel): the item type on top, below it every mod it can roll with
+     four choices: S and A on a magic and on a rare item. The list rolls by itself and makes only
+     the rows in sight: some forty mods with four drop-down lists each take a moment. -->
+<UserControl x:Class="Poe2Pricer.Ui.Views.GearTiers"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Poe2Pricer.Ui.ViewModels"
+             xmlns:views="clr-namespace:Poe2Pricer.Ui.Views"
+             Focusable="False">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Poe2Pricer.Ui;component/Themes/Theme.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="From" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+        <Setter Property="Width" Value="56"/>
+        <Setter Property="MinHeight" Value="24"/>
+        <Setter Property="Height" Value="24"/>
+        <Setter Property="Margin" Value="4,0,0,0"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+      </Style>
+      <Style x:Key="Head" TargetType="TextBlock" BasedOn="{StaticResource Small}">
+        <Setter Property="Width" Value="56"/>
+        <Setter Property="Margin" Value="4,0,0,0"/>
+        <Setter Property="TextAlignment" Value="Center"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+      </Style>
+    </ResourceDictionary>
+  </UserControl.Resources>
+  <GroupBox Header="{views:Text GroupGear}" Style="{StaticResource Section}">
+    <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8" LastChildFill="False">
+        <ComboBox Width="200" ItemsSource="{Binding Classes}" DisplayMemberPath="Name" SelectedItem="{Binding Selected}" ToolTip="{views:Text TipGearClass}"/>
+        <TextBlock Text="{Binding Summary}" Foreground="{StaticResource Text}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+        <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipGear}"/>
+        <Button DockPanel.Dock="Right" Content="{views:Text TierClear}" Command="{Binding ClearCommand}" Style="{StaticResource PlainButton}" Margin="8,0,0,0"/>
+        <Button DockPanel.Dock="Right" Content="{views:Text TierReset}" Command="{Binding ResetCommand}" Style="{StaticResource PlainButton}" Margin="0"/>
+      </DockPanel>
+      <!-- The heads stand over the lists: as far from the right as those are (scroll bar, padding). -->
+      <StackPanel DockPanel.Dock="Top" HorizontalAlignment="Right" Margin="0,0,24,2">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="{views:Text GearMagic}" Style="{StaticResource Head}" Width="116"/>
+          <TextBlock Text="{views:Text GearRare}" Style="{StaticResource Head}" Width="116" Margin="12,0,0,0"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="{views:Text GearSFrom}" Style="{StaticResource Head}" Foreground="{Binding Source={x:Static views:TierList.S}}"/>
+          <TextBlock Text="{views:Text GearAFrom}" Style="{StaticResource Head}" Foreground="{Binding Source={x:Static views:TierList.A}}"/>
+          <TextBlock Text="{views:Text GearSFrom}" Style="{StaticResource Head}" Margin="12,0,0,0" Foreground="{Binding Source={x:Static views:TierList.S}}"/>
+          <TextBlock Text="{views:Text GearAFrom}" Style="{StaticResource Head}" Foreground="{Binding Source={x:Static views:TierList.A}}"/>
+        </StackPanel>
+      </StackPanel>
+      <ItemsControl ItemsSource="{Binding Rows}" Focusable="False" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel">
+        <ItemsControl.Template>
+          <ControlTemplate TargetType="ItemsControl">
+            <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled" Focusable="False" FocusVisualStyle="{x:Null}">
+              <ItemsPresenter/>
+            </ScrollViewer>
+          </ControlTemplate>
+        </ItemsControl.Template>
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <VirtualizingStackPanel/>
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="{x:Type vm:GearRowViewModel}">
+            <Border Background="{Binding Ground}" Margin="0,1,0,1" Padding="6,3,4,3">
+              <DockPanel>
+                <ComboBox DockPanel.Dock="Right" Style="{StaticResource From}" ItemsSource="{Binding Choices}" SelectedItem="{Binding RareA}"/>
+                <ComboBox DockPanel.Dock="Right" Style="{StaticResource From}" Margin="12,0,0,0" ItemsSource="{Binding Choices}" SelectedItem="{Binding RareS}"/>
+                <ComboBox DockPanel.Dock="Right" Style="{StaticResource From}" ItemsSource="{Binding Choices}" SelectedItem="{Binding MagicA}"/>
+                <ComboBox DockPanel.Dock="Right" Style="{StaticResource From}" ItemsSource="{Binding Choices}" SelectedItem="{Binding MagicS}"/>
+                <StackPanel ToolTip="{Binding Details}" VerticalAlignment="Center" Background="Transparent">
+                  <TextBlock Text="{Binding Text}" Foreground="{StaticResource Text}" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Text="{Binding Tiers}" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </DockPanel>
+  </GroupBox>
+</UserControl>

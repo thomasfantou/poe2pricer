@@ -204,6 +204,9 @@ public sealed class SettingsViewModel : ObservableObject
     // what they hold (MainViewModel sets it).
     public Func<(bool Valid, Core.Waystones.WaystoneSettings Settings)>? WaystonesSource { get; set; }
     public Func<(bool Valid, Core.Tablets.TabletSettings Settings)>? TabletsSource { get; set; }
+
+    // The Gear tab saves by itself; the settings held here are from before.
+    public Func<Core.Gear.GearSettings>? GearSource { get; set; }
     public event Action? ReloadPrices;
 
     public LeagueChoice League
@@ -468,6 +471,7 @@ public sealed class SettingsViewModel : ObservableObject
         {
             Waystones = waystones?.Settings ?? settings.Waystones,
             Tablets = tablets?.Settings ?? settings.Tablets,
+            Gear = GearSource?.Invoke() ?? settings.Gear,
             League = League?.Value,
             FloorValue = floorValue,
             FloorUnit = Unit ?? "ex",

@@ -24,6 +24,9 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
     internal ITradePrices? Prices { get; } = prices;
     internal PriceHistory? History { get; } = history;
 
+    // A title that is neither's but names a piece of gear goes there.
+    private readonly GearTooltip gear = new(pipeline, history);
+
     // Tooltips whose title was read and was neither a waystone's nor a tablet's, by the place
     // and the look of their title row: hovering a ring in the inventory would otherwise cost
     // an OCR at every automatic scan (review 20.10.). A tooltip elsewhere or with another
@@ -72,7 +75,8 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
     {
         // Title bars not yet put aside as no waystone's or tablet's (Rejected: a ring in the
         // inventory costs one OCR, then nothing per scan).
-        var boxes = Pipeline.WaystoneTooltips(frame.Image, frame.Popup).Where(b => !Rejected(frame.Image, b, frame.Popup)).ToArray();
+        var bars = Pipeline.StyledTooltips(frame.Image, frame.Popup).Where(b => !Rejected(frame.Image, b.Box, frame.Popup)).ToArray();
+        var boxes = bars.Select(b => b.Box).ToArray();
         if (boxes.Length == 0)
             return null;
         // Only with the inventory panel on screen (inventory, stash, vendor, map device): the
@@ -98,9 +102,13 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
                 context.Log(line);
             return null;
         }
-        foreach (var box in boxes)
+        foreach (var (style, box) in bars)
         {
-            var reading = await ReadAsync(frame.Image, box, frame.Popup);
+            var item = context.Settings.HighlightTiers ? gear.Recall(frame.Image, box, frame.Popup) : null;
+            var reading = item is not null ? null : await ReadAsync(frame.Image, box, frame.Popup, title =>
+                context.Settings.HighlightTiers && (item = GearTooltip.ItemOf(frame.Image, style, box, title, frame.Popup)) is not null);
+            if (item is not null && await gear.LookAsync(this, frame, box, item, context, hosted) is { } held)
+                return held;
             if (reading is null)
                 continue;
             context.Log($"{reading.What} tooltip at {box.X},{box.Y}: {reading.Title}, {reading.ModCount} mods" + (reading.Unidentified ? ", unidentified" : "") + (reading.UnreadCount > 0 ? $", {reading.UnreadCount} lines unread" : "") + (hosted ? ", with the stash" : inventory is null ? ", no inventory panel" : ""));
@@ -229,7 +237,9 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             return rejected.TryGetValue((box.X, box.Y, width), out double seen) && seen == look;
     }
 
-    internal async Task<Reading?> ReadAsync(Mat bgr, Box box, double popup)
+    // other: a title that is neither a waystone's nor a tablet's; true: it is wanted, and the
+    // tooltip is not put aside.
+    internal async Task<Reading?> ReadAsync(Mat bgr, Box box, double popup, Func<OcrLine[], bool>? other = null)
     {
         int width = Math.Min(box.Width, Px(Tune.MaxWidth, popup));
         var titleArea = new Rect(box.X, box.Y, width, Px(Tuning.Titles.TwoLines, popup)).Intersect(new Rect(0, 0, bgr.Width, bgr.Height));
@@ -253,6 +263,8 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             tablet = !waystone && (title.Any(l => TabletTooltip.IsTitle(l.Text)) || TabletTooltip.IsTitle(whole));
         if (!waystone && !tablet)
         {
+            if (other?.Invoke(title) == true)
+                return null;
             lock (rejecting)
             {
                 if (rejected.Count >= Tune.RejectedKept)
@@ -333,14 +345,19 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
     internal static Rect TitleArea(Box box, double popup, int width, int height) =>
         new Rect(box.X, box.Y, Math.Min(box.Width, Px(Tune.MaxWidth, popup)), Px(Tuning.Titles.TwoLines, popup)).Intersect(new Rect(0, 0, width, height));
 
-    internal static float[] TitleLook(Mat bgr, Box box, double popup)
+    internal static float[] TitleLook(Mat bgr, Box box, double popup) => Look(bgr, TitleArea(box, popup, bgr.Width, bgr.Height));
+
+    // floor: what is darker counts as black (what shows through a tooltip).
+    internal static float[] Look(Mat bgr, Rect place, int floor = 0)
     {
-        var area = TitleArea(box, popup, bgr.Width, bgr.Height);
+        var area = place.Intersect(new Rect(0, 0, bgr.Width, bgr.Height));
         if (area.Width < Tune.GlanceShrink || area.Height < Tune.GlanceShrink)
             return [];
         using var crop = new Mat(bgr, area);
         using var gray = new Mat();
         Cv2.CvtColor(crop, gray, ColorConversionCodes.BGR2GRAY);
+        if (floor > 0)
+            Cv2.Threshold(gray, gray, floor, 0, ThresholdTypes.Tozero);
         using var small = new Mat();
         Cv2.Resize(gray, small, new Size(area.Width / Tune.GlanceShrink, area.Height / Tune.GlanceShrink), 0, 0, InterpolationFlags.Area);
         small.GetArray(out byte[] bytes);
@@ -407,16 +424,16 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
 
     // Answer: what the trade site said for this reading (null: not yet). Hosted: held by
     // another window (LookAsync hosted).
-    internal sealed record Open(TooltipGameWindow Kind, Box Tooltip, Reading Reading, double Popup, TradeAnswer? Answer, PriceFetch? Fetch = null, bool Priced = false, DateTimeOffset AskedAt = default, float[]? Look = null, bool Exact = false, InventoryWindow? Inventory = null, bool Hosted = false) : IOpenWindow
+    internal sealed record Open(TooltipGameWindow Kind, Box Tooltip, Reading Reading, double Popup, TradeAnswer? Answer, PriceFetch? Fetch = null, bool Priced = false, DateTimeOffset AskedAt = default, float[]? Look = null, bool Exact = false, InventoryWindow? Inventory = null, bool Hosted = false) : IOpenTooltip
     {
         // The window that held this tooltip closes: the question to the trade site goes with it.
-        internal void Drop() => Fetch?.Cancel.Cancel();
+        public void Drop() => Fetch?.Cancel.Cancel();
 
         private readonly Misses misses = new();
 
         // Glances in a row that did not find the title row (the host logs the first Gone only:
         // its glance may be dropped while a follow runs, and the next one says Gone again).
-        internal int Misses => misses.Count;
+        public int Misses => misses.Count;
 
         public IGameWindow Window => Kind;
 

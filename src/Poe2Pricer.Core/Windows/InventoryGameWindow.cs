@@ -45,7 +45,7 @@ public sealed class InventoryGameWindow(Pipeline pipeline, IReadOnlyList<IGameWi
     {
         if (pipeline.Place.Locate(frame.Image) is not { } grid)
             return null;
-        var tooltip = hosted ? Task.FromResult<TooltipGameWindow.Open?>(null) : Task.Run(() => TooltipAsync(frame, context, null));
+        var tooltip = hosted ? Task.FromResult<IOpenTooltip?>(null) : Task.Run(() => TooltipAsync(frame, context, null));
         // What lies under a popup now is read once it is free.
         var popups = Task.Run(() => Popups(frame, grid));
         try
@@ -67,16 +67,16 @@ public sealed class InventoryGameWindow(Pipeline pipeline, IReadOnlyList<IGameWi
 
     // A waystone's or tablet's tooltip, as the stash window holds it (StashGameWindow). It
     // belongs to the stash's switch: without that one, tooltips stay without a price.
-    private async Task<TooltipGameWindow.Open?> TooltipAsync(GameCapture.Frame frame, LookContext context, TooltipGameWindow.Open? shown)
+    private async Task<IOpenTooltip?> TooltipAsync(GameCapture.Frame frame, LookContext context, IOpenTooltip? shown)
     {
         if (tooltips is null || !tooltips.Profile.Auto.Get(context.Settings))
         {
             shown?.Drop();
             return null;
         }
-        if (shown is not null && await shown.FollowAsync(frame, context) is TooltipGameWindow.Open followed)
+        if (shown is not null && await shown.FollowAsync(frame, context) is IOpenTooltip followed)
             return followed;
-        return await tooltips.LookAsync(frame, context, hosted: true) as TooltipGameWindow.Open;
+        return await tooltips.LookAsync(frame, context, hosted: true) as IOpenTooltip;
     }
 
     // Item tooltips and key hints over the grid. A tooltip usually begins far above it, so title
@@ -213,7 +213,7 @@ public sealed class InventoryGameWindow(Pipeline pipeline, IReadOnlyList<IGameWi
     private static Box Spot(InventoryItem item) =>
         new(item.Bounds.X + (item.Bounds.Width - Tune.LabelSpotWidth) / 2, item.Bounds.Bottom - Tune.LabelSpotHeight, Tune.LabelSpotWidth, Tune.LabelSpotHeight);
 
-    internal sealed record Open(InventoryGameWindow Kind, FavoursGrid Grid, State State, TooltipGameWindow.Open? Tooltip = null, bool Hosted = false) : IOpenWindow, ITooltipHost
+    internal sealed record Open(InventoryGameWindow Kind, FavoursGrid Grid, State State, IOpenTooltip? Tooltip = null, bool Hosted = false) : IOpenWindow, ITooltipHost
     {
         private readonly Asked asked = new();
 
@@ -221,7 +221,7 @@ public sealed class InventoryGameWindow(Pipeline pipeline, IReadOnlyList<IGameWi
 
         IOpenWindow? ITooltipHost.Tooltip => Tooltip;
 
-        public IOpenWindow WithTooltip(IOpenWindow tooltip) => this with { Tooltip = (TooltipGameWindow.Open)tooltip };
+        public IOpenWindow WithTooltip(IOpenWindow tooltip) => this with { Tooltip = (IOpenTooltip)tooltip };
 
         private Pipeline Pipeline => Kind.Shared;
 
@@ -288,8 +288,11 @@ public sealed class InventoryGameWindow(Pipeline pipeline, IReadOnlyList<IGameWi
                     next = next with { Tooltip = null };
                     break;
                 case Core.Glance.Relabel relabel:
-                    next = next with { Tooltip = (TooltipGameWindow.Open)relabel.Next };
+                    next = next with { Tooltip = (IOpenTooltip)relabel.Next };
                     break;
+                // Alt went down over a piece of gear, or the mouse left one.
+                case Core.Glance.Reread reread:
+                    return new Glance.Reread(next with { Tooltip = (IOpenTooltip)reread.Next }, reread.ClearNow);
             }
             if (!ReferenceEquals(next, this))
                 return new Glance.Relabel(next);
@@ -342,10 +345,10 @@ public sealed class InventoryGameWindow(Pipeline pipeline, IReadOnlyList<IGameWi
             var settings = context.Settings;
             // Only what has a market price: a "?" at every scroll would say nothing.
             var labels = Labels.ForStash(free.Where(i => book.Find(i.Name) is not null).Select(i => new StashSlot(0, i.Name, i.Bounds, true, 0)), book, Labels.FloorInDivine(settings.FloorValue, settings.FloorUnit, book), settings.PriceUnit);
-            var tooltip = Tooltip is null ? null : await Tooltip.LabelAsync(frame, prices, context);
+            var tooltip = Tooltip is null or { Silent: true } ? null : await Tooltip.LabelAsync(frame, prices, context);
             string shown = $"inventory, {State.Items.Length} items, {labels.Length} labels";
             return new Picture(
-                this with { Tooltip = tooltip?.Next as TooltipGameWindow.Open },
+                this with { Tooltip = tooltip is null ? Tooltip : tooltip.Next as IOpenTooltip },
                 tooltip is null ? labels : [.. labels, .. tooltip.Labels],
                 null,
                 tooltip?.Status ?? Texts.Get("InventoryStatus", Texts.Count("Items", State.Items.Length), Texts.Count("Prices", labels.Count(l => l.Text is not null)), book.League),

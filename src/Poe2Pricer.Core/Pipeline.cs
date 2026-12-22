@@ -83,8 +83,10 @@ public sealed class Pipeline : IDisposable
 
     // Title bars of item tooltips anywhere on the frame but its lowest part (the bottom holds
     // the hotbar and the search box), as the waystone window looks for them.
-    public Box[] WaystoneTooltips(Mat frame, double popup = GameConfig.StandardPopup) =>
-        Occluders.TooltipsOver(frame, new Box(0, 0, frame.Width, (int)(frame.Height * Tuning.Waystones.SearchHeight)), popup);
+    public Box[] WaystoneTooltips(Mat frame, double popup = GameConfig.StandardPopup) => StyledTooltips(frame, popup).Select(t => t.Box).ToArray();
+
+    public (string Style, Box Box)[] StyledTooltips(Mat frame, double popup = GameConfig.StandardPopup) =>
+        Occluders.StyledTooltipsOver(frame, new Box(0, 0, frame.Width, (int)(frame.Height * Tuning.Waystones.SearchHeight)), popup);
 
     public Recognition Scan(Mat frame)
     {

@@ -107,6 +107,13 @@ the newest release from github.com.
 - **Marks in the tooltip**: a gold S or a green A beside every mod in that tier, a gold bar beside
   every total of a waystone that reaches its minimum. Read off the screen, without a request, so
   also with the live price off ("Mark S and A mods at the tooltip" in the settings).
+- **Gear marks**: hold `Alt` over a magic or rare item in the inventory, and a gold S or a green A
+  stands beside each mod worth crafting on, such as T1 or T2 increased Physical Damage on a magic
+  bow. Which mod counts from which tier is a list per item type in the tab **Gear**, apart for
+  magic and rare items; it comes filled in for weapons, amulets, boots, gloves, helmets, body
+  armour and quivers, and every other mod can be added. The tier is told by the range the game
+  prints with `Alt` held. Gear gets no price, and the trade site is never asked for it. English
+  game client only; not for unique items, jewels, flasks and charms.
 - **Only search if a group matches**: a tickbox above the groups of both tabs. The live price is
   then asked only for an item that fits one of the groups (a waystone also by one of its
   values, such as item rarity); any other shows `✗` and costs no request.
@@ -143,7 +150,8 @@ under 0.2 div, yellow under 1 div, orange from 1 div; the best item of a window 
 | red `!` | A greyed-out omen whose kind the symbol alone does not tell; put the mouse or cursor on it, the program reads its tooltip. |
 | `▲` `▼` | Remnant list: the best reward is scrolled out of view in that direction. |
 | `…` `–` `⏳` | Waystone or tablet tooltip: the trade site is being asked, has no listing, is busy or not reachable. |
-| grey `✗` | Waystone or tablet tooltip: nothing your profile looks for, so the trade site was not asked (mod tiers, or "Only search if a group matches"). |
+| grey `✗` | Waystone or tablet tooltip: nothing your profile looks for, so the trade site was not asked (mod tiers, or "Only search if a group matches"). Magic or rare gear with `Alt` held: read, and no mod of your list in it. |
+| grey `?` at the title | Magic or rare gear with `Alt` held: a line could not be read for certain, look yourself. |
 | dot under a rune | Remnant list: the rune the row passes on, in the colour of its class. Gold: good for the loot (more rarity or more rares). Green: more monsters. Red: harder monsters. White: neither. |
 | red `✗` on a rune | Remnant list: the rune chain carries this rune already, choosing the row carries nothing new. Hollow while the link is provisional. |
 | framed tiles at the top | While the remnant list is open, the rune chain of this map: one tile per rune in the order chosen, framed in the class colour, one row per expedition. A thin frame is a provisional link (neither Esc nor the gamepad could be read). A faint row with a green `✓` is an expedition whose explosives are all placed. The mouse on a tile shows its name and effect. |
@@ -194,14 +202,15 @@ resets the program.
 - `Alt+D` ("Force live price") at a waystone's or tablet's tooltip asks its price exactly as the
   item is, every value and every mod, past the profiles; also while the live price is switched
   off.
-- The settings window has five tabs: **Settings** (league, keys, automatic scan and its
+- The settings window has six tabs: **Settings** (league, keys, automatic scan and its
   windows, price floor, the unit prices are written in — Exalted or Chaos, Divine from one
   Divine on — the live price at waystone and tablet tooltips and which trade listings count,
   start with Windows, language), **Rumours** (the community table of
   island rumours, your own ratings and notes, and the weight of each tier for the expedition
   tier), **Runes** (the runes of the remnant list and the class you give each, which colours
   the dot at the rune a row passes on), **Waystones** (profiles for the stash search and the trade site, and the
-  tolerance of the live price) and **Tablets** (the same per kind of tablet).
+  tolerance of the live price), **Tablets** (the same per kind of tablet) and **Gear** (from which
+  tier a mod is marked at magic and rare gear; a choice counts at once).
 - Waystones and tablets: put the mouse or the cursor on one; with the live price switched on
   in the settings, its price stands at the title bar after a moment (the marks are explained
   under Features). The search text of the tab goes into the search box of the stash tab and
@@ -351,7 +360,8 @@ here, about 23,000 lines of C#; the files that talk to the network are
 - What it keeps, all under `%LOCALAPPDATA%\poe2pricer`: your settings (with the waystone and
   tablet profiles), a log of its own
   doings, a line for every waystone and tablet the trade site gave an answer for (`history.jsonl`:
-  its mods with their tier, the price and the number of listings, no sellers), the price cache, the item art and the rumour table. No picture of your game is
+  its mods with their tier, the price and the number of listings, no sellers) and for every piece of
+  gear with a mark (its mods, no price), the price cache, the item art and the rumour table. No picture of your game is
   written unless you press the diagnostics key. A diagnosis is a picture of the game window and
   a JSON with your settings (without the file paths in them, which carry your Windows user
   name) and what was read. "Extended diagnostics" (off by default) adds a few pictures of
@@ -464,7 +474,9 @@ the digits of its explosives counter, cut from screenshots at window heights 108
 2160, one set for the controller's line and one for the keyboard's button), `data/names`
 (German item names), `data/waystones` and `data/tablets` (the mod lines
 in English and German, with the trade site's ids; `tools/waystone_mods.py`,
-`tools/tablet_mods.py`), `data/runes` (the 33 runes of Expedition remnants with their names,
+`tools/tablet_mods.py`), `data/gear` (the bases and mods of each item type with the range of every
+tier, from [RePoE](https://repoe-fork.github.io/poe2/)'s export of the game files;
+`tools/gear_mods.py`), `data/runes` (the 33 runes of Expedition remnants with their names,
 effects and pictures; `tools/rune_data.py` builds it from the game files) and the rumour texts are material of Grinding Gear Games, taken from the game files, from poe.ninja and the trade site (names and slot sizes) and from web.poecdn.com and poe2db.tw (pictures). The pictures above are
 cut-outs of the game with the overlay drawn on. See `THIRD_PARTY_NOTICES.md` for this and for
 the licences of the libraries and fonts used.
@@ -474,6 +486,8 @@ the licences of the libraries and fonts used.
 - [Dev-Jahn/poe2-ritual-checker](https://github.com/Dev-Jahn/poe2-ritual-checker) (MIT): the
   recognition of the Ritual window started from it.
 - [poe.ninja](https://poe.ninja): the prices and the item art. Unofficial use of its API.
+- [NeverSink's filter for PoE2](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2) (MIT):
+  its rules for identified items are where the list of gear mods worth marking comes from.
 - [Gnejs PoE Tools](https://poe.gnejs.app/poe2/expedition/rumours) and the public "Expedition
   Cheatsheet" sheet: the community ratings of the island rumours, loaded at run time.
 - [pedro-quiterio/PoeAncientsPriceHelper](https://github.com/pedro-quiterio/PoeAncientsPriceHelper),

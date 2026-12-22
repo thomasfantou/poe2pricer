@@ -29,8 +29,9 @@ public sealed class MainViewModel : ObservableObject
     // same way.
     // storeWaystones: writes the Waystones tab's own save; the program writes it into
     // settings.json without touching what else stands there.
+    // storeGear: the same for the Gear tab, which saves every choice at once.
     // runes: the runes of the remnant list for the Runes tab; null: the tab stays empty.
-    public MainViewModel(Settings settings, IEnumerable<string> leagues, RumourBook rumours, Action<Settings>? store = null, Action<string>? storeLanguage = null, TimeProvider? clock = null, Action<Core.Waystones.WaystoneSettings>? storeWaystones = null, Action<Core.Tablets.TabletSettings>? storeTablets = null, Action<string>? storeHiddenHint = null, Core.Runes.RuneBook? runes = null)
+    public MainViewModel(Settings settings, IEnumerable<string> leagues, RumourBook rumours, Action<Settings>? store = null, Action<string>? storeLanguage = null, TimeProvider? clock = null, Action<Core.Waystones.WaystoneSettings>? storeWaystones = null, Action<Core.Tablets.TabletSettings>? storeTablets = null, Action<string>? storeHiddenHint = null, Core.Runes.RuneBook? runes = null, Action<Core.Gear.GearSettings>? storeGear = null)
     {
         this.storeLanguage = storeLanguage ?? (code => (Core.Settings.Load() with { Language = code }).Save());
         this.storeHiddenHint = storeHiddenHint ?? (hint => (Core.Settings.LoadForSave() with { HiddenHint = hint }).Save());
@@ -63,6 +64,8 @@ public sealed class MainViewModel : ObservableObject
         Settings.WaystonesSource = Waystones.Current;
         Tablets = new TabletsViewModel(settings.Tablets, Report, clock, storeTablets ?? (t => (Core.Settings.LoadForSave() with { Tablets = t }).Save()));
         Settings.TabletsSource = Tablets.Current;
+        Gear = new GearViewModel(settings.Gear, Report, storeGear ?? (g => (Core.Settings.LoadForSave() with { Gear = g }).Save()));
+        Settings.GearSource = Gear.Current;
         // "Exit" with a profile not saved in the Waystones or Tablets tab asks first; "Cancel"
         // keeps the program running.
         QuitCommand = new RelayCommand(() =>
@@ -156,6 +159,7 @@ public sealed class MainViewModel : ObservableObject
     public RunesViewModel Runes { get; }
     public WaystonesViewModel Waystones { get; }
     public TabletsViewModel Tablets { get; }
+    public GearViewModel Gear { get; }
     public IRelayCommand QuitCommand { get; }
 
     // Behind the name in the title bar.

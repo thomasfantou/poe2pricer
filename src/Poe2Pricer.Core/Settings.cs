@@ -128,6 +128,9 @@ public sealed record Settings
     // The Tablets tab: one profile per kind of tablet, the live price at the tooltip.
     public Tablets.TabletSettings Tablets { get; init; } = new();
 
+    // The Gear tab: from which tier each mod is marked at the tooltip of a magic or rare item.
+    public Gear.GearSettings Gear { get; init; } = new();
+
     public static string ShippedDataPath => Path.Combine(AppContext.BaseDirectory, "data", "catalog");
 
     // Not written: derived, and the shipped path names the install folder, with the user's name

@@ -287,6 +287,7 @@ public static class Program
         model.Tablets.Dispatch = run => app.Dispatcher.BeginInvoke(run);
         model.Tablets.IconFor = model.Waystones.IconFor;
         model.Tablets.Saved += _ => engine.Apply(Core.Settings.Load());
+        model.Gear.Saved += _ => engine.Apply(Core.Settings.Load());
         var window = new MainWindow(model, iconPath, Path.Combine(AppContext.BaseDirectory, "data", "guide", "README.html"));
         // A profile with changes not saved, before another one is chosen (UnsavedProfile) or
         // before "Exit" (UnsavedProfileQuit): save (true), throw away (false), or stay (null).

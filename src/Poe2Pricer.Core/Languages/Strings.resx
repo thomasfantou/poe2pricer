@@ -824,7 +824,7 @@ Details: {1}</value>
     <value>Mark S and A mods at the tooltip</value>
   </data>
   <data name="TipHighlightTiers" xml:space="preserve">
-    <value>At the tooltip of a tablet or waystone: a gold S or a green A beside every mod you put in that tier, and a gold bar beside every total of a waystone that reaches its minimum (tabs Waystones and Tablets, Mod tiers). It is only read off the screen: no request to the trade site, and it works with the live price off.</value>
+    <value>At the tooltip of a tablet or waystone: a gold S or a green A beside every mod you put in that tier, and a gold bar beside every total of a waystone that reaches its minimum (tabs Waystones and Tablets, Mod tiers). It is only read off the screen: no request to the trade site, and it works with the live price off. With Alt held, magic and rare gear is marked too (tab Gear).</value>
   </data>
   <data name="LiveTradePrice" xml:space="preserve">
     <value>Live price from the trade site</value>
@@ -968,5 +968,50 @@ What GGG has said about third-party tools, with the sources, and what that means
   </data>
   <data name="TipModTiers" xml:space="preserve">
     <value>S sells an item by itself, A adds to its price. At a tooltip the trade site is asked only for an item with at least one of these mods, and only for those it has; everything else on it is left out. Any other item shows ✗ and costs no request. The key "Force live price" asks for the item as it is. Beside a letter (≥) the value it counts from; empty: any roll. A mod can be in both: give one letter a value, then click the other, e.g. S from 3 and A from 1. Below both it does not count. Click a letter again to take the mod out of its tier. With no mod in a tier the groups below decide. The groups always make the search text and "Refresh price".</value>
+  </data>
+  <data name="GearReading" xml:space="preserve">
+    <value>reading …</value>
+  </data>
+  <data name="GearNotCertain" xml:space="preserve">
+    <value>not certain: a line could not be read</value>
+  </data>
+  <data name="GearNothing" xml:space="preserve">
+    <value>no mod on the list</value>
+  </data>
+  <data name="GearStatus" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="TabGear" xml:space="preserve">
+    <value>Gear</value>
+  </data>
+  <data name="GroupGear" xml:space="preserve">
+    <value>GEAR MARKS</value>
+  </data>
+  <data name="GearSummary" xml:space="preserve">
+    <value>{0} mods are marked.</value>
+  </data>
+  <data name="GearSummaryNone" xml:space="preserve">
+    <value>Nothing is marked on this item type.</value>
+  </data>
+  <data name="GearMagic" xml:space="preserve">
+    <value>Magic item</value>
+  </data>
+  <data name="GearRare" xml:space="preserve">
+    <value>Rare item</value>
+  </data>
+  <data name="GearSFrom" xml:space="preserve">
+    <value>S from</value>
+  </data>
+  <data name="GearAFrom" xml:space="preserve">
+    <value>A from</value>
+  </data>
+  <data name="GearLevel" xml:space="preserve">
+    <value>item level {0}</value>
+  </data>
+  <data name="TipGearClass" xml:space="preserve">
+    <value>The item type. Each has its own mods and its own tiers.</value>
+  </data>
+  <data name="TipGear" xml:space="preserve">
+    <value>Hold Alt over a magic or rare item in the inventory: a gold S or a green A stands beside each mod that reaches the tier chosen here, T1 being the best tier in the game. "S from T2" means T2 or better, "–" never. ✗ at the title: read, and nothing on the list. ? : a line could not be read for certain. A corrupted magic item gets no mark. Gear is never priced, and the trade site is never asked for it. A choice counts at once. The marks need "Mark S and A mods at the tooltip" on the Settings tab, and an English game client.</value>
   </data>
 </root>
