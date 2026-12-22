@@ -10,7 +10,8 @@ namespace Poe2Pricer.Core;
 // The inventory is open with the stash, always (the author, 08.11.2026): a waystone's or tablet's
 // tooltip there is content of this window — read, priced and labelled through the tooltip
 // window (tooltips), its price at the title bar beside the slot labels, its status in the
-// strip while it stands. The engine shows one window at a time; without this the tooltip was
+// strip while it stands. What the tab is worth together stands at its head (StashTotal), as a mark:
+// it is no slot's price. The engine shows one window at a time; without this the tooltip was
 // never looked for while a stash tab was shown (diagnosis 08.11.2026 14:45).
 public sealed class StashGameWindow(Pipeline pipeline, TooltipGameWindow? tooltips = null) : IGameWindow
 {
@@ -59,7 +60,7 @@ public sealed class StashGameWindow(Pipeline pipeline, TooltipGameWindow? toolti
         var tooltips = Pipeline.Occluders.TooltipsOver(frame, area, popup);
         if (hints.Length + tooltips.Length == 0)
             return slots;
-        return slots.Select(s => s.Present && (hints.Any(p => p.Intersects(LabelSpot(s.Bounds))) || tooltips.Any(p => p.Overlaps(LabelSpot(s.Bounds), Tuning.Occluders.HideOverlap))) ? s with { Covered = true } : s).ToArray();
+        return slots.Select(s => hints.Any(p => p.Intersects(LabelSpot(s.Bounds))) || tooltips.Any(p => p.Overlaps(LabelSpot(s.Bounds), Tuning.Occluders.HideOverlap)) ? s with { Covered = true } : s).ToArray();
     }
 
     // Where the label of a slot is drawn: centred on its lower edge, inside the slot.
@@ -198,6 +199,9 @@ public sealed class StashGameWindow(Pipeline pipeline, TooltipGameWindow? toolti
             // tab before the ground came may finish after the glance saw the ground, and would
             // have the next glance log and keep the ground again.
             var slots = Kind.Read(frame.Image, tab, frame.Popup);
+            // What a tooltip hides still counts for the tab's total, as long as it is the same tab.
+            if (tab.Kind == Tab.Kind && tab.Mode == Tab.Mode && tab.OffsetY == Tab.OffsetY)
+                slots = StashTotal.Carry(Slots, slots);
             context.Log(Invariant($"Time: stash tab {watch.ElapsedMilliseconds} ms, {tab.Kind} {tab.AnchorScore:0.00}, {slots.Count(s => s.Present)} occupied, {slots.Count(s => s.Covered)} covered"));
             return this with { Tab = tab, Slots = slots, Tooltip = await Kind.TooltipAsync(frame, context, Tooltip) };
         }
@@ -211,6 +215,7 @@ public sealed class StashGameWindow(Pipeline pipeline, TooltipGameWindow? toolti
                 context.Log($"stash {Tab.Kind} slot {s.Index}: {s.Name ?? "-"} ({s.NamedBy})");
             var settings = context.Settings;
             var labels = Labels.ForStash(named.Where(s => !s.Covered), book, Labels.FloorInDivine(settings.FloorValue, settings.FloorUnit, book), settings.PriceUnit);
+            var total = StashTotal.Of(named, Tab, book, settings.PriceUnit);
             int present = named.Count(s => s.Present);
             // The tooltip's picture: its price label joins the slot labels; its status stands
             // in the strip while it is shown (the item under the mouse is what is looked at).
@@ -218,14 +223,15 @@ public sealed class StashGameWindow(Pipeline pipeline, TooltipGameWindow? toolti
             string status = labels.All(l => l.Text is null) && present > 0 && settings.FloorValue > 0
                 ? Texts.Count("StashAllBelowThreshold", present, settings.FloorValue, settings.FloorUnit, Tab.Kind)
                 : Texts.Get("StashStatus", Tab.Kind, Texts.Count("Items", present), Texts.Count("Prices", labels.Count(l => l.Text is not null)), book.League);
-            string shown = Slots.Length == 0 && blank.Seen ? $"{Tab.Kind} tab ({Tab.Mode}), bare (changing)" : $"{Tab.Kind} tab ({Tab.Mode}), {present} occupied, {labels.Length} labels";
+            string shown = Slots.Length == 0 && blank.Seen ? $"{Tab.Kind} tab ({Tab.Mode}), bare (changing)" : $"{Tab.Kind} tab ({Tab.Mode}), {present} occupied, {labels.Length} labels" + (total is null ? "" : $", {total.Arrow} {total.Text}");
             return new Picture(
                 this with { Slots = named, Tooltip = tooltip is null ? Tooltip : tooltip.Next as IOpenTooltip },
                 tooltip is null ? labels : [.. labels, .. tooltip.Labels],
                 null,
                 tooltip?.Status ?? status,
                 tooltip is null ? shown : $"{shown}; {tooltip.Shown}",
-                new { Window = "stash", Tab, Slots = named, Labels = labels, Tooltip = tooltip?.Description }
+                new { Window = "stash", Tab, Slots = named, Labels = labels, Total = total, Tooltip = tooltip?.Description },
+                total is null ? null : [total]
             );
         }
     }

@@ -946,6 +946,9 @@
   <data name="OverlayRuneChain" xml:space="preserve">
     <value>Цепь рун · {0}</value>
   </data>
+  <data name="OverlayTabTotal" xml:space="preserve">
+    <value>Вкладка</value>
+  </data>
   <data name="ResetChain" xml:space="preserve">
     <value>Сбросить цепь рун</value>
   </data>
