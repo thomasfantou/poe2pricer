@@ -68,6 +68,9 @@ the newest release from github.com.
 - **Tablets**: a tab like the Waystones tab, one profile per kind of tablet (Breach,
   Expedition, Delirium, Ritual, Irradiated, Overseer, Abyss, Temple): uses left at least this
   many, and the kind's mods in groups.
+- **Only search if a group matches**: a tickbox above the groups of both tabs. The live price is
+  then asked only for an item that fits one of the groups (a waystone also by one of its
+  values, such as item rarity); any other shows `✗` and costs no request.
 
 ### How it runs
 
@@ -101,6 +104,7 @@ under 0.2 div, yellow under 1 div, orange from 1 div; the best item of a window 
 | red `!` | A greyed-out omen whose kind the symbol alone does not tell; put the mouse or cursor on it, the program reads its tooltip. |
 | `▲` `▼` | Remnant list: the best reward is scrolled out of view in that direction. |
 | `…` `–` `⏳` | Waystone or tablet tooltip: the trade site is being asked, has no listing, is busy or not reachable. |
+| grey `✗` | Waystone or tablet tooltip: nothing your profile looks for, so the trade site was not asked ("Only search if a group matches"). |
 | dot under a rune | Remnant list: the rune the row passes on, in the colour of its class. Gold: good for the loot (more rarity or more rares). Green: more monsters. Red: harder monsters. White: neither. |
 | red `✗` on a rune | Remnant list: the rune chain carries this rune already, choosing the row carries nothing new. Hollow while the link is provisional. |
 | framed tiles at the top | While the remnant list is open, the rune chain of this map: one tile per rune in the order chosen, framed in the class colour, one row per expedition. A thin frame is a provisional link (neither Esc nor the gamepad could be read). A faint row with a green `✓` is an expedition whose explosives are all placed. The mouse on a tile shows its name and effect. |
@@ -369,6 +373,8 @@ dotnet publish src/Poe2Pricer.App -c Release -r win-x64 --self-contained true -o
 
 The setup is packed from that folder with [Velopack](https://velopack.io)'s `vpk` tool
 (`dotnet tool install -g vpk`); `tools/build_release.py` does publish, zips and setup in one go.
+
+The tests: `dotnet test tests/Poe2Pricer.Tests` (no network, no game needed).
 
 The inputs of a build are fixed: `global.json` names the SDK version, and each project's
 `packages.lock.json` the package versions with their hashes. The release workflow restores in

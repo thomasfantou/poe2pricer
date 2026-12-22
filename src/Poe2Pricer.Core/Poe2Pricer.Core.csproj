@@ -11,6 +11,10 @@
     <Using Include="System.Net.Http" />
   </ItemGroup>
   <ItemGroup>
+    <!-- The tests take a tooltip through TooltipGameWindow's own steps. -->
+    <InternalsVisibleTo Include="Poe2Pricer.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- Built into the assembly: no loose file beside the program, nothing fetched at run time. -->
     <EmbeddedResource Include="../../data/fonts/Caveat-Bold.ttf" LogicalName="Caveat-Bold.ttf" />
     <EmbeddedResource Include="../../data/names/de.json" LogicalName="Names.de.json" />

@@ -75,6 +75,7 @@ public sealed class TabletsViewModel : ProfileTabViewModel<TabletProfile, Tablet
         {
             Loading = true;
             UsesMin = "";
+            OnlyMatching = false;
             LoadGroups([]);
             Loading = false;
             Changed();
@@ -136,6 +137,7 @@ public sealed class TabletsViewModel : ProfileTabViewModel<TabletProfile, Tablet
         {
             Kind = selectedKind,
             UsesMin = Int(UsesMin),
+            OnlyMatching = OnlyMatching,
             Groups = GroupsAs((text, min) => new TabletModRule(text, min)),
         };
 
@@ -152,6 +154,7 @@ public sealed class TabletsViewModel : ProfileTabViewModel<TabletProfile, Tablet
     {
         Loading = true;
         UsesMin = Shown(profile?.UsesMin);
+        OnlyMatching = profile?.OnlyMatching ?? false;
         LoadGroups((profile?.Groups ?? []).Select(g => (g.Kind, g.Rules.Select(r => (r.Text, r.Min)))));
         Loading = false;
         Refresh();

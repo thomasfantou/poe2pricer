@@ -135,6 +135,7 @@ public sealed class WaystonesViewModel : ProfileTabViewModel<WaystoneProfile, Wa
             TierMin = Int(TierMin), TierMax = Int(TierMax), RevivesMin = Int(RevivesMin), RevivesMax = Int(RevivesMax),
             ItemRarity = Int(ItemRarity), PackSize = Int(PackSize), MonsterRarity = Int(MonsterRarity), Effectiveness = Int(Effectiveness), DropChance = Int(DropChance),
             Corrupted = Corrupted.Value,
+            OnlyMatching = OnlyMatching,
             Groups = GroupsAs((text, min) => new WaystoneModRule(text, min)),
         };
 
@@ -175,6 +176,7 @@ public sealed class WaystonesViewModel : ProfileTabViewModel<WaystoneProfile, Wa
         Effectiveness = Shown(profile.Effectiveness);
         DropChance = Shown(profile.DropChance);
         Corrupted = CorruptedOptions.First(o => o.Value == profile.Corrupted);
+        OnlyMatching = profile.OnlyMatching;
         LoadGroups(profile.Groups.Select(g => (g.Kind, g.Rules.Select(r => (r.Text, r.Min)))));
         Loading = false;
         Changed();

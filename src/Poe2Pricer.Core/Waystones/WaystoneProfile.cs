@@ -24,6 +24,9 @@ public sealed record WaystoneProfile
     public CorruptedChoice Corrupted { get; init; } = CorruptedChoice.Any;
     // The mod rows in groups (ModGroup: and, or, not), joined by "and".
     public ModGroup<WaystoneModRule>[] Groups { get; init; } = [];
+    // At a tooltip the trade site is asked only for a waystone that fits a group or reaches one
+    // of the summary minimums (Wants).
+    public bool OnlyMatching { get; init; }
 
     public static readonly WaystoneProfile Empty = new();
 
@@ -33,8 +36,8 @@ public sealed record WaystoneProfile
     // Value equality over the lists too (a record compares arrays by reference): settings
     // saved and loaded again are the same settings.
     public bool Equals(WaystoneProfile? other) =>
-        other is not null && (Name, TierMin, TierMax, RevivesMin, RevivesMax, ItemRarity, PackSize, MonsterRarity, Effectiveness, DropChance, Corrupted)
-            == (other.Name, other.TierMin, other.TierMax, other.RevivesMin, other.RevivesMax, other.ItemRarity, other.PackSize, other.MonsterRarity, other.Effectiveness, other.DropChance, other.Corrupted)
+        other is not null && (Name, TierMin, TierMax, RevivesMin, RevivesMax, ItemRarity, PackSize, MonsterRarity, Effectiveness, DropChance, Corrupted, OnlyMatching)
+            == (other.Name, other.TierMin, other.TierMax, other.RevivesMin, other.RevivesMax, other.ItemRarity, other.PackSize, other.MonsterRarity, other.Effectiveness, other.DropChance, other.Corrupted, other.OnlyMatching)
         && Groups.SequenceEqual(other.Groups);
 
     public override int GetHashCode() => HashCode.Combine(Name, TierMin, TierMax, Effectiveness, MonsterRarity, Groups.Length);
@@ -56,14 +59,36 @@ public sealed record WaystoneProfile
             yield return (reading.Revives ?? 0) >= revivesMin;
         if (RevivesMax is { } revivesMax)
             yield return (reading.Revives ?? 0) <= revivesMax;
+        foreach (var met in Minimums(reading, tolerance))
+            yield return met;
+        if (Corrupted != CorruptedChoice.Any)
+            yield return Corrupted == CorruptedChoice.Yes == reading.Corrupted;
+        foreach (var met in Groups.Conditions(rule => Has(reading, rule, tolerance), rule => reading.Mods.Any(m => m.Mod.Text == rule.Text)))
+            yield return met;
+    }
+
+    // The summary minimums the profile sets, each as reached or not.
+    private IEnumerable<bool> Minimums(WaystoneReading reading, int tolerance)
+    {
         foreach (var (minimum, value) in new[] { (ItemRarity, reading.ItemRarity), (PackSize, reading.PackSize), (MonsterRarity, reading.MonsterRarity), (Effectiveness, reading.Effectiveness), (DropChance, reading.DropChance) })
             if (minimum is { } m)
                 yield return Tolerance.Reaches(value ?? 0, m, tolerance);
-        if (Corrupted != CorruptedChoice.Any)
-            yield return Corrupted == CorruptedChoice.Yes == reading.Corrupted;
-        bool Has(WaystoneModRule rule) => reading.Mods.Any(m => m.Mod.Text == rule.Text && (rule.Min is not { } min || m.Value is { } v && Tolerance.Reaches(Math.Abs(v), min, tolerance)));
-        foreach (var met in Groups.Conditions(Has, rule => reading.Mods.Any(m => m.Mod.Text == rule.Text)))
-            yield return met;
+    }
+
+    private static bool Has(WaystoneReading reading, WaystoneModRule rule, int tolerance) =>
+        reading.Mods.Any(m => m.Mod.Text == rule.Text && (rule.Min is not { } min || m.Value is { } v && Tolerance.Reaches(Math.Abs(v), min, tolerance)));
+
+    // Whether the waystone is worth a question to the trade site: any is, unless only those
+    // that match are asked for (OnlyMatching): it fits a group (GroupMatch) or reaches one of
+    // the summary minimums, which make a waystone worth something without any mod. Tier,
+    // revives and corrupted are no match: nearly every waystone would do.
+    public bool Wants(WaystoneReading reading, int tolerance)
+    {
+        if (!OnlyMatching)
+            return true;
+        var minimums = Minimums(reading, tolerance).ToList();
+        bool? group = Groups.AnyMatches(rule => Has(reading, rule, tolerance));
+        return group is null && minimums.Count == 0 || group == true || minimums.Contains(true);
     }
 
     // Every mod row of the groups of these kinds.
@@ -78,21 +103,29 @@ public sealed record WaystoneProfile
 
     // The profile a waystone's live question is asked in: of the saved profiles with any
     // condition, the one with the most conditions the waystone meets; on a tie the one in use
-    // in the tab, else the first saved. null: no profile with a condition is saved; the
-    // question is then the waystone itself (TradeQuery.ForReading).
+    // in the tab, else the first saved. A profile that does not want the waystone (Wants) is
+    // passed over. null: no profile with a condition is saved, the question is then the
+    // waystone itself (TradeQuery.ForReading); or none wants it (Unwanted), nothing is asked.
     public static WaystoneProfile? Choose(WaystoneSettings settings, WaystoneReading reading)
     {
         WaystoneProfile? best = null;
         int bestScore = -1;
         foreach (var profile in settings.Profiles)
         {
-            if (profile.ConditionCount() == 0)
+            if (profile.ConditionCount() == 0 || !profile.Wants(reading, settings.Tolerance))
                 continue;
             int score = profile.Satisfied(reading, settings.Tolerance);
             if (score > bestScore || score == bestScore && profile.Name == settings.Active && best?.Name != settings.Active)
                 (best, bestScore) = (profile, score);
         }
         return best;
+    }
+
+    // Whether profiles with a condition are saved and none of them wants the waystone.
+    public static bool Unwanted(WaystoneSettings settings, WaystoneReading reading)
+    {
+        var asking = settings.Profiles.Where(p => p.ConditionCount() > 0).ToList();
+        return asking.Count > 0 && !asking.Any(p => p.Wants(reading, settings.Tolerance));
     }
 }
 

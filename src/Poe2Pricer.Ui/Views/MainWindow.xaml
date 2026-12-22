@@ -710,6 +710,10 @@
                "and", every added one "or" until changed. -->
           <GroupBox Header="{views:Text GroupWaystoneMods}" Style="{StaticResource Section}">
             <StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <CheckBox Content="{views:Text OnlyMatching}" IsChecked="{Binding OnlyMatching}" Style="{StaticResource Check}"/>
+                <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipWaystoneOnlyMatching}"/>
+              </StackPanel>
               <ItemsControl ItemsSource="{Binding Groups}" Focusable="False">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate DataType="{x:Type vm:GroupViewModel}">
@@ -843,6 +847,10 @@
                "and", every added one "or" until changed. -->
           <GroupBox Header="{views:Text GroupWaystoneMods}" Style="{StaticResource Section}">
             <StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <CheckBox Content="{views:Text OnlyMatching}" IsChecked="{Binding OnlyMatching}" Style="{StaticResource Check}"/>
+                <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipTabletOnlyMatching}"/>
+              </StackPanel>
               <ItemsControl ItemsSource="{Binding Groups}" Focusable="False">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate DataType="{x:Type vm:GroupViewModel}">

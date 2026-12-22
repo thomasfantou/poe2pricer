@@ -13,6 +13,8 @@ public sealed record TabletProfile
     public int? UsesMin { get; init; }
     // The mod rows in groups (ModGroup: and, or, not), joined by "and".
     public ModGroup<TabletModRule>[] Groups { get; init; } = [];
+    // At a tooltip the trade site is asked only for a tablet that fits a group (Wants).
+    public bool OnlyMatching { get; init; }
 
     // Rows a group of the Tablets tab takes at most: a tablet carries four mods.
     public const int MaxRules = 4;
@@ -21,7 +23,7 @@ public sealed record TabletProfile
     public TabletKind? KindOf() => TabletMods.KindNamed(Kind);
 
     public bool Equals(TabletProfile? other) =>
-        other is not null && (Kind, UsesMin) == (other.Kind, other.UsesMin) && Groups.SequenceEqual(other.Groups);
+        other is not null && (Kind, UsesMin, OnlyMatching) == (other.Kind, other.UsesMin, other.OnlyMatching) && Groups.SequenceEqual(other.Groups);
 
     public override int GetHashCode() => HashCode.Combine(Kind, UsesMin, Groups.Length);
 
@@ -34,9 +36,21 @@ public sealed record TabletProfile
         if (UsesMin is { } uses)
             yield return (reading.Uses ?? 0) >= uses;
         var paired = Groups.Paired();
-        bool Has(TabletModRule rule) => reading.Mods.Any(m => rule.Names(m.Mod, !paired.Contains(rule)) && (rule.Min is not { } min || m.Value is { } v && Tolerance.Reaches(Math.Abs(v), min, tolerance)));
-        foreach (var met in Groups.Conditions(Has, rule => reading.Mods.Any(m => rule.Names(m.Mod, !paired.Contains(rule)))))
+        foreach (var met in Groups.Conditions(rule => Has(reading, rule, tolerance, paired), rule => reading.Mods.Any(m => rule.Names(m.Mod, !paired.Contains(rule)))))
             yield return met;
+    }
+
+    private static bool Has(TabletReading reading, TabletModRule rule, int tolerance, HashSet<TabletModRule> paired) =>
+        reading.Mods.Any(m => rule.Names(m.Mod, !paired.Contains(rule)) && (rule.Min is not { } min || m.Value is { } v && Tolerance.Reaches(Math.Abs(v), min, tolerance)));
+
+    // Whether a tablet of the kind is worth a question to the trade site: any is, unless only
+    // those that fit a group are asked for (OnlyMatching, GroupMatch).
+    public bool Wants(TabletReading reading, int tolerance)
+    {
+        if (!OnlyMatching)
+            return true;
+        var paired = Groups.Paired();
+        return Groups.AnyMatches(rule => Has(reading, rule, tolerance, paired)) ?? true;
     }
 
     public int ConditionCount() => (UsesMin is null ? 0 : 1) + Groups.Sum(g => g.Kind == GroupKind.Or ? (g.Rules.Length > 0 ? 1 : 0) : g.Rules.Length);

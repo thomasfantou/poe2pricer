@@ -912,4 +912,16 @@ Was GGG zu Drittprogrammen gesagt hat, mit Quellen, und was das für dieses Prog
   <data name="RunesNotSaved" xml:space="preserve">
     <value>Die Runen-Klassen konnten nicht geschrieben werden: {0}</value>
   </data>
+  <data name="OnlyMatching" xml:space="preserve">
+    <value>Nur suchen, wenn eine Gruppe passt</value>
+  </data>
+  <data name="TipTabletOnlyMatching" xml:space="preserve">
+    <value>Am Tooltip wird die Trade-Seite nur nach einem Tablet gefragt, das zu mindestens einer Gruppe passt: jeder Mod einer „und“-Gruppe oder irgendein Mod einer „oder“-Gruppe, mit den eingetragenen Werten. „nicht“-Gruppen zählen hier nicht. Jedes andere Tablet zeigt ✗ und kostet keine Anfrage; die Taste „Live-Preis erzwingen“ fragt trotzdem. Suchtext und „Preis abfragen“ bleiben, wie sie sind.</value>
+  </data>
+  <data name="TipWaystoneOnlyMatching" xml:space="preserve">
+    <value>Am Tooltip wird die Trade-Seite nur nach einem Waystone gefragt, der zu mindestens einer Gruppe passt (jeder Mod einer „und“-Gruppe oder irgendein Mod einer „oder“-Gruppe, mit den eingetragenen Werten) oder einen der Werte des Profils für Item-Seltenheit, Gruppengröße, Monster-Seltenheit, Effektivität oder Drop-Chance erreicht. „nicht“-Gruppen zählen hier nicht. Jeder andere Waystone zeigt ✗ und kostet keine Anfrage, außer ein anderes Profil will ihn; die Taste „Live-Preis erzwingen“ fragt trotzdem. Suchtext und „Preis abfragen“ bleiben, wie sie sind.</value>
+  </data>
+  <data name="TooltipUnwanted" xml:space="preserve">
+    <value>nichts, was das Profil sucht, nicht gefragt</value>
+  </data>
 </root>

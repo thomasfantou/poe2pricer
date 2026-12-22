@@ -909,4 +909,16 @@ What GGG has said about third-party tools, with the sources, and what that means
   <data name="RunesNotSaved" xml:space="preserve">
     <value>The rune classes could not be written: {0}</value>
   </data>
+  <data name="OnlyMatching" xml:space="preserve">
+    <value>Only search if a group matches</value>
+  </data>
+  <data name="TipTabletOnlyMatching" xml:space="preserve">
+    <value>At a tooltip the trade site is asked only for a tablet that fits at least one group: every mod of an "and" group, or any mod of an "or" group, with the values you set. "not" groups do not count here. Any other tablet shows ✗ and costs no request; the key "Force live price" asks all the same. The search text and "Refresh price" stay as they are.</value>
+  </data>
+  <data name="TipWaystoneOnlyMatching" xml:space="preserve">
+    <value>At a tooltip the trade site is asked only for a waystone that fits at least one group (every mod of an "and" group, or any mod of an "or" group, with the values you set) or reaches one of the profile's values for item rarity, pack size, monster rarity, effectiveness or drop chance. "not" groups do not count here. Any other waystone shows ✗ and costs no request, unless another profile wants it; the key "Force live price" asks all the same. The search text and "Refresh price" stay as they are.</value>
+  </data>
+  <data name="TooltipUnwanted" xml:space="preserve">
+    <value>nothing the profile looks for, not asked</value>
+  </data>
 </root>

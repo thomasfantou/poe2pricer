@@ -446,13 +446,17 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             // no question, it would price any item of the tier or kind. Unidentified: no
             // question either, the base's price is not the item's.
             bool tooltipPrice = (context.Settings.LiveTradePrice || Exact) && Reading.Understood && !Reading.Unidentified;
+            // Nothing the profile looks for (OnlyMatching): no question, it would spend one of the
+            // few the site allows. The exact-price key asks all the same.
+            bool unwanted;
             int tolerance;
             Func<ITradePrices, string, CancellationToken, Task<TradeAnswer>> ask;
             if (Reading.Waystone is { } waystone)
             {
                 var settings = context.Settings.Waystones;
                 var profile = Exact ? null : WaystoneProfile.Choose(settings, waystone);
-                (profileName, tolerance, matches) = (profile?.Name ?? "", settings.Tolerance, profile?.Matches(waystone, settings.Tolerance) ?? true);
+                unwanted = !Exact && WaystoneProfile.Unwanted(settings, waystone);
+                (profileName, tolerance, matches) = (profile?.Name ?? "", settings.Tolerance, profile?.Matches(waystone, settings.Tolerance) ?? !unwanted);
                 ask = (source, league, token) => source.ForAsync(waystone, profile, tolerance, league, token);
             }
             else
@@ -461,16 +465,17 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
                 var settings = context.Settings.Tablets;
                 var profile = Exact ? null : settings.For(tablet.Kind);
                 (profileName, tolerance, matches) = (profile?.Kind ?? "", settings.Tolerance, profile?.Matches(tablet, settings.Tolerance) ?? true);
+                unwanted = profile?.Wants(tablet, settings.Tolerance) == false;
                 ask = (source, league, token) => source.ForAsync(tablet, profile, tolerance, league, token);
             }
-            string asIn = profileName.Length > 0 ? profileName : Texts.Get("TooltipExact");
+            string asIn = profileName.Length > 0 ? profileName : unwanted ? "–" : Texts.Get("TooltipExact");
             var fetch = Fetch;
             var now = DateTimeOffset.UtcNow;
             // No listing: asked again after AskAgainAfter; not asked (the site's limit, its
             // refusal, no rates yet): once the site is free again, at the soonest TradeRetry.
             bool askAgain = Priced && Price is null && Answer is { } said
                 && now - AskedAt > (said.Asked ? Tune.AskAgainAfter : Max(said.RetryIn, Tune.TradeRetry));
-            if (Price is null && (!Priced || askAgain) && fetch is null && tooltipPrice && Kind.Prices is { } source && !context.Observe)
+            if (Price is null && (!Priced || askAgain) && fetch is null && tooltipPrice && !unwanted && Kind.Prices is { } source && !context.Observe)
             {
                 string what = Reading.What;
                 context.Log(askAgain ? $"{what} price: asking again" : $"{what} price: asking for {Reading.Title}{(Reading.Waystone is { } w ? ", " + Summary(w) : "")}, as {asIn}");
@@ -512,14 +517,15 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             {
                 // No price yet at the title bar, a grey mark where it will stand: asking "…",
                 // no listing "–", the site busy "⏳" (21.10.2026: in the game the three
-                // looked alike, nothing at all).
-                string mark = fetch is not null ? "…" : Answer is { Asked: false } ? "⏳" : Priced ? "–" : "…";
+                // looked alike, nothing at all), nothing the profile looks for "✗".
+                string mark = unwanted ? "✗" : fetch is not null ? "…" : Answer is { Asked: false } ? "⏳" : Priced ? "–" : "…";
                 labels.Add(new(TitleBar(), null, mark, "ex", Tier.Low, false, Row: true, AlignRight: true));
             }
             string priceText = Price is not null ? labels[0].Text!
                 : !Reading.Understood ? Texts.Get("TooltipNotRead")
                 : Reading.Unidentified ? Texts.Get("TooltipUnidentified")
                 : !tooltipPrice ? Texts.Get("WaystonePriceOff")
+                : unwanted ? Texts.Get("TooltipUnwanted")
                 : fetch is not null ? Texts.Get("WaystonePriceAsking")
                 : Answer is { Asked: false } busy ? busy.Reason()
                 : Texts.Get("WaystoneNoPrice");

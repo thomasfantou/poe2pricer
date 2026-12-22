@@ -415,6 +415,20 @@ public abstract class ProfileTabViewModel<TProfile, TSettings> : ObservableObjec
 
     public string Tolerance { get => tolerance; set { SetProperty(ref tolerance, value); ToleranceInvalid = false; } }
 
+    // The tickbox above the groups: at a tooltip the trade site is asked only for an item that
+    // fits a group (TabletProfile.OnlyMatching, WaystoneProfile.OnlyMatching).
+    public bool OnlyMatching
+    {
+        get => onlyMatching;
+        set
+        {
+            if (SetProperty(ref onlyMatching, value))
+                Changed();
+        }
+    }
+
+    private bool onlyMatching;
+
     public bool ToleranceInvalid { get => toleranceInvalid; protected set => SetProperty(ref toleranceInvalid, value); }
 
     // The search text for the game's stash search, from the fields as they stand.
