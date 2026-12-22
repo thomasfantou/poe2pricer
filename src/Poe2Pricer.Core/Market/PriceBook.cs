@@ -54,7 +54,7 @@ public sealed class PriceBook(string league)
 
     public IEnumerable<string> Names => byName.Keys;
 
-    // Item art per exchange item (poe.ninja path below web.poecdn.com) and its category, for
+    // Item art per exchange item (the address poe.ninja names) and its category, for
     // the symbol comparison in stash tabs. Also items without a price line have one.
     // The names with a price as the client of a language shows them, each with its English
     // name; built once per language when first asked for.

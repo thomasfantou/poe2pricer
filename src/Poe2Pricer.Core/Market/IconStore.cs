@@ -17,6 +17,10 @@ public sealed partial class IconStore : IDisposable
     private readonly ConcurrentDictionary<string, Mat?> loaded = new(StringComparer.OrdinalIgnoreCase);
     private readonly SemaphoreSlim fetching = new(1, 1);
 
+    // Where the art may come from, whatever a price answer names: poe.ninja's own server (WebP,
+    // since December 2026) and the game's image service (PNG, before that).
+    private static readonly string[] Servers = ["assets.poe.ninja", "web.poecdn.com"];
+
     // fetch: false for the golden-master check and the tests — only what is on disk counts,
     // nothing is downloaded into the frozen data.
     private readonly bool fetch;
@@ -75,15 +79,16 @@ public sealed partial class IconStore : IDisposable
     private static ReadOnlySpan<byte> PngSignature => [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
     private static ReadOnlySpan<byte> PngEnd => [0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82]; // "IEND" and its CRC, the last bytes of every whole PNG
 
-    // The art comes from the network, and this is the one place where such data meets a
-    // parser. It is decoded by the Windows Imaging Component (the decoder of the Explorer and
-    // the browsers, patched with Windows), not by the one OpenCV ships, and only after the
-    // file's own header has passed: a PNG with an alpha channel, no larger than IconMaxEdge a
-    // side — a header naming a huge picture is refused before any decoder sets memory aside
-    // for it. A cut-off file is refused by its end (the decoder would read what is there and
-    // fill the rest, and the half picture would stay for good). null: not such a picture.
-    // BGRA with straight alpha, as OpenCV read it before (StashIdentifier takes the alpha as
-    // the mask).
+    // The art comes from the network, and here such data meets a parser (a WebP file before
+    // that in WebPicture, which makes it the PNG read here). It is decoded by the Windows
+    // Imaging Component (the decoder of the Explorer and the browsers, patched with
+    // Windows), not by the one OpenCV ships, and only after the file's own header has
+    // passed: a PNG with an alpha channel, no larger than IconMaxEdge a side — a header
+    // naming a huge picture is refused before any decoder sets memory aside for it. A
+    // cut-off file is refused by its end (the decoder would read what is there and fill the
+    // rest, and the half picture would stay for good). null: not such a picture. BGRA with
+    // straight alpha, as OpenCV read it before (StashIdentifier takes the alpha as the
+    // mask).
     private static Mat? Decode(string file)
     {
         try
@@ -170,12 +175,18 @@ public sealed partial class IconStore : IDisposable
                         var file = FileOf(item.Name);
                         if (File.Exists(file))
                             return; // fetched meanwhile by an overlapping run
-                        // The path is poe.ninja's word; only art below the image server is
+                        // The path is poe.ninja's word; only art below the image servers is
                         // fetched. An absolute address in the answer would take the request
-                        // anywhere (HttpClient prefers it to the base), so it counts as none.
-                        if (!Uri.TryCreate(client.BaseAddress, item.Path, out var address) || address.Scheme != Uri.UriSchemeHttps || address.Host != client.BaseAddress!.Host)
+                        // anywhere (HttpClient prefers it to the base), so any other counts as none.
+                        if (!Uri.TryCreate(client.BaseAddress, item.Path, out var address) || address.Scheme != Uri.UriSchemeHttps || !Servers.Contains(address.Host))
                             return;
                         var bytes = await client.GetByteArrayAsync(address, t);
+                        if (WebPicture.Is(bytes))
+                        {
+                            if (WebPicture.ToPng(bytes) is not { } png)
+                                return;
+                            bytes = png;
+                        }
                         await File.WriteAllBytesAsync(file + ".part", bytes, t);
                         File.Move(file + ".part", file, overwrite: true);
                         // Under the lock of Get: a reader that has just seen "no file"

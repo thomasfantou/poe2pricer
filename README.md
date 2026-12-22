@@ -3,7 +3,8 @@
 Price overlay for Path of Exile 2. It reads the picture of the game window and writes prices
 from poe.ninja next to what it recognises. It presses no keys, clicks nothing and sends nothing
 about you anywhere. What it does request: prices from poe.ninja and the item images they refer
-to from web.poecdn.com, the community ratings of the island rumours from Gnejs PoE Tools and a
+to from assets.poe.ninja or web.poecdn.com, the community ratings of the island rumours from
+Gnejs PoE Tools and a
 public Google sheet, waystone and tablet prices from the trade site of pathofexile.com (the
 item's values and mods, nothing else), and, if you leave "Check for updates" on, once per start
 the newest release from github.com.
@@ -285,7 +286,7 @@ here, about 23,000 lines of C#; the files that talk to the network are
   game's own settings file, for the popup size, the text size and the client's language, and
   the game's `logs\Client.txt`, only for the lines that name the area you enter, so that the
   rune chain can start anew with each map, and the one that names the game's version; nothing else of that file is read, kept or sent.
-- It sends nothing about you. Its requests go to a fixed set of hosts, all HTTPS: poe.ninja (prices), web.poecdn.com (item art, only paths below that host whatever the
+- It sends nothing about you. Its requests go to a fixed set of hosts, all HTTPS: poe.ninja (prices), assets.poe.ninja and web.poecdn.com (item art, only from these two whatever the
   price answer names), poe.gnejs.app and docs.google.com (rumour ratings; the sheet download is
   redirected to googleusercontent.com), api.github.com and github.com (the update check and the
   update itself; the release files come from release-assets.githubusercontent.com), and
