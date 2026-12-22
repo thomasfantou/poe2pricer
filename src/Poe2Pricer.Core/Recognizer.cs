@@ -15,9 +15,10 @@ public sealed class Recognizer
     private const int Columns = 12,
         Rows = 10;
 
-    private readonly Catalog catalog;
-    private readonly Dictionary<string, CatalogItem> byId;
-    private readonly List<Reference> references = [];
+    // Replaced as a whole by Add, never changed: a look that is running keeps what it began with.
+    private volatile Catalog catalog;
+    private volatile Dictionary<string, CatalogItem> byId;
+    private volatile List<Reference> references = [];
 
     private sealed record Reference(
         CatalogItem Item,
@@ -63,6 +64,26 @@ public sealed class Recognizer
     private void AddReferences(string dataDirectory, CatalogItem item)
     {
         using var loaded = Cv2.ImRead(Path.Combine(dataDirectory, item.Image), ImreadModes.Unchanged);
+        AddReferences(references, loaded, item);
+    }
+
+    // Items beside the catalogue's, while the program runs (Market.NewItems). Picture: with its
+    // alpha, as the files of the catalogue. Sizes: in cells; more than one where it is not known.
+    // The items first, then their pictures: a look never finds a picture without its item.
+    public void Add(IReadOnlyCollection<(CatalogItem Item, Mat Picture, (int Width, int Height)[] Sizes)> more)
+    {
+        var all = new List<Reference>(references);
+        foreach (var (item, picture, sizes) in more)
+        foreach (var (width, height) in sizes)
+            AddReferences(all, picture, item with { Width = width, Height = height });
+        var items = catalog.Items.Concat(more.Select(m => m.Item)).ToArray();
+        byId = items.ToDictionary(i => i.Id);
+        references = all;
+        catalog = catalog with { Items = items };
+    }
+
+    private static void AddReferences(List<Reference> references, Mat loaded, CatalogItem item)
+    {
         if (loaded.Empty() || loaded.Channels() != 4 || item.Width > 2 || item.Height > 4)
             return;
         using var rgba = FitToSlot(loaded, item);

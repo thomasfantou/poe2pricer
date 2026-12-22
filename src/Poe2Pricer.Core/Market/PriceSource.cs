@@ -44,6 +44,9 @@ public sealed class NinjaPrices : IPrices, IDisposable
     // A refresh in the background failed; the old prices stay in use.
     public event Action<Exception>? Failed;
 
+    // Prices were loaded, the first ones and every refresh (NewItems looks at them).
+    public event Action<PriceBook>? Loaded;
+
     public PriceBook? Ready => current;
 
     // true: another league, its prices are being loaded now.
@@ -109,6 +112,7 @@ public sealed class NinjaPrices : IPrices, IDisposable
                     waiting?.TrySetResult(book);
                     waiting = null;
                 }
+                Loaded?.Invoke(book);
                 return book;
             },
             token

@@ -18,6 +18,9 @@ public sealed class InventoryItems(Catalog catalog, RarityCorners corners)
     // a lead of .16 at most. Larger ones: a unique .93, a rare taken for a unique .64.
     private const double Minimum = .70, Lead = .045, SureFrom = .80, WeakLead = .20, LargeMinimum = .75;
 
+    // The one this was made for: it grows while the program runs (NewItems).
+    public Catalog Catalog { get; } = catalog;
+
     private readonly Dictionary<string, CatalogItem> byId = catalog.Items.ToDictionary(i => i.Id);
     private readonly ILookup<string, CatalogItem> byPicture = catalog.Items.ToLookup(i => i.Image);
 

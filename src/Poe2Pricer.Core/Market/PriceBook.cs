@@ -77,6 +77,12 @@ public sealed class PriceBook(string league)
 
     public IReadOnlyDictionary<string, (string Path, string Category)> Images => images;
 
+    // The addresses of the uniques' pictures (NewItems). Not among Images: those are what a slot of
+    // a stash tab is compared with.
+    private readonly Dictionary<string, string> uniqueArt = new(StringComparer.OrdinalIgnoreCase);
+
+    public IReadOnlyDictionary<string, string> UniqueArt => uniqueArt;
+
     // Name read by OCR: exact after folding quotes, else the closest name within 1 edit per
     // 8 letters (OCR of the reward list is clean; a count "1x" read as "lx" at most).
     // A number in a name is not a slip of the reading: a name whose numbers differ is another
@@ -213,6 +219,8 @@ public sealed class PriceBook(string league)
                 g.Key,
                 new(best["primaryValue"]!.GetValue<decimal>() * toDivine, exPerDiv, best["listingCount"]?.GetValue<int>(), category)
             );
+            if (best["icon"]?.GetValue<string>() is { } icon)
+                uniqueArt.TryAdd(g.Key, icon);
         }
     }
 }

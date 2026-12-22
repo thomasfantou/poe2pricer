@@ -186,6 +186,9 @@ public static class Program
         var gameConfig = new GameConfig(settings.GameConfigFile);
         using var screen = new WindowsGameScreen(gameConfig);
         using var prices = new NinjaPrices(settings);
+        // What poe.ninja prices and the catalogue does not know is recognised from then on.
+        var newItems = new NewItems(pipeline, FileLog.Write);
+        prices.Loaded += book => Task.Run(() => newItems.AddAsync(book));
         var rumourBook = RumourBook.LoadCached();
         // The trade site, asked for waystone prices with poe.ninja's rates for the currencies.
         using var trade = new TradeClient(() => prices.Ready, FileLog.Write);
@@ -758,6 +761,7 @@ public static class Program
         using var ninja = new NinjaClient();
         var book = ninja.PricesAsync(settings.League ?? NinjaClient.DefaultLeague(ninja.LeaguesAsync().GetAwaiter().GetResult())).GetAwaiter().GetResult();
         pipeline.Icons.EnsureAsync(book.Images.Select(p => (p.Key, p.Value.Path))).GetAwaiter().GetResult();
+        new NewItems(pipeline, Console.WriteLine).AddAsync(book).GetAwaiter().GetResult();
         // The client's language and UI Text Size when the picture was taken, as the test world
         // takes them from testdata/languages.json and textsizes.json.
         string gameLanguage = Environment.GetEnvironmentVariable("POE2PRICER_GAME_LANGUAGE") is { Length: > 0 } lang ? lang : GameLanguage.English;

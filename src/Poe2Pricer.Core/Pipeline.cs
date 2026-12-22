@@ -9,8 +9,9 @@ public sealed class Pipeline : IDisposable
 {
     public FavoursLocator Locator { get; }
     public Recognizer Recognizer { get; }
-    public OmenGroups Groups { get; }
-    public RarityCorners Corners { get; }
+    public OmenGroups Groups { get; private set; }
+    public RarityCorners Corners { get; private set; }
+    private readonly string uiDirectory;
     public OccluderDetector Occluders { get; }
     public SelectionDetector Selection { get; }
     public TitleReader Titles { get; }
@@ -36,6 +37,7 @@ public sealed class Pipeline : IDisposable
     // user's folder); null: none are kept.
     public Pipeline(string dataDirectory, string uiDirectory, IconStore? icons = null, RumourShapes? rumourShapes = null)
     {
+        this.uiDirectory = uiDirectory;
         Locator = new FavoursLocator(uiDirectory);
         Recognizer = new Recognizer(dataDirectory, useLearnedReferences: true);
         Groups = new OmenGroups(Recognizer.Catalog);
@@ -52,6 +54,14 @@ public sealed class Pipeline : IDisposable
         Runes = new Runes.RuneBook(Path.Combine(Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(uiDirectory)) ?? uiDirectory, "runes"));
         Icons = icons ?? new IconStore();
         Identifier = new StashIdentifier(Icons);
+    }
+
+    // Items the shipped catalogue does not have (NewItems), for every look from now on.
+    public void Learn(IReadOnlyCollection<(CatalogItem Item, Mat Picture, (int Width, int Height)[] Sizes)> more)
+    {
+        Recognizer.Add(more);
+        Groups = new OmenGroups(Recognizer.Catalog);
+        Corners = new RarityCorners(uiDirectory, Recognizer.Catalog);
     }
 
     // Keyboard UI: game tooltips in the band beside the remnant list, where its labels lie.

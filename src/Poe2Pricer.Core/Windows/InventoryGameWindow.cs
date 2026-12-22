@@ -30,7 +30,10 @@ public sealed class InventoryGameWindow(Pipeline pipeline, IReadOnlyList<IGameWi
     // The panel moved by more than this: read anew.
     private const int PlaceSlack = 2;
 
-    private readonly InventoryItems items = new(pipeline.Recognizer.Catalog, pipeline.Corners);
+    private InventoryItems items = new(pipeline.Recognizer.Catalog, pipeline.Corners);
+
+    // Made anew when items were added to the catalogue (NewItems).
+    private InventoryItems Items => ReferenceEquals(items.Catalog, pipeline.Recognizer.Catalog) ? items : items = new(pipeline.Recognizer.Catalog, pipeline.Corners);
 
     public WindowProfile Profile { get; } = new("Inventory", AutoSwitch.Inventory);
 
@@ -47,9 +50,10 @@ public sealed class InventoryGameWindow(Pipeline pipeline, IReadOnlyList<IGameWi
         var popups = Task.Run(() => Popups(frame, grid));
         try
         {
+            var catalog = pipeline.Recognizer.Catalog;
             var all = Read(frame.Image, grid, Enumerable.Range(0, Cells));
             var covered = CoveredBy(await popups, grid);
-            var state = State.Empty(grid).With(frame.Image, grid, Enumerable.Range(0, Cells).Where(c => !covered.Contains(c)).ToHashSet(), all.Where(i => !CellsOf(i).Any(covered.Contains))) with { Settled = true };
+            var state = State.Empty(grid).With(frame.Image, grid, Enumerable.Range(0, Cells).Where(c => !covered.Contains(c)).ToHashSet(), all.Where(i => !CellsOf(i).Any(covered.Contains))) with { Settled = true, Catalog = catalog };
             context.Log($"inventory: {state.Items.Length} items told for certain, {covered.Count} cells covered");
             return new Open(this, grid, state, await tooltip, hosted);
         }
@@ -107,6 +111,7 @@ public sealed class InventoryGameWindow(Pipeline pipeline, IReadOnlyList<IGameWi
             using var to = new Mat(picture, new Rect(box.X - grid.Bounds.X, box.Y - grid.Bounds.Y, box.Width, box.Height));
             from.CopyTo(to);
         }
+        var items = Items;
         return pipeline
             .Recognizer.Recognize(picture, grid with { Bounds = grid.Bounds with { X = 0, Y = 0 } })
             .Items.Select(i => items.Read(frame, i with { Bounds = i.Bounds with { X = i.Bounds.X + grid.Bounds.X, Y = i.Bounds.Y + grid.Bounds.Y } }))
@@ -118,8 +123,9 @@ public sealed class InventoryGameWindow(Pipeline pipeline, IReadOnlyList<IGameWi
     // (the shares of blue and green, and the brightness).
     // Means: the brightness (MeansOf) on the picture last compared, so that a glance at an
     // unchanged picture ends there. Dark: the cells that were covered on it. Settled: nothing
-    // changed and nothing was covered or uncovered since all was read (Open.Settle).
-    internal sealed record State(CellMemory Memory, InventoryItem[] Items, (double Blue, double Green, double Light)[] Colours, double[] Means, int[] Dark, bool Settled)
+    // changed and nothing was covered or uncovered since all was read (Open.Settle). Catalog: the
+    // one all was read with; items added since (NewItems) may be among what was not known then.
+    internal sealed record State(CellMemory Memory, InventoryItem[] Items, (double Blue, double Green, double Light)[] Colours, double[] Means, int[] Dark, bool Settled, Catalog? Catalog = null)
     {
         public static State Empty(FavoursGrid grid) => new(CellMemory.Empty(grid), [], new (double, double, double)[Cells], [], [], false);
 
@@ -256,8 +262,9 @@ public sealed class InventoryGameWindow(Pipeline pipeline, IReadOnlyList<IGameWi
         {
             var kept = State.Items.Where(i => CellsOf(i).Any(c => covered.Contains(c) || State.Dark.Contains(c))).SelectMany(CellsOf).ToHashSet();
             var cells = Enumerable.Range(0, Cells).Where(c => !covered.Contains(c) && !kept.Contains(c)).ToHashSet();
+            var catalog = Pipeline.Recognizer.Catalog;
             var state = State.With(frame.Image, Grid, cells, Kind.Read(frame.Image, Grid, cells));
-            state = state with { Dark = Compare(frame.Image, Grid, state).Dark, Settled = true };
+            state = state with { Dark = Compare(frame.Image, Grid, state).Dark, Settled = true, Catalog = catalog };
             if (!state.Items.SequenceEqual(State.Items))
                 context.Log($"inventory: settled, {state.Items.Length} items told for certain, {covered.Count} cells covered");
             return this with { State = state };
@@ -309,6 +316,8 @@ public sealed class InventoryGameWindow(Pipeline pipeline, IReadOnlyList<IGameWi
                 return null;
             }
             var next = Compared(frame.Image, context);
+            if (!ReferenceEquals(next.State.Catalog, Pipeline.Recognizer.Catalog))
+                next = next with { State = next.State with { Settled = false } };
             // Cells that lay under a popup at every look so far cannot be compared: whether they
             // are free is told by looking for the popups.
             var never = Enumerable.Range(0, Cells).Where(c => !next.State.Memory.Stored(c)).ToArray();
