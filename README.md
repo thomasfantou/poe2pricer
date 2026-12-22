@@ -8,8 +8,8 @@
 > - finds the game in the GeForce NOW window and leaves out the black bars around the stream
 > - prices in the inventory, also beside a special stash tab
 > - recognises new items that poe.ninja has a price for and the original does not know
-> - fewer requests to the trade site: mod tiers, "Only search if a group matches", and at most 25
->   requests in five minutes
+> - fewer requests to the trade site: mod tiers, "Only search if a group matches", and a
+>   limit on all requests together
 >
 > The [releases](https://github.com/saxe78/poe2pricer/releases) linked below are those of the
 > original and have none of this; for this version, [build it from source](#build-from-source).
@@ -319,7 +319,7 @@ here, about 23,000 lines of C#; the files that talk to the network are
   with the query as JSON — a profile's values or the item's — then a GET for the listings; only
   with the live price switched on in the settings, with `Alt+D`, or on "Refresh price" in the
   Waystones or Tablets tab, within the limits the site states in its answers, never more than 25
-  requests in five minutes, none at all while the site refuses, and after a
+  requests at once and then three every two minutes, none at all while the site refuses, and after a
   failure only after a pause; without an account or session). An answer
   is read up to 32 MB, except the update package, which Velopack downloads.
 - It reads two inputs beside the picture, both only to tell a choice from a cancel in the

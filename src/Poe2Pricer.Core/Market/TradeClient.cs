@@ -29,8 +29,8 @@ public sealed class TradeClient : ITradePrices, IDisposable
     public static readonly TimeSpan Down = TimeSpan.FromSeconds(60), DownMax = TimeSpan.FromMinutes(10);
 
     // All requests together, whatever the site states for each kind (RequestBudget).
-    public const int TotalMax = 25;
-    public static readonly TimeSpan TotalPeriod = TimeSpan.FromMinutes(5);
+    public const int TotalAtOnce = 25;
+    public const double TotalPerMinute = 1.5;
 
     // Fetched together: the site takes up to ten ids per fetch.
     public const int Listings = 10;
@@ -52,7 +52,7 @@ public sealed class TradeClient : ITradePrices, IDisposable
     private readonly Func<PriceBook?> rates;
     private readonly Action<string> log;
     private readonly RateLimit search = new(), fetch = new();
-    private readonly RequestBudget budget = new(TotalMax, TotalPeriod);
+    private readonly RequestBudget budget = new(TotalAtOnce, TotalPerMinute);
     private readonly Dictionary<string, (DateTimeOffset At, TradeAnswer Answer)> cache = [];
     private readonly SemaphoreSlim one = new(1, 1);
     private int failures;
