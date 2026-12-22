@@ -44,13 +44,20 @@ public static class GameCapture
         public void Dispose() => Picture.Dispose();
     }
 
+    // GeForce NOW draws the stream in its main window and names the game in the title ("Path of
+    // Exile 2 on GeForce NOW", "GeForce NOW" while nothing is streamed; seen live 22.12.2026).
+    // Only while it streams this game is its window the game's.
+    public static bool StreamsGame(string title) => title.StartsWith("Path of Exile 2", StringComparison.OrdinalIgnoreCase);
+
     public static nint FindGame()
     {
         foreach (var p in Process.GetProcesses())
         {
             try
             {
-                if (p.ProcessName.StartsWith("PathOfExile", StringComparison.OrdinalIgnoreCase) && p.MainWindowHandle != 0)
+                bool game = p.ProcessName.StartsWith("PathOfExile", StringComparison.OrdinalIgnoreCase)
+                    || (p.ProcessName.Equals("GeForceNOW", StringComparison.OrdinalIgnoreCase) && StreamsGame(p.MainWindowTitle));
+                if (game && p.MainWindowHandle != 0)
                     return p.MainWindowHandle;
             }
             catch (InvalidOperationException) { }
