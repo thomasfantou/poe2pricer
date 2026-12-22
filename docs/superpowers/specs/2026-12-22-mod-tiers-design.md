@@ -46,13 +46,32 @@ does both: it says which items are worth a request, and what to ask for.
   | Expedition | 24 of 40 | 1 of 30 |
   | Irradiated | 35 of 40 | 4 of 30 |
   | Ritual | 31 of 40 | 0 of 30 |
+  | Breach | 27 of 40 | 0 of 30 |
+  | Overseer | 30 of 40 | 3 of 30 |
+  | Temple | 5 of 40 | 0 of 30 |
   | Waystones, tier 15 | 33 of 40 | 0 of 30 |
 
-  Breach, Overseer and Temple Tablets: guides only, not checked against dear ones. The minimums
-  were chosen on the same offers, so somewhat worse is to be expected.
-- The program sends at most 25 requests in five minutes, searches and fetches together, and none
-  while the site refuses one of either kind: the site refuses more than about 30 in a few minutes,
-  whatever it states for each kind.
+  The minimums were chosen on the same offers, so somewhat worse is to be expected.
+- What tells S from A best is the cheapest price of a tablet with the mod, beside the cheapest of its
+  kind (11 ex for these three, 2026-12-22): S sells by itself, A is only frequent on dear ones.
+
+  | Kind | Mod | cheapest ten, ex |
+  |---|---|---|
+  | Temple | additional Crystal | 205 to 238 |
+  | Temple | additional random Modifier | 54 |
+  | Overseer | additional Rogue Exile | 108 to 151 |
+  | Overseer | additional random Modifier | 86 to 108 |
+  | Overseer | additional Azmeri Spirits | 11, 22, 22, 22, then 108 to 130 |
+  | Overseer | Quantity of Items dropped by Map Bosses; Effectiveness | 11 |
+  | Breach | 2 additional Rare Monsters when Stabilised | 54 to 76 |
+  | Breach | the same with any roll; Hiveblood; Wombgifts | 11 |
+
+  A mod that counts something can be worth nothing at 1 and a lot at 2; the program marks and asks
+  for both. The other kinds were not measured this way.
+- The program sends at most 25 requests at once and then 1.5 a minute, searches and fetches
+  together, and none while the site refuses one of either kind. The first limit, 25 in five
+  minutes, was too loose: the site refused the 38th request within six and a half minutes. Its three
+  refusals of 2026-12-22 fit some 27 at once and 1.7 more a minute, whatever it states for each kind.
 
 ## How
 

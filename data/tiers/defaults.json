@@ -1,5 +1,5 @@
 {
-  "measured": "2026-12-22, Conquerors of Wraeclast: guides for 0.5 and 1.0 (Maxroll's strategies first), checked against some 40 offers of each kind at 1 divine or more and its 30 cheapest. Breach, Overseer and Temple Tablets: guides only.",
+  "measured": "2026-12-22, Conquerors of Wraeclast: guides for 0.5 and 1.0 (Maxroll's strategies first), checked against some 40 offers of each kind at 1 divine or more and its 30 cheapest.",
   "tablets": [
     {
       "kind": "Abyss Tablet",
@@ -19,6 +19,8 @@
       "mods": [
         { "text": "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised", "tier": "S" },
         { "text": "Map has # additional random Modifier", "tier": "S" },
+        { "text": "#% increased Quantity of Hiveblood found in Map", "tier": "A" },
+        { "text": "#% increased Quantity of Wombgifts found in Map", "tier": "A" },
         { "text": "Map is inhabited by # additional Rogue Exile", "tier": "A" }
       ]
     },
@@ -60,9 +62,11 @@
       "kind": "Overseer Tablet",
       "mods": [
         { "text": "Map has # additional random Modifier", "tier": "S" },
+        { "text": "Map is inhabited by # additional Rogue Exile", "tier": "S" },
+        { "text": "#% increased Quantity of Items dropped by Map Bosses", "tier": "A" },
+        { "text": "Monsters have #% increased Effectiveness", "tier": "A" },
         { "text": "Map contains # additional Azmeri Spirits", "tier": "A" },
-        { "text": "Map contains # additional Azmeri Spirit", "tier": "A" },
-        { "text": "Map is inhabited by # additional Rogue Exile", "tier": "A" }
+        { "text": "Map contains # additional Azmeri Spirit", "tier": "A" }
       ]
     },
     {
