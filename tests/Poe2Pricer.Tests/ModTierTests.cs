@@ -55,6 +55,48 @@ public sealed class ModTierTests : IDisposable
             NoRequest
         },
         {
+            "a roll at the value it counts from",
+            ["S >= 6: #% increased Pack Size in Map"],
+            ["6% increased Pack Size in Map", "30% increased Gold found in Map"],
+            ["#% increased Pack Size in Map >= 6"]
+        },
+        {
+            "a roll one below it: the tolerance does not help it over",
+            ["S >= 30: #% increased Gold found in Map"],
+            ["29% increased Gold found in Map"],
+            NoRequest
+        },
+        {
+            "below S and good enough for A",
+            ["S >= 33: #% increased Gold found in Map", "A >= 28: #% increased Gold found in Map"],
+            ["30% increased Gold found in Map"],
+            ["#% increased Gold found in Map >= 27"]
+        },
+        {
+            "one reaches its value and one does not: only the first is searched",
+            ["S >= 7: #% increased Pack Size in Map", "A >= 28: #% increased Gold found in Map"],
+            ["6% increased Pack Size in Map", "30% increased Gold found in Map"],
+            ["#% increased Gold found in Map >= 27"]
+        },
+        {
+            "a count of two where two is asked for",
+            ["S >= 2: Map has # additional random Modifier"],
+            ["Map has 2 additional random Modifiers"],
+            ["Map has # additional random Modifier >= 2"]
+        },
+        {
+            "a count of one in words where two is asked for",
+            ["S >= 2: Map has # additional random Modifier"],
+            ["Map has an additional random Modifier"],
+            NoRequest
+        },
+        {
+            "a count of one, any will do: searched without a value",
+            ["S: Map has # additional random Modifier"],
+            ["Map has an additional random Modifier"],
+            ["Map has # additional random Modifier"]
+        },
+        {
             "a tablet without mods",
             ["S: #% increased Pack Size in Map"],
             [],
@@ -86,6 +128,12 @@ public sealed class ModTierTests : IDisposable
             ["S: Monsters deal #% of Damage as Extra Fire", "A: Monsters are Armoured"],
             ["Monsters deal 20% of Damage as Extra Fire", "Monsters are Armoured", "25% more Monster Life"],
             ["Monsters deal #% of Damage as Extra Fire >= 18", "Monsters are Armoured"]
+        },
+        {
+            "from a value on: the top roll of a mod",
+            ["S >= 26: #% more Monster Life", "A >= 20: Monsters deal #% of Damage as Extra Fire"],
+            ["Monsters deal 19% of Damage as Extra Fire", "28% more Monster Life"],
+            ["#% more Monster Life >= 26"]
         },
         {
             "none in a tier, whatever its item rarity",
@@ -155,6 +203,47 @@ public sealed class ModTierTests : IDisposable
         Assert.Equal(2, Searched(id => TabletMods.All.First(m => m.Trade == id).Text).Length);
     }
 
+    [Theory]
+    [InlineData("Breach Tablet", "Unstable Breaches in Map spawn an additional Rare Monster when Stabilised", 1)]
+    [InlineData("Breach Tablet", "Unstable Breaches in Map spawn 2 additional Rare Monsters when Stabilised", 2)]
+    [InlineData("Breach Tablet", "Unstable Breaches in Map spawn additional Rare Monsters when Stabilised", null)] // the number lost
+    [InlineData("Ritual Tablet", "Ritual Altars in Map allow rerolling Favours an additional time", 1)]
+    [InlineData("Expedition Tablet", "The first unearthed Runic Monster will be a Rare Monster in Map", 1)]
+    [InlineData("Expedition Tablet", "The first unearthed Runic Monsters will be Rare Monsters in Map", null)] // the number lost
+    [InlineData("Overseer Tablet", "Map contains an additional Azmeri Spirit", 1)]
+    public void A_count_of_one_is_read_from_its_words(string kind, string line, int? value) => Assert.Equal(value, Assert.Single(Written.Tablet(kind, line).Mods).Value);
+
+    // The shipped tiers: more Rare Monsters from unstable Breaches are S from 2, A at 1. With the
+    // number lost it is the A.
+    [Theory]
+    [InlineData("an additional Rare Monster", ModTier.A, "")]
+    [InlineData("2 additional Rare Monsters", ModTier.S, " >= 2")]
+    [InlineData("additional Rare Monsters", ModTier.A, "")]
+    public async Task Breach_rares_as_shipped(string count, ModTier tier, string searched)
+    {
+        var tablet = Written.Tablet("Breach Tablet", $"Unstable Breaches in Map spawn {count} when Stabilised");
+        Assert.Equal(tier, new TabletSettings().TierOf(tablet.Kind, Assert.Single(tablet.Mods))?.Tier);
+        Assert.NotNull((await hovering.Over(tablet, new Settings { LiveTradePrice = true })).Price);
+        Assert.Equal([Rares + searched], Searched(id => TabletMods.All.First(m => m.Trade == id).Text));
+    }
+
+    // S from 2 and no A: 1 is in no tier. The number lost: asked for all the same, with the least
+    // the tier asks for.
+    [Theory]
+    [InlineData("an additional Rare Monster", false)]
+    [InlineData("2 additional Rare Monsters", true)]
+    [InlineData("additional Rare Monsters", true)]
+    public async Task A_count_below_its_value_does_not_count_and_one_not_read_does(string count, bool counts)
+    {
+        var settings = new Settings { LiveTradePrice = true, Tablets = new() { Tiers = [new("Breach Tablet", [new(Rares, ModTier.S, 2)])] } };
+        var shown = await hovering.Over(Written.Tablet("Breach Tablet", $"Unstable Breaches in Map spawn {count} when Stabilised"), settings);
+        Assert.Equal((counts ? null : "✗", counts), (shown.Mark, hovering.Site.Requests > 0));
+        if (counts)
+            Assert.Equal([Rares + " >= 2"], Searched(id => TabletMods.All.First(m => m.Trade == id).Text));
+    }
+
+    private const string Rares = "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised";
+
     [Fact]
     public async Task Tiers_go_before_the_groups()
     {
@@ -182,7 +271,9 @@ public sealed class ModTierTests : IDisposable
         {
             var tiers = ModTiers.Tablet(kind.Name);
             Assert.All(tiers, t => Assert.Contains(TabletMods.For(kind), m => m.Text == t.Text));
-            Assert.Equal(tiers.Length, tiers.Select(t => t.Text).Distinct().Count());
+            Assert.Equal(tiers.Length, tiers.Select(t => (t.Text, t.Tier)).Distinct().Count());
+            // A value to count from is one the mod rolls.
+            Assert.All(tiers.Where(t => t.Min is not null), t => Assert.InRange(t.Min!.Value, 1, TabletMods.For(kind).First(m => m.Text == t.Text).Max ?? 0));
         });
         Assert.All(ModTiers.Waystone, t => Assert.Contains(WaystoneMods.All, m => m.Text == t.Text));
         Assert.Equal(new WaystoneMinimums(ItemRarity: 55, MonsterRarity: 55, Effectiveness: 29, DropChance: 105), ModTiers.WaystoneMinimums);

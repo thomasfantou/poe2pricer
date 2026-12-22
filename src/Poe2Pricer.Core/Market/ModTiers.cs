@@ -7,8 +7,9 @@ namespace Poe2Pricer.Core.Market;
 // tier is not looked at.
 public enum ModTier { S, A }
 
-// A mod in a tier, by its text (TabletMod.Text, WaystoneMod.Text).
-public sealed record TieredMod(string Text, ModTier Tier);
+// A mod in a tier, by its text (TabletMod.Text, WaystoneMod.Text). Min: only with a value at
+// least this high; null: with any. A mod can be in both tiers, S from a higher value than A.
+public sealed record TieredMod(string Text, ModTier Tier, int? Min = null);
 
 // The tiers of one kind of tablet.
 public sealed record KindTiers(string Kind, TieredMod[] Mods)
@@ -41,6 +42,14 @@ public static class ModTiers
 
     // When and in which league the defaults were measured, for the window.
     public static string Measured => Defaults.Measured;
+
+    // The tier a mod with this value is in, the best it reaches; null: in none. A value that was
+    // not read (null) counts for the tier that asks least: a good item is not to be missed.
+    public static TieredMod? Of(IEnumerable<TieredMod> tiers, string text, int? value)
+    {
+        var own = tiers.Where(t => t.Text == text).OrderBy(t => t.Tier).ToArray();
+        return value is { } v ? own.FirstOrDefault(t => t.Min is not { } min || Math.Abs(v) >= min) : own.MinBy(t => t.Min ?? 0);
+    }
 
     public static bool Same(IReadOnlyCollection<TieredMod> a, IReadOnlyCollection<TieredMod> b) => a.Count == b.Count && a.ToHashSet().SetEquals(b);
 

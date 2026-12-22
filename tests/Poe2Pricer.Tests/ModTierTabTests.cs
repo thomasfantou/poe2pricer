@@ -17,12 +17,98 @@ public sealed class ModTierTabTests
     public void A_letter_pressed_again_or_the_other_one_changes_the_tier()
     {
         var row = Row(new TabletsViewModel(new(), _ => { }).Tiers, Pack);
-        row.IsS = true;
-        Assert.Equal((true, false), (row.IsS, row.IsA));
-        row.IsA = true;
-        Assert.Equal((false, true), (row.IsS, row.IsA));
-        row.IsA = false;
+        row.S.On = true;
+        Assert.Equal((true, false), (row.S.On, row.A.On));
+        row.A.On = true;
+        Assert.Equal((false, true), (row.S.On, row.A.On));
+        row.A.On = false;
         Assert.Null(row.Tier);
+    }
+
+    private const string Rares = "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised", Rerolls = "Ritual Altars in Map allow rerolling Favours # additional times";
+
+    private static TabletsViewModel Tab(string kind, Action<TabletSettings>? store = null, TabletSettings? settings = null) => new(settings ?? new(), _ => { }, store: store) { SelectedKind = kind };
+
+    [Fact]
+    public void With_a_value_on_one_letter_the_other_can_be_pressed_too()
+    {
+        TabletSettings? stored = null;
+        var tab = Tab("Ritual Tablet", s => stored = s);
+        var row = Row(tab.Tiers, Rerolls);
+        (row.S.On, row.A.On) = (false, false);
+        row.S.On = true;
+        row.S.Text = "3";
+        row.A.On = true;
+        Assert.Equal((true, true), (row.S.On, row.A.On));
+        tab.SaveProfileCommand.Execute(null);
+        Assert.Equal([new(Rerolls, ModTier.S, 3), new(Rerolls, ModTier.A)], stored!.TiersOf("Ritual Tablet").Where(t => t.Text == Rerolls));
+
+        var again = Row(Tab("Ritual Tablet", settings: stored).Tiers, Rerolls);
+        Assert.Equal((true, "3", true, ""), (again.S.On, again.S.Text, again.A.On, again.A.Text));
+    }
+
+    [Fact]
+    public void The_value_stands_beside_a_pressed_letter_of_a_mod_that_rolls()
+    {
+        var tiers = Tab("Breach Tablet").Tiers;
+        var rares = Row(tiers, Rares);
+        // As shipped: S from 2, A from any roll.
+        Assert.Equal((true, "2", true), (rares.S.On, rares.S.Text, rares.S.ShowFrom));
+        Assert.Equal((true, "", true), (rares.A.On, rares.A.Text, rares.A.ShowFrom));
+        rares.A.On = false;
+        Assert.Equal((true, false), (rares.S.ShowFrom, rares.A.ShowFrom));
+        // One roll only, and a mod without a number.
+        foreach (var mod in new[] { "Map is inhabited by # additional Rogue Exile", "Map contains an additional Shrine" })
+        {
+            var row = Row(tiers, mod);
+            row.S.On = true;
+            Assert.False(row.S.ShowFrom);
+        }
+    }
+
+    [Theory]
+    [InlineData("a lot", false)]
+    [InlineData("0", false)]
+    [InlineData("3", false)] // rolls 1 to 2: never reached
+    [InlineData("1", true)]
+    [InlineData("", true)]
+    public void A_value_the_mod_never_rolls_is_marked_and_not_saved(string value, bool valid)
+    {
+        TabletSettings? stored = null;
+        var tab = Tab("Breach Tablet", s => stored = s);
+        var letter = Row(tab.Tiers, Rares).S;
+        letter.Text = value;
+        tab.SaveProfileCommand.Execute(null);
+        Assert.Equal((valid, !valid), (stored is not null, letter.Invalid));
+    }
+
+    [Fact]
+    public void A_value_changed_and_not_saved_is_asked_about()
+    {
+        int asked = 0;
+        var tab = Tab("Breach Tablet");
+        tab.AskSave = _ => { asked++; return false; };
+        Row(tab.Tiers, Rares).S.Text = "1";
+        Assert.False(tab.Tiers.IsDefault);
+        tab.SelectedKind = "Abyss Tablet";
+        tab.SelectedKind = "Breach Tablet";
+        Assert.Equal((1, "2"), (asked, Row(tab.Tiers, Rares).S.Text));
+    }
+
+    // A file from before the values: any roll.
+    [Fact]
+    public void Tiers_saved_without_a_value_count_for_any()
+    {
+        string file = Path.Combine(Path.GetTempPath(), $"poe2pricer-tests-{Guid.NewGuid():N}.json");
+        try
+        {
+            File.WriteAllText(file, $$"""{ "tablets": { "tiers": [ { "kind": "Breach Tablet", "mods": [ { "text": "{{Rares}}", "tier": "S" } ] } ] } }""");
+            Assert.Equal([new TieredMod(Rares, ModTier.S)], Settings.Load(file, out _).Tablets.TiersOf("Breach Tablet"));
+        }
+        finally
+        {
+            File.Delete(file);
+        }
     }
 
     [Fact]
@@ -31,8 +117,8 @@ public sealed class ModTierTabTests
         TabletSettings? stored = null;
         var tab = new TabletsViewModel(new(), _ => { }, store: s => stored = s) { SelectedKind = "Abyss Tablet" };
         tab.Tiers.ClearCommand.Execute(null);
-        Row(tab.Tiers, Pack).IsS = true;
-        Row(tab.Tiers, Gold).IsA = true;
+        Row(tab.Tiers, Pack).S.On = true;
+        Row(tab.Tiers, Gold).A.On = true;
         tab.SaveProfileCommand.Execute(null);
 
         string file = Path.Combine(Path.GetTempPath(), $"poe2pricer-tests-{Guid.NewGuid():N}.json");
@@ -59,7 +145,7 @@ public sealed class ModTierTabTests
         TabletSettings? tablets = null;
         WaystoneSettings? waystones = null;
         var tab = new TabletsViewModel(new(), _ => { }, store: s => tablets = s);
-        Row(tab.Tiers, Pack).IsS = !Row(tab.Tiers, Pack).IsS;
+        Row(tab.Tiers, Pack).S.On = !Row(tab.Tiers, Pack).S.On;
         tab.Tiers.ResetCommand.Execute(null);
         tab.SaveProfileCommand.Execute(null);
         new WaystonesViewModel(new(), _ => { }, store: s => waystones = s).SaveProfileCommand.Execute(null);
@@ -134,7 +220,7 @@ public sealed class ModTierTabTests
         var tab = new TabletsViewModel(new(), _ => { }) { SelectedKind = "Abyss Tablet", AskSave = _ => { asked++; return false; } };
         var before = tab.Tiers.Mods();
         var row = Row(tab.Tiers, Gold);
-        row.Tier = row.Tier == ModTier.S ? ModTier.A : ModTier.S;
+        (row.S.On, row.A.On) = (!row.S.On, row.S.On);
         tab.SelectedKind = "Breach Tablet";
         tab.SelectedKind = "Abyss Tablet";
         Assert.Equal(1, asked);
@@ -147,10 +233,10 @@ public sealed class ModTierTabTests
         WaystoneSettings? stored = null;
         var tab = new WaystonesViewModel(new() { Profiles = [new() { Name = "a", TierMin = 15 }, new() { Name = "b", TierMin = 1 }], Active = "a" }, _ => { }, store: s => stored = s);
         tab.Tiers.ClearCommand.Execute(null);
-        Row(tab.Tiers, "Monsters are Armoured").IsS = true;
+        Row(tab.Tiers, "Monsters are Armoured").S.On = true;
         tab.SaveProfileCommand.Execute(null);
         tab.SelectedProfile = "b";
-        Assert.True(Row(tab.Tiers, "Monsters are Armoured").IsS);
+        Assert.True(Row(tab.Tiers, "Monsters are Armoured").S.On);
         tab.RemoveProfileCommand.Execute(null);
         Assert.Equal([new TieredMod("Monsters are Armoured", ModTier.S)], stored!.Tiers!);
     }

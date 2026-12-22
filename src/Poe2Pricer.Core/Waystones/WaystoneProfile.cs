@@ -179,6 +179,9 @@ public sealed record WaystoneSettings
     // saved.
     public TieredMod[] TiersInUse() => Tiers ?? ModTiers.Waystone;
 
+    // The tier a mod of the waystone is in, by its value; null: in none.
+    public TieredMod? TierOf(WaystoneModReading mod) => ModTiers.Of(TiersInUse(), mod.Mod.Text, mod.Value);
+
     public WaystoneMinimums MinimumsInUse() => Minimums ?? ModTiers.WaystoneMinimums;
 
     // Whether tiers decide at a tooltip.
@@ -193,7 +196,8 @@ public sealed record WaystoneSettings
     // mods in a tier it has. null: it has neither, and is not asked for.
     public WaystoneProfile? TierProfile(WaystoneReading reading)
     {
-        var mods = TiersInUse().Where(t => reading.Mods.Any(m => m.Mod.Text == t.Text)).Select(t => new WaystoneModRule(t.Text)).ToArray();
+        var mods = reading.Mods.Select(m => (Mod: m, Tier: TierOf(m))).Where(m => m.Tier is not null)
+            .Select(m => new WaystoneModRule(m.Mod.Mod.Text, m.Mod.Value is null ? m.Tier!.Min : null)).ToArray();
         var profile = new WaystoneProfile
         {
             Name = "S/A",

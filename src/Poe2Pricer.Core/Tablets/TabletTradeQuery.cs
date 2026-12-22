@@ -47,8 +47,10 @@ public static class TabletTradeQuery
         return Build(reading.Kind, profile is null || profile.UsesMin is not null ? reading.Uses : null, [(GroupKind.And, wanted), (GroupKind.Not, unwanted)]);
     }
 
+    // A count at 1 where 1 is the least there is asks for no value: it says the same, and does not
+    // hang on the site reading a number out of "an additional".
     private static int? Lowered(TabletModReading own, int? fallback, int tolerance) =>
-        own.Value is { } v ? Tolerance.Lower(Math.Abs(v), tolerance) : fallback;
+        own.Value is not { } v ? fallback : Math.Abs(v) == 1 && own.Mod.Min == 1 ? null : Tolerance.Lower(Math.Abs(v), tolerance);
 
     // Tablets as the profile asks for them: the profile price. null: the profile names no kind.
     public static JsonObject? ForProfile(TabletProfile profile)

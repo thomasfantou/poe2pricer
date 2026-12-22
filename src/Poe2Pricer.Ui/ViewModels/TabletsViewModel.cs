@@ -151,7 +151,7 @@ public sealed class TabletsViewModel : ProfileTabViewModel<TabletProfile, Tablet
     {
         UsesMinInvalid = Bad(UsesMin) || Int(UsesMin) is < 1 or > 10;
         int tol = ToleranceValue();
-        bool rows = RowsInvalid();
+        bool rows = RowsInvalid() | Tiers.Invalid();
         Store();
         return (!(UsesMinInvalid || ToleranceInvalid || rows), new TabletSettings { Profiles = profiles.Values.ToArray(), Tolerance = tol, Tiers = tiers.Select(t => new KindTiers(t.Key, t.Value)).ToArray() });
     }
@@ -201,7 +201,7 @@ public sealed class TabletsViewModel : ProfileTabViewModel<TabletProfile, Tablet
     protected override bool Unsaved()
     {
         var now = Profile();
-        return !Equals(now.ConditionCount() > 0 ? now : null, saved.GetValueOrDefault(selectedKind)) || ToleranceChanged
+        return !Equals(now.ConditionCount() > 0 ? now : null, saved.GetValueOrDefault(selectedKind)) || ToleranceChanged || Tiers.Bad
             || !ModTiers.Same(Tiers.Mods(), TiersOf(savedTiers, selectedKind).Where(t => Choices.Any(c => c.ModText == t.Text)).ToArray());
     }
 

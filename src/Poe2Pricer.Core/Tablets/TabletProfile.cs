@@ -111,13 +111,33 @@ public sealed record TabletSettings
 
     public TieredMod[] TiersOf(string kind) => Tiers.FirstOrDefault(t => string.Equals(t.Kind, kind, StringComparison.OrdinalIgnoreCase))?.Mods ?? ModTiers.Tablet(kind);
 
-    // What a tablet of the kind is asked for with: the mods in a tier, where there are any (one
-    // will do, and those the tablet has are asked for), and its uses left; a tablet nearly used up
-    // is not worth a new one. Else the kind's profile, if it has one with a condition.
-    public TabletProfile? For(TabletKind kind) =>
-        TiersOf(kind.Name) is { Length: > 0 } tiers
-            ? new() { Kind = kind.Name, UsesMin = 1, Groups = [new(GroupKind.Or, tiers.Select(t => new TabletModRule(t.Text)).ToArray())], OnlyMatching = true }
-            : Saved(kind);
+    // The tier a mod of a tablet of the kind is in, by its value (ModTiers.Of); null: in none. The
+    // other wording of a twin pair stands for it unless that is in a tier of its own
+    // (TabletGroups.Paired).
+    public TieredMod? TierOf(TabletKind kind, TabletModReading mod)
+    {
+        var tiers = TiersOf(kind.Name);
+        string text = mod.Mod.Twin is { } twin && !tiers.Any(t => t.Text == mod.Mod.Text) ? twin.Text : mod.Mod.Text;
+        return ModTiers.Of(tiers, text, mod.Value);
+    }
+
+    // What a tablet is asked for with. Where mods of its kind are in a tier: those of its mods that
+    // are, and its uses left; a tablet nearly used up is not worth a new one. null: it has none and
+    // is not asked for (Unwanted). Else the kind's profile, if it has one with a condition; null:
+    // it is asked for as it is.
+    public TabletProfile? For(TabletReading reading)
+    {
+        if (TiersOf(reading.Kind.Name).Length == 0)
+            return Saved(reading.Kind);
+        var rules = reading.Mods.Select(m => (Mod: m, Tier: TierOf(reading.Kind, m))).Where(m => m.Tier is not null)
+            .Select(m => new TabletModRule(m.Mod.Mod.Text, m.Mod.Value is null ? m.Tier!.Min : null)).ToArray();
+        return rules.Length > 0 ? new() { Kind = reading.Kind.Name, UsesMin = 1, Groups = [new(GroupKind.Or, rules)] } : null;
+    }
+
+    // Whether the tablet is worth no question: it has no mod in a tier, or its profile does not
+    // want it.
+    public bool Unwanted(TabletReading reading) =>
+        TiersOf(reading.Kind.Name).Length > 0 ? For(reading) is null : Saved(reading.Kind)?.Wants(reading, Tolerance) == false;
 
     private TabletProfile? Saved(TabletKind kind) => Profiles.FirstOrDefault(p => string.Equals(p.Kind, kind.Name, StringComparison.OrdinalIgnoreCase) && p.ConditionCount() > 0);
 

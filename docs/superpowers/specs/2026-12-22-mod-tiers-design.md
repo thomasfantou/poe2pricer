@@ -17,13 +17,19 @@ does both: it says which items are worth a request, and what to ask for.
   values less the tolerance), and nothing else of it; a tablet also with its uses left, a waystone
   with its tier and whether it is corrupted. An item with none shows `✗` and costs no request.
   S and A count alike there; the difference is for the reader.
+- Each letter can have a value it counts from ("≥"; empty: any roll), and a mod can be in both, e.g.
+  S from 3 and A from 1: the best one reached is its tier. Below both it is as if it were in none: no
+  mark, no request. A number that was not read counts as reaching the lowest. The value decides only
+  whether the mod counts; what is asked for stays the item's own value less the tolerance. The
+  totals of a waystone keep their minimums. "an additional …" is read as 1.
 - Beside the lines of the tooltip: the letter and a bar in the colour of the tier, for a waystone's
   total that reaches its minimum the bar alone (`Settings.HighlightTiers`, on by default). The
   places come from the text recognition that reads the tooltip anyway
   (`TooltipGameWindow.PlacesOf`), so no request and no live price is needed. The tooltip's text is
   centred: a line whose leading number was not read begins as far left of the middle as it reaches
-  to the right. The roll makes no difference: on 220 rolls of dear tablets high ones were no more
-  frequent than low ones.
+  to the right.
+- Most rolls make little difference: on 220 rolls of dear tablets high ones were no more frequent
+  than low ones. So the shipped tiers have one value only, where the market shows it (Breach, below).
 - Where no mod is in a tier, the profile's groups decide as before. The search text and "Refresh
   price" always come from the groups. `Alt+D` asks for the whole item.
 - A waystone counts by its totals: each of its mods adds a fixed bonus to one of item rarity, pack
@@ -66,8 +72,10 @@ does both: it says which items are worth a request, and what to ask for.
   | Breach | 2 additional Rare Monsters when Stabilised | 54 to 76 |
   | Breach | the same with any roll; Hiveblood; Wombgifts | 11 |
 
-  A mod that counts something can be worth nothing at 1 and a lot at 2; the program marks and asks
-  for both. The other kinds were not measured this way.
+  A mod that counts something can be worth little at 1 and a lot at 2, so the Breach one is S from 2
+  and A at 1: at 1 it starts at the price of any Breach Tablet, as Hiveblood and Wombgifts do, but
+  4 of the 40 dear tablets had it and none of the 30 cheap ones (Hiveblood 12, Wombgifts 10, also
+  none). The other kinds were not measured this way.
 - The program sends at most 25 requests at once and then 1.5 a minute, searches and fetches
   together, and none while the site refuses one of either kind. The first limit, 25 in five
   minutes, was too loose: the site refused the 38th request within six and a half minutes. Its three

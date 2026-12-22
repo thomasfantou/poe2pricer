@@ -17,7 +17,8 @@
     {
       "kind": "Breach Tablet",
       "mods": [
-        { "text": "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised", "tier": "S" },
+        { "text": "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised", "tier": "S", "min": 2 },
+        { "text": "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised", "tier": "A" },
         { "text": "Map has # additional random Modifier", "tier": "S" },
         { "text": "#% increased Quantity of Hiveblood found in Map", "tier": "A" },
         { "text": "#% increased Quantity of Wombgifts found in Map", "tier": "A" },

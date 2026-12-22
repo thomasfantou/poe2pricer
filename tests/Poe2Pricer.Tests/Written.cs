@@ -29,12 +29,14 @@ internal static class Written
         return profile;
     }
 
-    // A tier as "S: #% increased Pack Size in Map".
+    // A tier as "S: #% increased Pack Size in Map", from a value on as "S >= 6: #% increased …".
     public static TieredMod[] Tiers(IEnumerable<string> lines, Func<string, bool> known) =>
         lines.Select(l =>
         {
-            Assert.True(known(l[3..]), "no such mod: " + l[3..]);
-            return new TieredMod(l[3..], Enum.Parse<ModTier>(l[..1]));
+            int colon = l.IndexOf(": ");
+            var (letter, mod) = (l[..colon].Split(" >= "), l[(colon + 2)..]);
+            Assert.True(known(mod), "no such mod: " + mod);
+            return new TieredMod(mod, Enum.Parse<ModTier>(letter[0]), letter.Length > 1 ? int.Parse(letter[1]) : null);
         }).ToArray();
 
     public static TabletReading Tablet(string kind, params string[] mods)

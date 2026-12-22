@@ -94,6 +94,8 @@ the newest release from github.com.
 - **Mod tiers**: a list of every mod in both tabs, each to be put in tier S or A. At a tooltip the
   trade site is then asked only for an item with one of them at least, and only for those it
   has; any other shows `✗` and costs no request. Where no mod is in a tier, the groups decide.
+  A letter can have a value it counts from (≥), so a mod can be S from 3 and A from 1; below both
+  it does not count.
   For a waystone it is the totals that count: it is asked for when it reaches a minimum of item
   rarity, monster rarity, monster effectiveness or drop chance, and with those it reaches.
 - **Marks in the tooltip**: a gold S or a green A beside every mod in that tier, a gold bar beside

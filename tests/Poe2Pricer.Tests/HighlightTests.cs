@@ -57,6 +57,13 @@ public sealed class HighlightTests : IDisposable
         Assert.Equal(750 - "6% increased Pack Size in Map".Length * 5, shown.Beside[0].Bounds.X);
     }
 
+    [Theory]
+    [InlineData("34% increased Gold found in Map", "S 400")]
+    [InlineData("30% increased Gold found in Map", "A 400")]
+    [InlineData("26% increased Gold found in Map", null)]
+    public async Task The_letter_follows_the_value(string mod, string? mark) =>
+        Assert.Equal(mark is null ? [] : [mark], Marks(await hovering.Over(Tablet(mod), Tiers("S >= 33: " + Gold, "A >= 28: " + Gold), exact: false)));
+
     // The live price is off here, as it is by default: nothing at the title bar, no request.
     [Fact]
     public async Task Marks_ask_nothing_and_need_no_live_price()

@@ -964,6 +964,6 @@ Was GGG zu Drittprogrammen gesagt hat, mit Quellen, und was das für dieses Prog
     <value>Alle leeren</value>
   </data>
   <data name="TipModTiers" xml:space="preserve">
-    <value>S verkauft ein Item allein, A erhöht seinen Preis. Am Tooltip wird die Trade-Seite nur nach einem Item mit mindestens einem dieser Mods gefragt, und nur nach denen, die es hat; alles andere daran bleibt weg. Jedes andere Item zeigt ✗ und kostet keine Anfrage. Die Taste „Live-Preis erzwingen“ fragt nach dem Item, wie es ist. Ein zweiter Klick auf den Buchstaben nimmt den Mod aus der Stufe. Hat kein Mod eine Stufe, entscheiden die Gruppen unten. Suchtext und „Preis abfragen“ kommen immer aus den Gruppen.</value>
+    <value>S verkauft ein Item allein, A erhöht seinen Preis. Am Tooltip wird die Trade-Seite nur nach einem Item mit mindestens einem dieser Mods gefragt, und nur nach denen, die es hat; alles andere daran bleibt weg. Jedes andere Item zeigt ✗ und kostet keine Anfrage. Die Taste „Live-Preis erzwingen“ fragt nach dem Item, wie es ist. Neben dem Buchstaben (≥) der Wert, ab dem er zählt; leer: jeder Wert. Ein Mod kann beide haben: einem Buchstaben einen Wert geben, dann den anderen anklicken, z. B. S ab 3 und A ab 1. Unter beiden zählt er nicht. Ein zweiter Klick auf den Buchstaben nimmt den Mod aus der Stufe. Hat kein Mod eine Stufe, entscheiden die Gruppen unten. Suchtext und „Preis abfragen“ kommen immer aus den Gruppen.</value>
   </data>
 </root>

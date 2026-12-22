@@ -13,6 +13,23 @@
       <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/Poe2Pricer.Ui;component/Themes/Theme.xaml"/>
       </ResourceDictionary.MergedDictionaries>
+      <!-- The value a tier counts from, beside its letter while that is pressed; its place is
+           kept, so that the letters stand under one another. -->
+      <Style x:Key="From" TargetType="StackPanel">
+        <Setter Property="Orientation" Value="Horizontal"/>
+        <Setter Property="Visibility" Value="Hidden"/>
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding ShowFrom}" Value="True">
+            <Setter Property="Visibility" Value="Visible"/>
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="FromInput" TargetType="TextBox" BasedOn="{StaticResource Input}">
+        <Setter Property="Width" Value="36"/>
+        <Setter Property="MinHeight" Value="22"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Padding" Value="2,0,2,0"/>
+      </Style>
       <!-- A letter in a frame; pressed, the letter dark on the colour of its rating (Tag). -->
       <Style x:Key="TierButton" TargetType="ToggleButton">
         <Setter Property="Width" Value="30"/>
@@ -90,8 +107,16 @@
             <DataTemplate DataType="{x:Type vm:TierRowViewModel}">
               <Border Background="{Binding Ground}" Margin="0,1,0,1" Padding="6,1,4,1">
                 <DockPanel>
-                  <ToggleButton DockPanel.Dock="Right" Content="A" IsChecked="{Binding IsA}" Tag="{Binding Source={x:Static views:TierList.A}}" Style="{StaticResource TierButton}"/>
-                  <ToggleButton DockPanel.Dock="Right" Content="S" IsChecked="{Binding IsS}" Tag="{Binding Source={x:Static views:TierList.S}}" Style="{StaticResource TierButton}"/>
+                  <StackPanel DockPanel.Dock="Right" DataContext="{Binding A}" Style="{StaticResource From}">
+                    <TextBlock Text="≥" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="4,0,2,0"/>
+                    <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" views:Field.Invalid="{Binding Invalid}" Style="{StaticResource FromInput}"/>
+                  </StackPanel>
+                  <ToggleButton DockPanel.Dock="Right" Content="A" IsChecked="{Binding A.On}" Tag="{Binding Source={x:Static views:TierList.A}}" Style="{StaticResource TierButton}"/>
+                  <StackPanel DockPanel.Dock="Right" DataContext="{Binding S}" Style="{StaticResource From}">
+                    <TextBlock Text="≥" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="4,0,2,0"/>
+                    <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" views:Field.Invalid="{Binding Invalid}" Style="{StaticResource FromInput}"/>
+                  </StackPanel>
+                  <ToggleButton DockPanel.Dock="Right" Content="S" IsChecked="{Binding S.On}" Tag="{Binding Source={x:Static views:TierList.S}}" Style="{StaticResource TierButton}"/>
                   <TextBlock Text="{Binding Mod.Line}" ToolTip="{Binding Mod.Line}" Foreground="{StaticResource Text}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                 </DockPanel>
               </Border>

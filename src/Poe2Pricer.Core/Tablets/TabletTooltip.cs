@@ -117,7 +117,7 @@ public static partial class TabletTooltip
             {
                 // A line with a count shows "an additional" for 1 ("Map contains # additional
                 // Essences" at 1 reads as the generic prefix's text): that wording is 1.
-                int? value = found.Mod.HasValue ? WaystoneMods.Plausible(WaystoneMods.ValueOf(line), found.Mod.Max, line) : found.Mod.Twin is not null ? 1 : null;
+                int? value = found.Mod.HasValue ? WaystoneMods.Plausible(WaystoneMods.ValueOf(line), found.Mod.Max, line) ?? One(line, found.Mod) : found.Mod.Twin is not null ? 1 : null;
                 // A mod wrapped onto two lines (WaystoneTooltip.Parse): one mod.
                 if (mods.Count > 0 && mods[^1].Mod == found.Mod)
                     mods[^1] = mods[^1] with { Value = mods[^1].Value ?? value, Line = mods[^1].Line + " " + line };
@@ -129,6 +129,14 @@ public static partial class TabletTooltip
         }
         return new(name, kind, uses, itemLevel, mods, unread, ended, unidentified);
     }
+
+    // A mod that counts from 1 writes the 1 as a word: "spawn an additional Rare Monster", "The
+    // first unearthed Runic Monster will be a Rare Monster". Only in the singular: a plural
+    // without a number has lost it.
+    private static int? One(string line, TabletMod mod) => mod.Min == 1 && WaystoneMods.ValueOf(line) is null && Singular().IsMatch(WaystoneMods.KeyOf(line)) ? 1 : null;
+
+    [GeneratedRegex("anadditional|monsterwillbea|ein(e|en|er|es)?zusatzlich")]
+    private static partial Regex Singular();
 
     private static bool Near(string key, string expected) =>
         Math.Abs(key.Length - expected.Length) <= WaystoneMods.Tolerance(expected.Length) && TitleReader.Distance(key, expected) <= WaystoneMods.Tolerance(expected.Length);

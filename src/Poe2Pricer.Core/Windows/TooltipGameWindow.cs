@@ -529,9 +529,9 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             {
                 var tablet = Reading.Tablet!;
                 var settings = context.Settings.Tablets;
-                var profile = Exact ? null : settings.For(tablet.Kind);
-                (profileName, tolerance, matches) = (profile?.Kind ?? "", settings.Tolerance, profile?.Matches(tablet, settings.Tolerance) ?? true);
-                unwanted = profile?.Wants(tablet, settings.Tolerance) == false;
+                var profile = Exact ? null : settings.For(tablet);
+                unwanted = !Exact && settings.Unwanted(tablet);
+                (profileName, tolerance, matches) = (profile?.Kind ?? "", settings.Tolerance, profile?.Matches(tablet, settings.Tolerance) ?? !unwanted);
                 ask = (source, league, token) => source.ForAsync(tablet, profile, tolerance, league, token);
             }
             string asIn = profileName.Length > 0 ? profileName : unwanted ? "–" : Texts.Get("TooltipExact");
@@ -611,18 +611,20 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
         private static TimeSpan Max(TimeSpan a, TimeSpan b) => a > b ? a : b;
 
         // The marks beside the lines worth looking at (Settings.HighlightTiers): the mods in a
-        // tier the item was read with, and the totals that reach their minimum.
+        // tier with the value the item was read with, and the totals that reach their minimum.
         private IEnumerable<Label> Highlights(Settings settings)
         {
             if (!settings.HighlightTiers)
                 yield break;
-            var tiers = Reading.Tablet is { } tablet ? settings.Tablets.TiersOf(tablet.Kind.Name) : settings.Waystones.TiersInUse();
-            var mods = Reading.Tablet?.Mods.Select(m => m.Mod.Text) ?? Reading.Waystone!.Mods.Select(m => m.Mod.Text);
+            string? Letter(string? mod) =>
+                Reading.Tablet is { } tablet
+                    ? tablet.Mods.FirstOrDefault(m => m.Mod.Text == mod) is { } t ? settings.Tablets.TierOf(tablet.Kind, t)?.Tier.ToString() : null
+                    : Reading.Waystone!.Mods.FirstOrDefault(m => m.Mod.Text == mod) is { } w ? settings.Waystones.TierOf(w)?.Tier.ToString() : null;
             foreach (var place in Reading.Places)
             {
                 string? stat = place.Total is { } total
                     ? settings.Waystones.Reached(Reading.Waystone!, total) is null ? null : ""
-                    : mods.Contains(place.Mod) ? tiers.FirstOrDefault(t => t.Text == place.Mod)?.Tier.ToString() : null;
+                    : Letter(place.Mod);
                 if (stat is not null)
                     yield return new(place.Box with { X = Tooltip.X + place.Box.X, Y = Tooltip.Y + place.Box.Y }, null, null, "", Tier.Normal, false, Stat: stat);
             }

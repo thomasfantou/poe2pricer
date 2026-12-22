@@ -961,6 +961,6 @@ What GGG has said about third-party tools, with the sources, and what that means
     <value>Clear all</value>
   </data>
   <data name="TipModTiers" xml:space="preserve">
-    <value>S sells an item by itself, A adds to its price. At a tooltip the trade site is asked only for an item with at least one of these mods, and only for those it has; everything else on it is left out. Any other item shows ✗ and costs no request. The key "Force live price" asks for the item as it is. Click a letter again to take the mod out of its tier. With no mod in a tier the groups below decide. The groups always make the search text and "Refresh price".</value>
+    <value>S sells an item by itself, A adds to its price. At a tooltip the trade site is asked only for an item with at least one of these mods, and only for those it has; everything else on it is left out. Any other item shows ✗ and costs no request. The key "Force live price" asks for the item as it is. Beside a letter (≥) the value it counts from; empty: any roll. A mod can be in both: give one letter a value, then click the other, e.g. S from 3 and A from 1. Below both it does not count. Click a letter again to take the mod out of its tier. With no mod in a tier the groups below decide. The groups always make the search text and "Refresh price".</value>
   </data>
 </root>

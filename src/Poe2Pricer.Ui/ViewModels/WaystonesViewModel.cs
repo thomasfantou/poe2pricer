@@ -158,8 +158,8 @@ public sealed class WaystonesViewModel : ProfileTabViewModel<WaystoneProfile, Wa
         DropChanceInvalid = Bad(DropChance);
         int tol = ToleranceValue();
         bool rows = RowsInvalid();
-        bool minimums = Tiers.MinimumsInvalid();
-        bool valid = !(minimums || TierMinInvalid || TierMaxInvalid || RevivesMinInvalid || RevivesMaxInvalid || ItemRarityInvalid || PackSizeInvalid || MonsterRarityInvalid || EffectivenessInvalid || DropChanceInvalid || ToleranceInvalid || rows);
+        bool tiers = Tiers.Invalid();
+        bool valid = !(tiers || TierMinInvalid || TierMaxInvalid || RevivesMinInvalid || RevivesMaxInvalid || ItemRarityInvalid || PackSizeInvalid || MonsterRarityInvalid || EffectivenessInvalid || DropChanceInvalid || ToleranceInvalid || rows);
         // A new name typed takes the fields only when they are valid: else the save fails and
         // the profile the fields came from stays as it was (review before 1.2.0).
         if (valid)
@@ -228,7 +228,7 @@ public sealed class WaystonesViewModel : ProfileTabViewModel<WaystoneProfile, Wa
     // only once something is filled in: an empty one is nothing to lose.
     protected override bool Unsaved() =>
         selected is not null && !Equals(Profile(), saved.GetValueOrDefault(selected) ?? new WaystoneProfile { Name = selected }) || ToleranceChanged
-        || Tiers.Minimums.Any(m => m.Bad) || Minimums() != (savedMinimums ?? ModTiers.WaystoneMinimums)
+        || Tiers.Bad || Minimums() != (savedMinimums ?? ModTiers.WaystoneMinimums)
         || !ModTiers.Same(Tiers.Mods(), (savedTiers ?? ModTiers.Waystone).Where(t => Choices.Any(c => c.ModText == t.Text)).ToArray());
 
     // A profile never saved goes back to empty: Discard kept what was typed (review before 1.2.0).
