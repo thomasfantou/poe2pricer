@@ -39,7 +39,8 @@ public sealed record AutoSwitch(string Label, Func<Settings, bool> Get, Func<Set
     public static readonly AutoSwitch Rumours = new("SwitchRumours", s => s.AutoRumours, (s, on) => s with { AutoRumours = on });
     public static readonly AutoSwitch Remnant = new("SwitchRemnant", s => s.AutoRemnant, (s, on) => s with { AutoRemnant = on });
     public static readonly AutoSwitch Stash = new("SwitchStash", s => s.AutoStash, (s, on) => s with { AutoStash = on });
-    public static readonly AutoSwitch[] All = [Ritual, Rumours, Remnant, Stash];
+    public static readonly AutoSwitch Inventory = new("SwitchInventory", s => s.AutoInventory, (s, on) => s with { AutoInventory = on });
+    public static readonly AutoSwitch[] All = [Ritual, Rumours, Remnant, Stash, Inventory];
 }
 
 // One kind of game window the overlay knows (Favours, stash tab, remnant list, rumour panel).
@@ -137,7 +138,12 @@ public sealed class GameWindows(IReadOnlyList<IGameWindow> all)
     public static GameWindows Standard(Pipeline pipeline, Market.ITradePrices? tradePrices = null, Runes.RuneChain? chain = null)
     {
         var tooltips = new TooltipGameWindow(pipeline, tradePrices);
-        return new([new FavoursGameWindow(pipeline), new StashGameWindow(pipeline, tooltips), new RemnantGameWindow(pipeline, chain ?? new Runes.RuneChain()), new RumourGameWindow(pipeline), tooltips]);
+        // The inventory after the windows it gives way to, before the tooltips it holds itself;
+        // the stash window holds it beside a special tab (StashBesideInventory).
+        var before = new List<IGameWindow>();
+        var inventory = new InventoryGameWindow(pipeline, before, tooltips);
+        before.AddRange([new FavoursGameWindow(pipeline), new StashBesideInventory(new StashGameWindow(pipeline, tooltips), inventory), new RemnantGameWindow(pipeline, chain ?? new Runes.RuneChain()), new RumourGameWindow(pipeline)]);
+        return new([.. before, inventory, tooltips]);
     }
 
     // The first wanted window on the frame.

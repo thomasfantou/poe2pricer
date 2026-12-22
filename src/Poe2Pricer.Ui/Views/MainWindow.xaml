@@ -427,6 +427,8 @@
                 <CheckBox DataContext="{Binding Switches[3]}" Content="{Binding Label}" IsChecked="{Binding On}" Style="{StaticResource Check}"/>
                 <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipAutoScan}"/>
               </StackPanel>
+              <!-- The fifth, Inventory, below Stash and Ritual. -->
+              <CheckBox Grid.Row="2" Grid.Column="2" Margin="18,8,0,0" DataContext="{Binding Switches[4]}" Content="{Binding Label}" IsChecked="{Binding On}" Style="{StaticResource Check}"/>
 
             </Grid>
           </GroupBox>

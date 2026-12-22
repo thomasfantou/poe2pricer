@@ -20,6 +20,8 @@ public sealed class Pipeline : IDisposable
     public StashTabReader Stash { get; }
     // The inventory panel: a waystone or tablet is priced only while it is on screen.
     public InventoryPanel Inventory { get; }
+    // The same panel by a quick look, and its grid: the inventory's own prices.
+    public InventoryPlace Place { get; }
 
     // The runes of Expedition remnants (data/runes beside data/ui): the crowned tile of a
     // remnant row and its rune.
@@ -46,6 +48,7 @@ public sealed class Pipeline : IDisposable
         Rumours = new RumourReader(uiDirectory, Titles, rumourShapes);
         Stash = new StashTabReader(uiDirectory);
         Inventory = new InventoryPanel(uiDirectory);
+        Place = new InventoryPlace(uiDirectory);
         Runes = new Runes.RuneBook(Path.Combine(Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(uiDirectory)) ?? uiDirectory, "runes"));
         Icons = icons ?? new IconStore();
         Identifier = new StashIdentifier(Icons);
@@ -90,6 +93,7 @@ public sealed class Pipeline : IDisposable
         Remnants.Dispose();
         Rumours.Dispose();
         Inventory.Dispose();
+        Place.Dispose();
         Runes.Dispose();
         Icons.Dispose();
     }

@@ -93,6 +93,12 @@
   <data name="SwitchRitual" xml:space="preserve">
     <value>Ритуал (награды)</value>
   </data>
+  <data name="SwitchInventory" xml:space="preserve">
+    <value>Инвентарь</value>
+  </data>
+  <data name="InventoryStatus" xml:space="preserve">
+    <value>Инвентарь · {0} · {1} · {2}</value>
+  </data>
   <data name="SwitchStash" xml:space="preserve">
     <value>Сундук</value>
   </data>

@@ -42,6 +42,11 @@ the newest release from github.com.
   classes are yours to set in the Runes tab.
 - **Special stash tabs** (orbs, essences, breach, delirium, expedition, ritual, abyss, tablets,
   socketables): a price at every filled slot.
+- **Inventory** (keyboard and mouse): the price of one at every currency, stackable and unique
+  item, wherever the game shows the inventory (alone, at a vendor, beside a stash tab; a special
+  tab and the inventory have their prices together). Gear, waystones and tablets, and whatever
+  is not recognised for certain, get no price. Of orbs with three tiers the "II" or "III" on the
+  item counts.
 - **Island Rumours** panel of the Atlas: the community rating of each rumour next to its line,
   with your own ratings and notes on top. The panel shows three rumours at a time and rolls
   them anew when you move an item in the inventory; poe2pricer recognises the island by the sea

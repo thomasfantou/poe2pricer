@@ -101,6 +101,12 @@
   <data name="SwitchRitual" xml:space="preserve">
     <value>Ritual (Gaben)</value>
   </data>
+  <data name="SwitchInventory" xml:space="preserve">
+    <value>Inventar</value>
+  </data>
+  <data name="InventoryStatus" xml:space="preserve">
+    <value>Inventar · {0} · {1} · {2}</value>
+  </data>
   <data name="SwitchStash" xml:space="preserve">
     <value>Truhe</value>
   </data>
