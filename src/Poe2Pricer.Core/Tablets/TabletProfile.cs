@@ -105,11 +105,24 @@ public sealed record TabletSettings
     public TabletProfile[] Profiles { get; init; } = [];
     public int Tolerance { get; init; } = Market.Tolerance.Default;
 
-    // The kind's profile, if it has one with a condition.
-    public TabletProfile? For(TabletKind kind) => Profiles.FirstOrDefault(p => string.Equals(p.Kind, kind.Name, StringComparison.OrdinalIgnoreCase) && p.ConditionCount() > 0);
+    // The mods in a tier as the player set them, for the kinds that differ from the program's own
+    // (ModTiers). A kind with none in it goes by its groups.
+    public KindTiers[] Tiers { get; init; } = [];
+
+    public TieredMod[] TiersOf(string kind) => Tiers.FirstOrDefault(t => string.Equals(t.Kind, kind, StringComparison.OrdinalIgnoreCase))?.Mods ?? ModTiers.Tablet(kind);
+
+    // What a tablet of the kind is asked for with: the mods in a tier, where there are any (one
+    // will do, and those the tablet has are asked for), and its uses left; a tablet nearly used up
+    // is not worth a new one. Else the kind's profile, if it has one with a condition.
+    public TabletProfile? For(TabletKind kind) =>
+        TiersOf(kind.Name) is { Length: > 0 } tiers
+            ? new() { Kind = kind.Name, UsesMin = 1, Groups = [new(GroupKind.Or, tiers.Select(t => new TabletModRule(t.Text)).ToArray())], OnlyMatching = true }
+            : Saved(kind);
+
+    private TabletProfile? Saved(TabletKind kind) => Profiles.FirstOrDefault(p => string.Equals(p.Kind, kind.Name, StringComparison.OrdinalIgnoreCase) && p.ConditionCount() > 0);
 
     public bool Equals(TabletSettings? other) =>
-        other is not null && Tolerance == other.Tolerance && Profiles.SequenceEqual(other.Profiles);
+        other is not null && Tolerance == other.Tolerance && Profiles.SequenceEqual(other.Profiles) && Tiers.SequenceEqual(other.Tiers);
 
     public override int GetHashCode() => HashCode.Combine(Tolerance, Profiles.Length);
 }

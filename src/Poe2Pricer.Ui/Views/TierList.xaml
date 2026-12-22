@@ -1,0 +1,104 @@
+<!-- The section "Mod tiers" of the Waystones and the Tablets tab (TierListViewModel): for
+     waystones the totals with a minimum each, then every mod
+     the item can carry, with a button for S and one for A. A list that rolls by itself: some
+     thirty mods would push the rest of the tab out of sight. -->
+<UserControl x:Class="Poe2Pricer.Ui.Views.TierList"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Poe2Pricer.Ui.ViewModels"
+             xmlns:views="clr-namespace:Poe2Pricer.Ui.Views"
+             Focusable="False">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Poe2Pricer.Ui;component/Themes/Theme.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+      <!-- A letter in a frame; pressed, the letter dark on the colour of its rating (Tag). -->
+      <Style x:Key="TierButton" TargetType="ToggleButton">
+        <Setter Property="Width" Value="30"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Margin" Value="4,0,0,0"/>
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="ToggleButton">
+              <Border x:Name="B" Background="{StaticResource Field}" BorderBrush="{StaticResource LineLight}" BorderThickness="1">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                  <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                </Trigger>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter TargetName="B" Property="Background" Value="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"/>
+                  <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </UserControl.Resources>
+  <GroupBox Header="{views:Text GroupModTiers}" Style="{StaticResource Section}">
+    <StackPanel>
+      <DockPanel Margin="0,0,0,8" LastChildFill="False">
+        <TextBlock Text="{Binding Summary}" Foreground="{StaticResource Text}" VerticalAlignment="Center"/>
+        <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipModTiers}"/>
+        <Button DockPanel.Dock="Right" Content="{views:Text TierClear}" Command="{Binding ClearCommand}" Style="{StaticResource PlainButton}" Margin="8,0,0,0"/>
+        <Button DockPanel.Dock="Right" Content="{views:Text TierReset}" Command="{Binding ResetCommand}" Style="{StaticResource PlainButton}" Margin="0"/>
+      </DockPanel>
+      <StackPanel Margin="0,0,0,8">
+        <StackPanel.Style>
+          <Style TargetType="StackPanel">
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding Minimums.Count}" Value="0">
+                <Setter Property="Visibility" Value="Collapsed"/>
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </StackPanel.Style>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+          <TextBlock Text="{views:Text TierMinimums}" Foreground="{StaticResource Text}" VerticalAlignment="Center"/>
+          <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipTierMinimums}"/>
+        </StackPanel>
+        <ItemsControl ItemsSource="{Binding Minimums}" Focusable="False">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Columns="2"/>
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="{x:Type vm:MinimumViewModel}">
+              <StackPanel Style="{StaticResource Row}">
+                <TextBlock Text="{Binding Caption}" Style="{StaticResource RowCaption}" Width="170"/>
+                <TextBox Width="60" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" views:Field.Invalid="{Binding Invalid}" Style="{StaticResource Input}"/>
+                <TextBlock Text="%" Style="{StaticResource Small}" VerticalAlignment="Center" Margin="4,0,0,0"/>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+      <ScrollViewer Height="200" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled" Focusable="False" FocusVisualStyle="{x:Null}">
+        <ItemsControl ItemsSource="{Binding Rows}" Focusable="False">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="{x:Type vm:TierRowViewModel}">
+              <Border Background="{Binding Ground}" Margin="0,1,0,1" Padding="6,1,4,1">
+                <DockPanel>
+                  <ToggleButton DockPanel.Dock="Right" Content="A" IsChecked="{Binding IsA}" Tag="{Binding Source={x:Static views:TierList.A}}" Style="{StaticResource TierButton}"/>
+                  <ToggleButton DockPanel.Dock="Right" Content="S" IsChecked="{Binding IsS}" Tag="{Binding Source={x:Static views:TierList.S}}" Style="{StaticResource TierButton}"/>
+                  <TextBlock Text="{Binding Mod.Line}" ToolTip="{Binding Mod.Line}" Foreground="{StaticResource Text}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </StackPanel>
+  </GroupBox>
+</UserControl>

@@ -15,7 +15,10 @@ namespace Poe2Pricer.Ui.ViewModels;
 // client: the list says what the tooltip says).
 public sealed record ModChoice(string Kind, string ModText, bool HasValue, int? Min, int? Max, string? Shown = null)
 {
-    public string Text => (Kind == "prefix" ? "P · " : "S · ") + (Shown ?? ModText) + (HasValue ? $"  ({Min}–{Max})" : "");
+    public string Text => (Kind == "prefix" ? "P · " : "S · ") + Line;
+
+    // Without prefix or suffix: in the tier list an "S" is a tier.
+    public string Line => (Shown ?? ModText) + (HasValue ? $"  ({Min}–{Max})" : "");
 
     public override string ToString() => Text;
 
@@ -335,6 +338,7 @@ public abstract class ProfileTabViewModel<TProfile, TSettings> : ObservableObjec
         this.store = store;
         Clock = clock ?? TimeProvider.System;
         this.tolerance = tolerance.ToString();
+        Tiers = new TierListViewModel(Changed);
         AddGroupCommand = new RelayCommand(() => WithRow(AddGroup(Groups.Count == 0 ? GroupKind.And : GroupKind.Or)));
         // The last group's rows, and a row out of any group: what the tests and a keyboard
         // user without the group buttons reach.
@@ -414,6 +418,9 @@ public abstract class ProfileTabViewModel<TProfile, TSettings> : ObservableObjec
     public Action<Action> Dispatch { get; set; } = run => run();
 
     public string Tolerance { get => tolerance; set { SetProperty(ref tolerance, value); ToleranceInvalid = false; } }
+
+    // The mods in tier S or A: where there are any, they decide at a tooltip and not the groups.
+    public TierListViewModel Tiers { get; }
 
     // The tickbox above the groups: at a tooltip the trade site is asked only for an item that
     // fits a group (TabletProfile.OnlyMatching, WaystoneProfile.OnlyMatching).
@@ -500,6 +507,7 @@ public abstract class ProfileTabViewModel<TProfile, TSettings> : ObservableObjec
             foreach (var group in Groups)
                 foreach (var row in group.Rules)
                     row.Reword(Choices);
+            Tiers.Reword(Choices);
             ClientWorded();
             Search = BuildSearch(Profile());
         }

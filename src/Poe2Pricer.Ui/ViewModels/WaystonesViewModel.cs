@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.Input;
 using Poe2Pricer.Core;
+using Poe2Pricer.Core.Market;
 using Poe2Pricer.Core.Waystones;
 
 namespace Poe2Pricer.Ui.ViewModels;
@@ -17,6 +18,9 @@ public sealed class WaystonesViewModel : ProfileTabViewModel<WaystoneProfile, Wa
 {
     private readonly Dictionary<string, WaystoneProfile> profiles = [];
     private Dictionary<string, WaystoneProfile> saved = [];
+    // The tiers count for every profile; null: the program's own (ModTiers).
+    private TieredMod[]? savedTiers;
+    private WaystoneMinimums? savedMinimums;
     private string? selected;
     private string profileText = "";
     private string tierMin = "", tierMax = "", revivesMin = "", revivesMax = "";
@@ -36,6 +40,7 @@ public sealed class WaystonesViewModel : ProfileTabViewModel<WaystoneProfile, Wa
         corrupted = CorruptedOptions[0];
         RemoveProfileCommand = new RelayCommand(RemoveProfile);
         Accept(settings);
+        ShowTiers();
         SelectedProfile = settings.Active is { } active && profiles.ContainsKey(active) ? active : ProfileNames[0];
     }
 
@@ -153,13 +158,34 @@ public sealed class WaystonesViewModel : ProfileTabViewModel<WaystoneProfile, Wa
         DropChanceInvalid = Bad(DropChance);
         int tol = ToleranceValue();
         bool rows = RowsInvalid();
-        bool valid = !(TierMinInvalid || TierMaxInvalid || RevivesMinInvalid || RevivesMaxInvalid || ItemRarityInvalid || PackSizeInvalid || MonsterRarityInvalid || EffectivenessInvalid || DropChanceInvalid || ToleranceInvalid || rows);
+        bool minimums = Tiers.MinimumsInvalid();
+        bool valid = !(minimums || TierMinInvalid || TierMaxInvalid || RevivesMinInvalid || RevivesMaxInvalid || ItemRarityInvalid || PackSizeInvalid || MonsterRarityInvalid || EffectivenessInvalid || DropChanceInvalid || ToleranceInvalid || rows);
         // A new name typed takes the fields only when they are valid: else the save fails and
         // the profile the fields came from stays as it was (review before 1.2.0).
         if (valid)
             AdoptTyped();
         Store();
-        return (valid, new WaystoneSettings { Profiles = profiles.Values.ToArray(), Active = selected, Tolerance = tol });
+        return (valid, new WaystoneSettings { Profiles = profiles.Values.ToArray(), Active = selected, Tolerance = tol, Tiers = Tiers.IsDefault ? null : Tiers.Mods(), Minimums = Minimums() == ModTiers.WaystoneMinimums ? null : Minimums() });
+    }
+
+    // The minimums of the totals as the section "Mod tiers" shows them, in the order of ShowTiers.
+    private WaystoneMinimums Minimums() =>
+        new(Tiers.Minimums[0].Value, Tiers.Minimums[1].Value, Tiers.Minimums[2].Value, Tiers.Minimums[3].Value, Tiers.Minimums[4].Value);
+
+    private void ShowTiers()
+    {
+        Loading = true;
+        Tiers.Load(Choices, savedTiers ?? ModTiers.Waystone, ModTiers.Waystone);
+        var (now, own) = (savedMinimums ?? ModTiers.WaystoneMinimums, ModTiers.WaystoneMinimums);
+        Tiers.LoadMinimums(
+        [
+            ("FieldItemRarity", now.ItemRarity, own.ItemRarity),
+            ("FieldPackSize", now.PackSize, own.PackSize),
+            ("FieldMonsterRarity", now.MonsterRarity, own.MonsterRarity),
+            ("FieldEffectiveness", now.Effectiveness, own.Effectiveness),
+            ("FieldDropChance", now.DropChance, own.DropChance),
+        ]);
+        Loading = false;
     }
 
     private void Load(WaystoneProfile profile)
@@ -191,6 +217,8 @@ public sealed class WaystonesViewModel : ProfileTabViewModel<WaystoneProfile, Wa
     public override void Accept(WaystoneSettings settings)
     {
         saved = settings.Profiles.GroupBy(p => p.Name).ToDictionary(g => g.Key, g => g.Last());
+        savedTiers = settings.Tiers;
+        savedMinimums = settings.Minimums;
         AcceptTolerance(settings.Tolerance);
     }
 
@@ -199,13 +227,16 @@ public sealed class WaystonesViewModel : ProfileTabViewModel<WaystoneProfile, Wa
     // A profile never saved (the "default" of a first start, a new name) counts as changed
     // only once something is filled in: an empty one is nothing to lose.
     protected override bool Unsaved() =>
-        selected is not null && !Equals(Profile(), saved.GetValueOrDefault(selected) ?? new WaystoneProfile { Name = selected }) || ToleranceChanged;
+        selected is not null && !Equals(Profile(), saved.GetValueOrDefault(selected) ?? new WaystoneProfile { Name = selected }) || ToleranceChanged
+        || Tiers.Minimums.Any(m => m.Bad) || Minimums() != (savedMinimums ?? ModTiers.WaystoneMinimums)
+        || !ModTiers.Same(Tiers.Mods(), (savedTiers ?? ModTiers.Waystone).Where(t => Choices.Any(c => c.ModText == t.Text)).ToArray());
 
     // A profile never saved goes back to empty: Discard kept what was typed (review before 1.2.0).
     protected override void Revert()
     {
         if (selected is not null)
             profiles[selected] = saved.TryGetValue(selected, out var before) ? before : new WaystoneProfile { Name = selected };
+        ShowTiers();
         RevertTolerance();
     }
 
@@ -224,7 +255,7 @@ public sealed class WaystonesViewModel : ProfileTabViewModel<WaystoneProfile, Wa
         if (selected is null)
             return;
         string gone = selected;
-        Persist(new WaystoneSettings { Profiles = saved.Values.Where(p => p.Name != gone).ToArray(), Active = null, Tolerance = ToleranceValue() }, Texts.Get("ProfileRemoved", gone));
+        Persist(new WaystoneSettings { Profiles = saved.Values.Where(p => p.Name != gone).ToArray(), Active = null, Tolerance = ToleranceValue(), Tiers = savedTiers, Minimums = savedMinimums }, Texts.Get("ProfileRemoved", gone));
         profiles.Remove(selected);
         ProfileNames.Remove(selected);
         selected = null;

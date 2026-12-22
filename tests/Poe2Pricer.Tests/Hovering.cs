@@ -7,8 +7,8 @@ using Poe2Pricer.Core.Waystones;
 namespace Poe2Pricer.Tests;
 
 // What stands at the title bar once the trade site has answered: a price, or a mark; and the
-// status line.
-internal sealed record Shown(string? Price, string? Mark, string Status);
+// status line. Beside: the lines marked as worth looking at.
+internal sealed record Shown(string? Price, string? Mark, string Status, Label[] Beside);
 
 // An item under the mouse, taken through the overlay's own code (TooltipGameWindow) and the
 // program's trade client, with a trade site that counts instead of the real one
@@ -28,7 +28,7 @@ internal sealed class Hovering : IDisposable
     public Task<Shown> Over(WaystoneReading waystone, Settings settings, bool exact = false) => Over(new TooltipGameWindow.Reading(waystone, null), settings, exact);
 
     // exact: the key "Force live price" was pressed.
-    private async Task<Shown> Over(TooltipGameWindow.Reading reading, Settings settings, bool exact)
+    public async Task<Shown> Over(TooltipGameWindow.Reading reading, Settings settings, bool exact)
     {
         IOpenWindow open = new TooltipGameWindow.Open(new TooltipGameWindow(null!, client), new Box(300, 200, 900, 70), reading, 1, null);
         if (exact)
@@ -43,8 +43,8 @@ internal sealed class Hovering : IDisposable
             await fetch.Task.WaitAsync(TimeSpan.FromSeconds(10));
             picture = await picture.Next.LabelAsync(frame, Task.FromResult(book), context);
         }
-        var label = picture.Labels.SingleOrDefault();
-        return new(label?.Text, label?.Mark, picture.Status);
+        var label = picture.Labels.SingleOrDefault(l => l.Stat is null);
+        return new(label?.Text, label?.Mark, picture.Status, picture.Labels.Where(l => l.Stat is not null).ToArray());
     }
 
     public void Dispose()

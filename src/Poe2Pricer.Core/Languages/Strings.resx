@@ -814,6 +814,12 @@ Details: {1}</value>
   <data name="GroupProperties" xml:space="preserve">
     <value>PROPERTIES</value>
   </data>
+  <data name="HighlightTiers" xml:space="preserve">
+    <value>Mark S and A mods at the tooltip</value>
+  </data>
+  <data name="TipHighlightTiers" xml:space="preserve">
+    <value>At the tooltip of a tablet or waystone: a gold S or a green A beside every mod you put in that tier, and a gold bar beside every total of a waystone that reaches its minimum (tabs Waystones and Tablets, Mod tiers). It is only read off the screen: no request to the trade site, and it works with the live price off.</value>
+  </data>
   <data name="LiveTradePrice" xml:space="preserve">
     <value>Live price from the trade site</value>
   </data>
@@ -926,5 +932,35 @@ What GGG has said about third-party tools, with the sources, and what that means
   </data>
   <data name="TooltipUnwanted" xml:space="preserve">
     <value>nothing the profile looks for, not asked</value>
+  </data>
+  <data name="GroupModTiers" xml:space="preserve">
+    <value>MOD TIERS</value>
+  </data>
+  <data name="TierSummary" xml:space="preserve">
+    <value>{0} in S, {1} in A: at a tooltip only these count.</value>
+  </data>
+  <data name="TierSummaryValues" xml:space="preserve">
+    <value>At a tooltip only waystones that reach one of these values count.</value>
+  </data>
+  <data name="TierSummaryBoth" xml:space="preserve">
+    <value>{0} in S, {1} in A: at a tooltip one of these mods or values is needed.</value>
+  </data>
+  <data name="TierMinimums" xml:space="preserve">
+    <value>At least one of these values:</value>
+  </data>
+  <data name="TipTierMinimums" xml:space="preserve">
+    <value>A waystone's mods each add a fixed bonus to these totals, and it is the totals that sell it. A waystone that reaches one of them is asked for with those it reaches, less the tolerance; one that reaches none, and has no mod in a tier, shows ✗ and costs no request. Leave a field empty to ignore that value. With all of them empty and no mod in a tier the profiles decide.</value>
+  </data>
+  <data name="TierNone" xml:space="preserve">
+    <value>No mod is in a tier: at a tooltip the groups below count.</value>
+  </data>
+  <data name="TierReset" xml:space="preserve">
+    <value>Default tiers</value>
+  </data>
+  <data name="TierClear" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="TipModTiers" xml:space="preserve">
+    <value>S sells an item by itself, A adds to its price. At a tooltip the trade site is asked only for an item with at least one of these mods, and only for those it has; everything else on it is left out. Any other item shows ✗ and costs no request. The key "Force live price" asks for the item as it is. Click a letter again to take the mod out of its tier. With no mod in a tier the groups below decide. The groups always make the search text and "Refresh price".</value>
   </data>
 </root>

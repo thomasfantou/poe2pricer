@@ -80,6 +80,11 @@ public sealed class LabelLayer : FrameworkElement
         {
             var b = l.Bounds;
             double cx = b.X + b.Width / 2.0;
+            if (l.Stat is { } stat)
+            {
+                DrawStat(dc, l, stat);
+                continue;
+            }
             if (l.Caption is { } caption)
             {
                 DrawCaption(dc, l, caption);
@@ -189,6 +194,25 @@ public sealed class LabelLayer : FrameworkElement
         if (OrbOf(l) is { } orb)
             dc.DrawImage(orb, new Rect(x + 6 + lead, cy - s / 2, s, s));
         Draw(dc, text, x + 6 + lead + s + 6, cy - text.Height / 2, outline: !l.Light);
+    }
+
+    // Beside a line of a waystone's or tablet's tooltip that makes it worth looking at
+    // (Label.Stat): a bar in the colour of its tier just left of the text, as high as the line
+    // (two lines, when the mod is wrapped), and the letter on a plate before it. The tooltip's
+    // text is centred, so there is room; at the picture's edge the mark stays in the picture.
+    private static void DrawStat(DrawingContext dc, Label l, string stat)
+    {
+        const double gap = 8, bar = 5, letter = 24;
+        var b = l.Bounds;
+        var brush = Poe2Pricer.Ui.RatingColours.Of(stat.Length > 0 ? stat : "S");
+        double x = Math.Max(stat.Length > 0 ? letter + 2 : 0, b.X - gap - bar);
+        dc.DrawRectangle(Plate, null, new Rect(x - 1, b.Y - 3, bar + 2, b.Height + 6));
+        dc.DrawRectangle(brush, null, new Rect(x, b.Y - 2, bar, b.Height + 4));
+        if (stat.Length == 0)
+            return;
+        double cy = b.Y + b.Height / 2.0;
+        dc.DrawRoundedRectangle(DotPlate, null, new Rect(x - letter - 2, cy - letter / 2, letter, letter), 4, 4);
+        Text(dc, stat, 19, brush, x - 2 - letter / 2, cy);
     }
 
     private static readonly Typeface Regular = new(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);

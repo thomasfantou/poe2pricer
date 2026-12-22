@@ -1,4 +1,5 @@
 using Poe2Pricer.Core;
+using Poe2Pricer.Core.Market;
 using Poe2Pricer.Core.Tablets;
 using Poe2Pricer.Core.Waystones;
 
@@ -6,6 +7,7 @@ namespace Poe2Pricer.Tests;
 
 // "Only search if a group matches": which items the trade site is asked for, and which cost no
 // request. Each scenario: the groups of the profile, the item under the mouse, asked or not.
+// No mod is in a tier here: with one there, the tiers decide (ModTierTests).
 public sealed class OnlyMatchingTests : IDisposable
 {
     private const bool Asks = true, NoRequest = false;
@@ -261,8 +263,8 @@ public sealed class OnlyMatchingTests : IDisposable
     }
 
     private static Settings AbyssProfile(string[] groups, bool ticked) =>
-        new() { LiveTradePrice = true, Tablets = new TabletSettings { Profiles = [new() { Kind = "Abyss Tablet", Groups = Written.TabletGroups(groups), OnlyMatching = ticked }] } };
+        new() { LiveTradePrice = true, Tablets = new TabletSettings { Profiles = [new() { Kind = "Abyss Tablet", Groups = Written.TabletGroups(groups), OnlyMatching = ticked }], Tiers = TabletMods.Kinds.Select(k => new KindTiers(k.Name, [])).ToArray() } };
 
     private static Settings WaystoneProfiles(params WaystoneProfile[] profiles) =>
-        new() { LiveTradePrice = true, Waystones = new WaystoneSettings { Profiles = profiles } };
+        new() { LiveTradePrice = true, Waystones = new WaystoneSettings { Profiles = profiles, Tiers = [], Minimums = WaystoneMinimums.None } };
 }

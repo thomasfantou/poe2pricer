@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Poe2Pricer.Core;
+using Poe2Pricer.Core.Market;
 using Poe2Pricer.Core.Tablets;
 
 namespace Poe2Pricer.Ui.ViewModels;
@@ -59,6 +60,9 @@ public sealed class TabletsViewModel : ProfileTabViewModel<TabletProfile, Tablet
 {
     private readonly Dictionary<string, TabletProfile> profiles = [];
     private Dictionary<string, TabletProfile> saved = [];
+    // The tiers of the kinds that differ from the program's own (ModTiers), as shown and as saved.
+    private readonly Dictionary<string, TieredMod[]> tiers = [];
+    private Dictionary<string, TieredMod[]> savedTiers = [];
     private string selectedKind = "";
     private string usesMin = "";
     private bool usesMinInvalid;
@@ -71,6 +75,8 @@ public sealed class TabletsViewModel : ProfileTabViewModel<TabletProfile, Tablet
                 profiles[kind.Name] = profile with { Kind = kind.Name };
         Kinds = TabletMods.Kinds.Select(k => new KindChoice(k.Name) { HasProfile = profiles.ContainsKey(k.Name) }).ToArray();
         Accept(settings);
+        foreach (var (kind, mods) in savedTiers)
+            tiers[kind] = mods;
         RemoveProfileCommand = new RelayCommand(() =>
         {
             Loading = true;
@@ -147,7 +153,7 @@ public sealed class TabletsViewModel : ProfileTabViewModel<TabletProfile, Tablet
         int tol = ToleranceValue();
         bool rows = RowsInvalid();
         Store();
-        return (!(UsesMinInvalid || ToleranceInvalid || rows), new TabletSettings { Profiles = profiles.Values.ToArray(), Tolerance = tol });
+        return (!(UsesMinInvalid || ToleranceInvalid || rows), new TabletSettings { Profiles = profiles.Values.ToArray(), Tolerance = tol, Tiers = tiers.Select(t => new KindTiers(t.Key, t.Value)).ToArray() });
     }
 
     private void Load(TabletProfile? profile)
@@ -155,10 +161,13 @@ public sealed class TabletsViewModel : ProfileTabViewModel<TabletProfile, Tablet
         Loading = true;
         UsesMin = Shown(profile?.UsesMin);
         OnlyMatching = profile?.OnlyMatching ?? false;
+        Tiers.Load(Choices, TiersOf(tiers, selectedKind), ModTiers.Tablet(selectedKind));
         LoadGroups((profile?.Groups ?? []).Select(g => (g.Kind, g.Rules.Select(r => (r.Text, r.Min)))));
         Loading = false;
         Refresh();
     }
+
+    private static TieredMod[] TiersOf(Dictionary<string, TieredMod[]> own, string kind) => own.GetValueOrDefault(kind) ?? ModTiers.Tablet(kind);
 
     // The kind's profile follows the fields: one with a condition stays, an empty one goes.
     protected override void Store()
@@ -168,6 +177,11 @@ public sealed class TabletsViewModel : ProfileTabViewModel<TabletProfile, Tablet
             profiles[selectedKind] = profile;
         else
             profiles.Remove(selectedKind);
+        // The program's own tiers are not written: a later version may know better ones.
+        if (Tiers.IsDefault)
+            tiers.Remove(selectedKind);
+        else
+            tiers[selectedKind] = Tiers.Mods();
         Kinds.First(k => k.Name == selectedKind).HasProfile = profile.ConditionCount() > 0;
         OnPropertyChanged(nameof(KindHasProfile));
     }
@@ -176,6 +190,7 @@ public sealed class TabletsViewModel : ProfileTabViewModel<TabletProfile, Tablet
     {
         saved = settings.Profiles.Where(p => p.ConditionCount() > 0 && TabletMods.KindNamed(p.Kind) is not null)
             .GroupBy(p => TabletMods.KindNamed(p.Kind)!.Name).ToDictionary(g => g.Key, g => g.Last() with { Kind = g.Key });
+        savedTiers = settings.Tiers.Where(t => TabletMods.KindNamed(t.Kind) is not null).GroupBy(t => TabletMods.KindNamed(t.Kind)!.Name).ToDictionary(g => g.Key, g => g.Last().Mods);
         AcceptTolerance(settings.Tolerance);
     }
 
@@ -186,7 +201,8 @@ public sealed class TabletsViewModel : ProfileTabViewModel<TabletProfile, Tablet
     protected override bool Unsaved()
     {
         var now = Profile();
-        return !Equals(now.ConditionCount() > 0 ? now : null, saved.GetValueOrDefault(selectedKind)) || ToleranceChanged;
+        return !Equals(now.ConditionCount() > 0 ? now : null, saved.GetValueOrDefault(selectedKind)) || ToleranceChanged
+            || !ModTiers.Same(Tiers.Mods(), TiersOf(savedTiers, selectedKind).Where(t => Choices.Any(c => c.ModText == t.Text)).ToArray());
     }
 
     protected override void Revert()
@@ -195,6 +211,10 @@ public sealed class TabletsViewModel : ProfileTabViewModel<TabletProfile, Tablet
             profiles[selectedKind] = before;
         else
             profiles.Remove(selectedKind);
+        if (savedTiers.TryGetValue(selectedKind, out var mods))
+            tiers[selectedKind] = mods;
+        else
+            tiers.Remove(selectedKind);
         Kinds.First(k => k.Name == selectedKind).HasProfile = profiles.ContainsKey(selectedKind);
         RevertTolerance();
         OnPropertyChanged(nameof(KindHasProfile));

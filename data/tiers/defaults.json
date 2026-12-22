@@ -1,0 +1,90 @@
+{
+  "measured": "2026-12-22, Conquerors of Wraeclast: guides for 0.5 and 1.0 (Maxroll's strategies first), checked against some 40 offers of each kind at 1 divine or more and its 30 cheapest. Breach, Overseer and Temple Tablets: guides only.",
+  "tablets": [
+    {
+      "kind": "Abyss Tablet",
+      "mods": [
+        { "text": "Map has #% chance to contain four additional Abysses", "tier": "S" },
+        { "text": "Monsters have #% increased Effectiveness", "tier": "S" },
+        { "text": "Abysses in Map have #% increased chance to lead to an Abyssal Depths", "tier": "S" },
+        { "text": "Abyssal Monsters have #% increased Effectiveness for each closed Pit, up to 100%", "tier": "S" },
+        { "text": "Map has # additional random Modifier", "tier": "S" },
+        { "text": "Map contains an additional Abyss", "tier": "A" },
+        { "text": "Map has #% increased number of Rare Monsters", "tier": "A" },
+        { "text": "Map is inhabited by # additional Rogue Exile", "tier": "A" }
+      ]
+    },
+    {
+      "kind": "Breach Tablet",
+      "mods": [
+        { "text": "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised", "tier": "S" },
+        { "text": "Map has # additional random Modifier", "tier": "S" },
+        { "text": "Map is inhabited by # additional Rogue Exile", "tier": "A" }
+      ]
+    },
+    {
+      "kind": "Delirium Tablet",
+      "mods": [
+        { "text": "Delirium Encounters in Map are #% more likely to spawn Unique Bosses", "tier": "S" },
+        { "text": "#% increased Stack size of Simulacrum Splinters found in Map", "tier": "S" },
+        { "text": "Delirium Fog in Map spawns #% increased Mirror Shards", "tier": "S" },
+        { "text": "Monsters have #% increased Effectiveness", "tier": "S" },
+        { "text": "Map has # additional random Modifier", "tier": "S" },
+        { "text": "Delirium Fog in Map spawns #% increased Fracturing Mirrors", "tier": "A" },
+        { "text": "Map has #% increased number of Rare Monsters", "tier": "A" },
+        { "text": "Map is inhabited by # additional Rogue Exile", "tier": "A" }
+      ]
+    },
+    {
+      "kind": "Expedition Tablet",
+      "mods": [
+        { "text": "Expeditions have +#% Surpassing chance to contain an additional Verisium Remnant", "tier": "S" },
+        { "text": "Map has # additional random Modifier", "tier": "S" },
+        { "text": "Expeditions contain # buried Strongboxes in Map", "tier": "A" },
+        { "text": "Expeditions contain # Additional Bosses encased in ice in Map", "tier": "A" },
+        { "text": "Expeditions contain # Additional Verisium Sentries in Map", "tier": "A" },
+        { "text": "Map is inhabited by # additional Rogue Exile", "tier": "A" }
+      ]
+    },
+    {
+      "kind": "Irradiated Tablet",
+      "mods": [
+        { "text": "#% increased Quantity of Waystones found in Map", "tier": "S" },
+        { "text": "Monsters have #% increased Effectiveness", "tier": "S" },
+        { "text": "Map has # additional random Modifier", "tier": "S" },
+        { "text": "#% increased Rarity of Items found in Map", "tier": "A" },
+        { "text": "Map is inhabited by # additional Rogue Exile", "tier": "A" }
+      ]
+    },
+    {
+      "kind": "Overseer Tablet",
+      "mods": [
+        { "text": "Map has # additional random Modifier", "tier": "S" },
+        { "text": "Map contains # additional Azmeri Spirits", "tier": "A" },
+        { "text": "Map contains # additional Azmeri Spirit", "tier": "A" },
+        { "text": "Map is inhabited by # additional Rogue Exile", "tier": "A" }
+      ]
+    },
+    {
+      "kind": "Ritual Tablet",
+      "mods": [
+        { "text": "Ritual Altars in Map allow rerolling Favours # additional times", "tier": "S" },
+        { "text": "Ritual Favours in Map have #% increased chance to be Omens", "tier": "S" },
+        { "text": "Deferring Favours at Ritual Altars in Map costs #% reduced Tribute", "tier": "S" },
+        { "text": "Map has # additional random Modifier", "tier": "S" },
+        { "text": "Monsters Sacrificed at Ritual Altars in Map grant #% increased Tribute", "tier": "A" },
+        { "text": "Map is inhabited by # additional Rogue Exile", "tier": "A" }
+      ]
+    },
+    {
+      "kind": "Temple Tablet",
+      "mods": [
+        { "text": "#% chance to gain an additional Crystal from Vaal Beacons in Map", "tier": "S" },
+        { "text": "Map has # additional random Modifier", "tier": "S" },
+        { "text": "Map is inhabited by # additional Rogue Exile", "tier": "A" }
+      ]
+    }
+  ],
+  "waystones": [],
+  "waystoneMinimums": { "itemRarity": 55, "monsterRarity": 55, "effectiveness": 29, "dropChance": 105 }
+}

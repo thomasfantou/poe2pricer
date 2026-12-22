@@ -817,6 +817,12 @@ Einzelheiten: {1}</value>
   <data name="GroupProperties" xml:space="preserve">
     <value>ITEM-EIGENSCHAFTEN</value>
   </data>
+  <data name="HighlightTiers" xml:space="preserve">
+    <value>S- und A-Mods am Tooltip markieren</value>
+  </data>
+  <data name="TipHighlightTiers" xml:space="preserve">
+    <value>Am Tooltip eines Tablets oder Waystones: ein goldenes S oder ein grünes A neben jedem Mod dieser Stufe und ein goldener Balken neben jedem Gesamtwert eines Waystones, der sein Minimum erreicht (Tabs Waystones und Tablets, Mod-Stufen). Nur vom Bildschirm gelesen: keine Anfrage an die Trade-Seite, auch ohne Live-Preis.</value>
+  </data>
   <data name="LiveTradePrice" xml:space="preserve">
     <value>Live-Preis von der Trade-Seite</value>
   </data>
@@ -929,5 +935,35 @@ Was GGG zu Drittprogrammen gesagt hat, mit Quellen, und was das für dieses Prog
   </data>
   <data name="TooltipUnwanted" xml:space="preserve">
     <value>nichts, was das Profil sucht, nicht gefragt</value>
+  </data>
+  <data name="GroupModTiers" xml:space="preserve">
+    <value>MOD-STUFEN</value>
+  </data>
+  <data name="TierSummary" xml:space="preserve">
+    <value>{0} in S, {1} in A: am Tooltip zählen nur diese.</value>
+  </data>
+  <data name="TierSummaryValues" xml:space="preserve">
+    <value>Am Tooltip zählen nur Waystones, die einen dieser Werte erreichen.</value>
+  </data>
+  <data name="TierSummaryBoth" xml:space="preserve">
+    <value>{0} in S, {1} in A: am Tooltip braucht es einen dieser Mods oder Werte.</value>
+  </data>
+  <data name="TierMinimums" xml:space="preserve">
+    <value>Mindestens einer dieser Werte:</value>
+  </data>
+  <data name="TipTierMinimums" xml:space="preserve">
+    <value>Jeder Mod eines Waystones erhöht einen dieser Gesamtwerte um einen festen Betrag, und die Gesamtwerte verkaufen ihn. Ein Waystone, der einen davon erreicht, wird mit denen gesucht, die er erreicht, abzüglich der Toleranz; einer, der keinen erreicht und keinen Mod mit Stufe hat, zeigt ✗ und kostet keine Anfrage. Ein leeres Feld lässt den Wert außer Acht. Sind alle leer und hat kein Mod eine Stufe, entscheiden die Profile.</value>
+  </data>
+  <data name="TierNone" xml:space="preserve">
+    <value>Kein Mod hat eine Stufe: am Tooltip zählen die Gruppen unten.</value>
+  </data>
+  <data name="TierReset" xml:space="preserve">
+    <value>Standard-Stufen</value>
+  </data>
+  <data name="TierClear" xml:space="preserve">
+    <value>Alle leeren</value>
+  </data>
+  <data name="TipModTiers" xml:space="preserve">
+    <value>S verkauft ein Item allein, A erhöht seinen Preis. Am Tooltip wird die Trade-Seite nur nach einem Item mit mindestens einem dieser Mods gefragt, und nur nach denen, die es hat; alles andere daran bleibt weg. Jedes andere Item zeigt ✗ und kostet keine Anfrage. Die Taste „Live-Preis erzwingen“ fragt nach dem Item, wie es ist. Ein zweiter Klick auf den Buchstaben nimmt den Mod aus der Stufe. Hat kein Mod eine Stufe, entscheiden die Gruppen unten. Suchtext und „Preis abfragen“ kommen immer aus den Gruppen.</value>
   </data>
 </root>

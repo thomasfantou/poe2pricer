@@ -106,8 +106,11 @@ public sealed record WaystoneProfile
     // in the tab, else the first saved. A profile that does not want the waystone (Wants) is
     // passed over. null: no profile with a condition is saved, the question is then the
     // waystone itself (TradeQuery.ForReading); or none wants it (Unwanted), nothing is asked.
+    // Where mods are in a tier or totals have a minimum (WaystoneSettings.ByTier), they alone decide.
     public static WaystoneProfile? Choose(WaystoneSettings settings, WaystoneReading reading)
     {
+        if (settings.ByTier())
+            return settings.TierProfile(reading);
         WaystoneProfile? best = null;
         int bestScore = -1;
         foreach (var profile in settings.Profiles)
@@ -122,8 +125,11 @@ public sealed record WaystoneProfile
     }
 
     // Whether profiles with a condition are saved and none of them wants the waystone.
+    // With tiers: whether it has none of their mods and reaches none of the totals.
     public static bool Unwanted(WaystoneSettings settings, WaystoneReading reading)
     {
+        if (settings.ByTier())
+            return settings.TierProfile(reading) is null;
         var asking = settings.Profiles.Where(p => p.ConditionCount() > 0).ToList();
         return asking.Count > 0 && !asking.Any(p => p.Wants(reading, settings.Tolerance));
     }
@@ -140,6 +146,22 @@ public sealed record WaystoneModRule(string Text, int? Min = null)
     public WaystoneMod? Mod => WaystoneMods.All.FirstOrDefault(m => m.Text == Text);
 }
 
+// The totals of a waystone that make it worth a question, each by itself; null: not looked at.
+public sealed record WaystoneMinimums(int? ItemRarity = null, int? PackSize = null, int? MonsterRarity = null, int? Effectiveness = null, int? DropChance = null)
+{
+    public static readonly WaystoneMinimums None = new();
+
+    public int? Of(WaystoneTotal total) =>
+        total switch
+        {
+            WaystoneTotal.ItemRarity => ItemRarity,
+            WaystoneTotal.PackSize => PackSize,
+            WaystoneTotal.MonsterRarity => MonsterRarity,
+            WaystoneTotal.Effectiveness => Effectiveness,
+            _ => DropChance,
+        };
+}
+
 // The Waystones tab's settings: the profiles, which one is in use, and the tolerance
 // (Tolerance, per cent; Market.Tolerance). The live price is switched in Settings.LiveTradePrice.
 public sealed record WaystoneSettings
@@ -148,11 +170,49 @@ public sealed record WaystoneSettings
     public string? Active { get; init; }
     public int Tolerance { get; init; } = Market.Tolerance.Default;
 
+    // The mods in a tier and the minimums of the totals as the player set them; null: the
+    // program's own (ModTiers). None in either: the profiles decide.
+    public TieredMod[]? Tiers { get; init; }
+    public WaystoneMinimums? Minimums { get; init; }
+
+    // The tiers and minimums that count. Methods, these and the ones below: a property would be
+    // saved.
+    public TieredMod[] TiersInUse() => Tiers ?? ModTiers.Waystone;
+
+    public WaystoneMinimums MinimumsInUse() => Minimums ?? ModTiers.WaystoneMinimums;
+
+    // Whether tiers decide at a tooltip.
+    public bool ByTier() => TiersInUse().Length > 0 || MinimumsInUse() != WaystoneMinimums.None;
+
+    // The minimum of a total the waystone reaches, as it stands: the tolerance is for the price,
+    // not for what is worth one. null: it does not, or the total has none.
+    public int? Reached(WaystoneReading reading, WaystoneTotal total) =>
+        MinimumsInUse().Of(total) is { } minimum && reading.Of(total) >= minimum ? minimum : null;
+
+    // What a waystone is asked for with by its tiers: the totals that reach their minimum and the
+    // mods in a tier it has. null: it has neither, and is not asked for.
+    public WaystoneProfile? TierProfile(WaystoneReading reading)
+    {
+        var mods = TiersInUse().Where(t => reading.Mods.Any(m => m.Mod.Text == t.Text)).Select(t => new WaystoneModRule(t.Text)).ToArray();
+        var profile = new WaystoneProfile
+        {
+            Name = "S/A",
+            ItemRarity = Reached(reading, WaystoneTotal.ItemRarity),
+            PackSize = Reached(reading, WaystoneTotal.PackSize),
+            MonsterRarity = Reached(reading, WaystoneTotal.MonsterRarity),
+            Effectiveness = Reached(reading, WaystoneTotal.Effectiveness),
+            DropChance = Reached(reading, WaystoneTotal.DropChance),
+            Groups = mods.Length > 0 ? [new(GroupKind.Or, mods)] : [],
+        };
+        return profile.ConditionCount() > 0 ? profile : null;
+    }
+
     [System.Text.Json.Serialization.JsonIgnore]
     public WaystoneProfile ActiveProfile => Profiles.FirstOrDefault(p => p.Name == Active) ?? Profiles.FirstOrDefault() ?? WaystoneProfile.Empty;
 
     public bool Equals(WaystoneSettings? other) =>
-        other is not null && (Active, Tolerance) == (other.Active, other.Tolerance) && Profiles.SequenceEqual(other.Profiles);
+        other is not null && (Active, Tolerance) == (other.Active, other.Tolerance) && Profiles.SequenceEqual(other.Profiles)
+        && Minimums == other.Minimums && (Tiers is null ? other.Tiers is null : other.Tiers is not null && ModTiers.Same(Tiers, other.Tiers));
 
     public override int GetHashCode() => HashCode.Combine(Active, Tolerance, Profiles.Length);
 }

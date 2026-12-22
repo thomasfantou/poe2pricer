@@ -108,9 +108,63 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
         return null;
     }
 
+    // Where a line of the tooltip stands, from the tooltip's corner: a mod (its text) or a total.
+    internal sealed record Place(string? Mod, WaystoneTotal? Total, Box Box)
+    {
+        // The same line, a pixel or two off from one reading to the next.
+        public bool Still(Place other) => Math.Abs(Box.X - other.Box.X) <= Tune.GlanceSlack && Math.Abs(Box.Y - other.Box.Y) <= Tune.GlanceSlack;
+    }
+
+    // The lines of the readings that name a mod or a total, each once, as the first reading that
+    // has it sees it. A mod's further lines right below its first (wrapped) and the pieces of one
+    // row belong to it. A line that begins with a number the OCR lost ("22(20-25)% more Monster
+    // Life" read from "more" on) begins further left than its words: the tooltip's text is
+    // centred, so as far left of the middle as it reaches to the right.
+    internal static Place[] PlacesOf(IEnumerable<IReadOnlyList<OcrLine>> readings, Box tooltip, Func<string, (WaystoneTotal? Total, string? Mod)> nameOf)
+    {
+        var places = new List<Place>();
+        var headless = new HashSet<string>();
+        foreach (var lines in readings)
+        {
+            var seen = new List<Place>();
+            foreach (var line in lines.OrderBy(l => l.CenterY).ThenBy(l => l.Left))
+            {
+                var (total, mod) = nameOf(line.Text);
+                // "PREFIX" and "SUFFIX" stand at the tooltip's edge with Alt held, now and then
+                // read into the line.
+                var words = line.Words.SkipWhile(w => AffixMark.Contains(w.Text.Trim().ToUpperInvariant())).ToArray();
+                if (total is null && mod is null || words.Length == 0)
+                    continue;
+                int left = words.Min(w => w.Box.Left), top = words.Min(w => w.Box.Top);
+                var box = new Box(left - tooltip.X, top - tooltip.Y, words.Max(w => w.Box.Right) - left, words.Max(w => w.Box.Bottom) - top);
+                int at = seen.FindIndex(p => p.Mod == mod && p.Total == total);
+                if (at < 0)
+                {
+                    seen.Add(new(mod, total, box));
+                    if (mod is not null && mod.TrimStart('+', '-').StartsWith('#') && !places.Any(p => p.Mod == mod) && !words[0].Text.Any(char.IsAsciiDigit))
+                        headless.Add(mod);
+                }
+                else if (box.Y - seen[at].Box.Bottom < box.Height)
+                    seen[at] = seen[at] with { Box = seen[at].Box.Union(box) };
+            }
+            places.AddRange(seen.Where(s => !places.Any(p => p.Mod == s.Mod && p.Total == s.Total)));
+        }
+        var middles = places.Where(p => p.Mod is null || !headless.Contains(p.Mod)).Select(p => p.Box.X + p.Box.Width / 2.0).Order().ToArray();
+        double middle = middles.Length > 0 ? middles[middles.Length / 2] : tooltip.Width / 2.0;
+        return places.Select(p =>
+        {
+            int left = (int)Math.Round(2 * middle) - p.Box.Right;
+            return p.Mod is { } mod && headless.Contains(mod) && left < p.Box.X ? p with { Box = p.Box with { X = Math.Max(0, left), Width = p.Box.Right - Math.Max(0, left) } } : p;
+        }).ToArray();
+    }
+
+    private static readonly string[] AffixMark = ["PREFIX", "SUFFIX", "PRÄFIX", "PRAFIX"];
+
     // What a tooltip said: one of the two.
     internal sealed record Reading(WaystoneReading? Waystone, TabletReading? Tablet)
     {
+        public Place[] Places { get; init; } = [];
+
         public string What => Waystone is not null ? "Waystone" : "Tablet";
         public string Title => Waystone is not null ? $"{Waystone.Name}, tier {Waystone.Tier}" : $"{Tablet!.Name} ({Tablet.Kind.Name})";
         public int ModCount => Waystone?.Mods.Count ?? Tablet!.Mods.Count;
@@ -134,7 +188,19 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
 
         public bool SameValues(Reading other) => Waystone is not null ? Waystone.SameValues(other.Waystone!) : Tablet!.SameValues(other.Tablet!);
 
-        public Reading Merge(Reading later) => Waystone is not null ? new(Waystone.Merge(later.Waystone!), null) : new(null, Tablet!.Merge(later.Tablet!));
+        public Reading Merge(Reading later) =>
+            (Waystone is not null ? new Reading(Waystone.Merge(later.Waystone!), null) : new Reading(null, Tablet!.Merge(later.Tablet!))) with { Places = Merge(Places, later.Places) };
+
+        // A line stays where it was first seen while it is about there: the marks beside the
+        // lines would jump by a pixel with every reading. Lines that moved (Alt held: the tooltip
+        // shows more) are taken as they are now, and those not read this time stay only if none
+        // moved.
+        private static Place[] Merge(Place[] before, Place[] now)
+        {
+            Place? Before(Place p) => before.FirstOrDefault(b => b.Mod == p.Mod && b.Total == p.Total);
+            bool moved = now.Any(p => Before(p) is { } b && !b.Still(p));
+            return moved ? now : [.. before, .. now.Where(p => Before(p) is null)];
+        }
     }
 
     // The title first (two lines of text, cheap): only a waystone's or a tablet's tooltip is
@@ -215,7 +281,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
                         mods[i] = mods[i] with { Value = filled.Value, Line = mods[i].Line + " [" + filled.Glyphs + "]" };
                 reading = reading with { Mods = mods };
             }
-            return new(reading, null);
+            return new(reading, null) { Places = PlacesOf(readings, box, WaystoneTooltip.LineOf) };
         }
         else
         {
@@ -233,7 +299,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
                         mods[i] = mods[i] with { Value = filled.Value, Line = mods[i].Line + " [" + filled.Glyphs + "]" };
                 reading = reading with { Mods = mods };
             }
-            return new(null, reading);
+            return new(null, reading) { Places = PlacesOf(readings, box, line => (null, TabletTooltip.ModOf(line, reading.Kind))) };
         }
     }
 
@@ -521,6 +587,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
                 string mark = unwanted ? "✗" : fetch is not null ? "…" : Answer is { Asked: false } ? "⏳" : Priced ? "–" : "…";
                 labels.Add(new(TitleBar(), null, mark, "ex", Tier.Low, false, Row: true, AlignRight: true));
             }
+            labels.AddRange(Highlights(context.Settings));
             string priceText = Price is not null ? labels[0].Text!
                 : !Reading.Understood ? Texts.Get("TooltipNotRead")
                 : Reading.Unidentified ? Texts.Get("TooltipUnidentified")
@@ -542,6 +609,24 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
         }
 
         private static TimeSpan Max(TimeSpan a, TimeSpan b) => a > b ? a : b;
+
+        // The marks beside the lines worth looking at (Settings.HighlightTiers): the mods in a
+        // tier the item was read with, and the totals that reach their minimum.
+        private IEnumerable<Label> Highlights(Settings settings)
+        {
+            if (!settings.HighlightTiers)
+                yield break;
+            var tiers = Reading.Tablet is { } tablet ? settings.Tablets.TiersOf(tablet.Kind.Name) : settings.Waystones.TiersInUse();
+            var mods = Reading.Tablet?.Mods.Select(m => m.Mod.Text) ?? Reading.Waystone!.Mods.Select(m => m.Mod.Text);
+            foreach (var place in Reading.Places)
+            {
+                string? stat = place.Total is { } total
+                    ? settings.Waystones.Reached(Reading.Waystone!, total) is null ? null : ""
+                    : mods.Contains(place.Mod) ? tiers.FirstOrDefault(t => t.Text == place.Mod)?.Tier.ToString() : null;
+                if (stat is not null)
+                    yield return new(place.Box with { X = Tooltip.X + place.Box.X, Y = Tooltip.Y + place.Box.Y }, null, null, "", Tier.Normal, false, Stat: stat);
+            }
+        }
 
         // The right end of the title bar, where the price stands.
         private Box TitleBar() => new(Tooltip.X, Tooltip.Y, Math.Min(Tooltip.Width, Px(Tune.MaxWidth, Popup)) - Px(Tune.PriceInset, Popup), Px(Tuning.Titles.TwoLines, Popup));

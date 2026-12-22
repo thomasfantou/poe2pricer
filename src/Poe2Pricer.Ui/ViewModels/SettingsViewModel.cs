@@ -53,7 +53,7 @@ public sealed class SettingsViewModel : ObservableObject
     private bool extendedDiagnostics;
     private bool tradeInPerson;
     private bool captureGameWindow;
-    private bool liveTradePrice;
+    private bool liveTradePrice, highlightTiers;
     private bool checkForUpdates;
     private bool floorInvalid;
     private bool intervalInvalid;
@@ -87,6 +87,7 @@ public sealed class SettingsViewModel : ObservableObject
         tradeInPerson = settings.TradeInPerson;
         captureGameWindow = settings.CaptureGameWindow;
         liveTradePrice = settings.LiveTradePrice;
+        highlightTiers = settings.HighlightTiers;
         checkForUpdates = settings.CheckForUpdates;
         interval = Shown(settings.AutoIntervalSeconds);
         glance = Shown(settings.GlanceIntervalSeconds);
@@ -244,6 +245,13 @@ public sealed class SettingsViewModel : ObservableObject
     {
         get => liveTradePrice;
         set => SetProperty(ref liveTradePrice, value);
+    }
+
+    // The marks beside the lines worth looking at, at the same tooltips (Settings.HighlightTiers).
+    public bool HighlightTiers
+    {
+        get => highlightTiers;
+        set => SetProperty(ref highlightTiers, value);
     }
 
     // Trade prices with sellers online in person besides Instant Buyout (Settings.TradeInPerson).
@@ -469,6 +477,7 @@ public sealed class SettingsViewModel : ObservableObject
             TradeInPerson = TradeInPerson,
             CaptureGameWindow = CaptureGameWindow,
             LiveTradePrice = LiveTradePrice,
+            HighlightTiers = HighlightTiers,
             CheckForUpdates = CheckForUpdates,
             AutoIntervalSeconds = everyKept,
             GlanceIntervalSeconds = checkKept,

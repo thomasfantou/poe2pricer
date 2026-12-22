@@ -28,7 +28,10 @@ public sealed record Label(
     // Bounds' width), framed in the Frame colour — the effect of the row the controller's cursor
     // is on.
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Frame = null,
-    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Caption = null
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Caption = null,
+    // Stat: a mark left of the tooltip line at Bounds and nothing else, a bar with the letter of
+    // its tier ("S", "A"); "": the bar alone (a waystone's total that reaches its minimum).
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Stat = null
 );
 
 public static class Labels

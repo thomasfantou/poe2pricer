@@ -815,6 +815,12 @@
   <data name="GroupProperties" xml:space="preserve">
     <value>СВОЙСТВА</value>
   </data>
+  <data name="HighlightTiers" xml:space="preserve">
+    <value>Отмечать модификаторы S и A в подсказке</value>
+  </data>
+  <data name="TipHighlightTiers" xml:space="preserve">
+    <value>В подсказке плитки или путевого камня: золотая буква S или зелёная A рядом с каждым модификатором этого уровня и золотая полоса рядом с каждым значением путевого камня, достигшим минимума (вкладки «Путевые камни» и «Плитки»). Всё читается с экрана: без запросов к торговой площадке, работает и без цены в подсказке.</value>
+  </data>
   <data name="LiveTradePrice" xml:space="preserve">
     <value>Цена с торговой площадки в подсказке</value>
   </data>
@@ -951,5 +957,35 @@
   </data>
   <data name="TooltipUnwanted" xml:space="preserve">
     <value>нет ничего из профиля, запрос не отправлен</value>
+  </data>
+  <data name="GroupModTiers" xml:space="preserve">
+    <value>УРОВНИ МОДИФИКАТОРОВ</value>
+  </data>
+  <data name="TierSummary" xml:space="preserve">
+    <value>S: {0}, A: {1}. Для подсказки учитываются только они.</value>
+  </data>
+  <data name="TierSummaryValues" xml:space="preserve">
+    <value>Для подсказки учитываются только путевые камни, достигающие одного из этих значений.</value>
+  </data>
+  <data name="TierSummaryBoth" xml:space="preserve">
+    <value>S: {0}, A: {1}. Для подсказки нужен один из этих модификаторов или одно из значений.</value>
+  </data>
+  <data name="TierMinimums" xml:space="preserve">
+    <value>Хотя бы одно из значений:</value>
+  </data>
+  <data name="TipTierMinimums" xml:space="preserve">
+    <value>Каждый модификатор путевого камня прибавляет фиксированный бонус к одному из этих значений, и цену определяют именно они. Камень, достигающий хотя бы одного из них, ищется по достигнутым значениям за вычетом допуска; камень, который не достигает ни одного и не имеет модификатора с уровнем, отмечается знаком ✗ без запроса. Пустое поле — значение не учитывается. Если все поля пусты и уровни не заданы, решают профили.</value>
+  </data>
+  <data name="TierNone" xml:space="preserve">
+    <value>Уровни не заданы: для подсказки учитываются группы ниже.</value>
+  </data>
+  <data name="TierReset" xml:space="preserve">
+    <value>Уровни по умолчанию</value>
+  </data>
+  <data name="TierClear" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="TipModTiers" xml:space="preserve">
+    <value>S — модификатор продаёт предмет сам по себе, A — повышает цену. Для подсказки запрос на торговую площадку отправляется, только если у предмета есть хотя бы один из этих модификаторов, и ищутся только они; остальное не учитывается. Остальные предметы отмечаются знаком ✗ без запроса. Горячая клавиша «Запросить точную цену» ищет предмет как есть. Повторный щелчок по букве снимает уровень. Если уровни не заданы, решают группы ниже. Строка поиска и «Узнать цену» всегда берутся из групп.</value>
   </data>
 </root>

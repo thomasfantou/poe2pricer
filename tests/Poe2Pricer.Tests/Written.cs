@@ -29,6 +29,14 @@ internal static class Written
         return profile;
     }
 
+    // A tier as "S: #% increased Pack Size in Map".
+    public static TieredMod[] Tiers(IEnumerable<string> lines, Func<string, bool> known) =>
+        lines.Select(l =>
+        {
+            Assert.True(known(l[3..]), "no such mod: " + l[3..]);
+            return new TieredMod(l[3..], Enum.Parse<ModTier>(l[..1]));
+        }).ToArray();
+
     public static TabletReading Tablet(string kind, params string[] mods)
     {
         var tablet = TabletTooltip.Parse(["Some Name", kind, "Tablet", "10 uses remaining", .. mods, "Can be used in a personal Map Device to add modifiers to a Map."]);

@@ -31,6 +31,13 @@ public static partial class TabletTooltip
 {
     public static bool IsTitle(string line) => TabletMods.IsTitle(line);
 
+    // The mod a single line of the tooltip names, for the place it stands at, as Parse takes it.
+    public static string? ModOf(string raw, TabletKind kind)
+    {
+        string line = Unscalable().Replace(Affix().Replace(raw, ""), "").Trim();
+        return WaystoneMods.KeyOf(line).Length < WaystoneMods.MinimumKey ? null : TabletMods.Match(line, kind)?.Mod.Text;
+    }
+
     // lines: the tooltip's text lines from top to bottom. null: no tablet title among them.
     // The title is the first line that names a kind: the second title line of a rare tablet
     // (the name stands above it), the one line of a magic tablet (the name itself). Then the

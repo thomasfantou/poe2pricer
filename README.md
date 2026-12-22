@@ -96,6 +96,9 @@ the newest release from github.com.
   has; any other shows `✗` and costs no request. Where no mod is in a tier, the groups decide.
   For a waystone it is the totals that count: it is asked for when it reaches a minimum of item
   rarity, monster rarity, monster effectiveness or drop chance, and with those it reaches.
+- **Marks in the tooltip**: a gold S or a green A beside every mod in that tier, a gold bar beside
+  every total of a waystone that reaches its minimum. Read off the screen, without a request, so
+  also with the live price off ("Mark S and A mods at the tooltip" in the settings).
 - **Only search if a group matches**: a tickbox above the groups of both tabs. The live price is
   then asked only for an item that fits one of the groups (a waystone also by one of its
   values, such as item rarity); any other shows `✗` and costs no request.

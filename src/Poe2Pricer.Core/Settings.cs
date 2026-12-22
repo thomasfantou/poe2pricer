@@ -26,6 +26,11 @@ public sealed record Settings
     // the exact-price key (ExactKey) asks even while it is off.
     public bool LiveTradePrice { get; init; }
 
+    // At a waystone's or tablet's tooltip a mark beside every line that makes it worth looking
+    // at: the mods in a tier, the totals that reach their minimum (Market.ModTiers). Read off the
+    // screen, so it asks nothing and does not hang on LiveTradePrice.
+    public bool HighlightTiers { get; init; } = true;
+
     // Trade prices (live and profile): Instant Buyout only (false), or also sellers online in
     // person (true) — TradeClient.InPerson.
     public bool TradeInPerson { get; init; }

@@ -24,6 +24,16 @@ public sealed record WaystoneReading(
     bool Unidentified = false
 )
 {
+    public int? Of(WaystoneTotal total) =>
+        total switch
+        {
+            WaystoneTotal.ItemRarity => ItemRarity,
+            WaystoneTotal.PackSize => PackSize,
+            WaystoneTotal.MonsterRarity => MonsterRarity,
+            WaystoneTotal.Effectiveness => Effectiveness,
+            _ => DropChance,
+        };
+
     // Something of the tooltip was understood: a summary value, a mod, or at least its closing
     // line ("Can be used in a Map Device…"). Not so when the client writes in a language the
     // program does not read: with Alt held the title is English in every client, the rest
@@ -58,6 +68,9 @@ public sealed record WaystoneReading(
     }
 }
 
+// The totals of a waystone, which its mods add up to.
+public enum WaystoneTotal { ItemRarity, PackSize, MonsterRarity, Effectiveness, DropChance }
+
 public sealed record WaystoneModReading(WaystoneMod Mod, int? Value, string Line, int Distance);
 
 public static partial class WaystoneTooltip
@@ -68,6 +81,22 @@ public static partial class WaystoneTooltip
     // ("Unidentifed", review 08.11.2026): the key within distance 2 of the word.
     public static bool IsUnidentified(string key) =>
         key.Length >= 9 && (TitleReader.Distance(key, "unidentified") <= 2 || TitleReader.Distance(key, "nichtidentifiziert") <= 2);
+
+    // What a single line of the tooltip names, for the place it stands at: a total or a mod, as
+    // Parse takes it.
+    public static (WaystoneTotal? Total, string? Mod) LineOf(string raw)
+    {
+        string line = Affix().Replace(raw, "").Trim(), key = WaystoneMods.KeyOf(line);
+        if (key.Length == 0 || Labelled(key, MonsterLevel) || Labelled(key, Revives))
+            return (null, null);
+        foreach (var (total, labels) in new[] { (WaystoneTotal.ItemRarity, ItemRarity), (WaystoneTotal.PackSize, PackSize), (WaystoneTotal.MonsterRarity, MonsterRarity), (WaystoneTotal.Effectiveness, Effectiveness), (WaystoneTotal.DropChance, DropChance) })
+            if (Labelled(key, labels))
+                return (total, null);
+        return (null, key.Length < WaystoneMods.MinimumKey ? null : WaystoneMods.Match(line)?.Mod.Text);
+    }
+
+    private static bool Labelled(string key, string[] labels) =>
+        labels.Any(label => Math.Abs(key.Length - label.Length) <= 2 && TitleReader.Distance(key.Length > label.Length + 2 ? key[..(label.Length + 2)] : key, label) <= 2);
 
     // lines: the tooltip's text lines from top to bottom, as the OCR gives them. null: no
     // waystone title among them.
@@ -164,7 +193,7 @@ public static partial class WaystoneTooltip
     // gives them).
     private static bool Summary(string line, string key, string[] labels, int minimum, int limit, ref int? value)
     {
-        if (!labels.Any(label => Math.Abs(key.Length - label.Length) <= 2 && TitleReader.Distance(key.Length > label.Length + 2 ? key[..(label.Length + 2)] : key, label) <= 2))
+        if (!Labelled(key, labels))
             return false;
         int colon = line.IndexOf(':');
         string after = PerCent().Replace(colon >= 0 ? line[(colon + 1)..] : line, "$1%").Trim();
