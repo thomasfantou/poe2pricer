@@ -107,6 +107,12 @@
   <data name="InventoryStatus" xml:space="preserve">
     <value>Inventar · {0} · {1} · {2}</value>
   </data>
+  <data name="SwitchSpoils" xml:space="preserve">
+    <value>Kriegsbeute (War Spoils)</value>
+  </data>
+  <data name="SpoilsStatus" xml:space="preserve">
+    <value>Kriegsbeute · {0} · {1} · {2}</value>
+  </data>
   <data name="SwitchStash" xml:space="preserve">
     <value>Truhe</value>
   </data>

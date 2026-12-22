@@ -7,6 +7,7 @@
 > Added here:
 > - finds the game in the GeForce NOW window and leaves out the black bars around the stream
 > - prices in the inventory, also beside a special stash tab
+> - prices in the War Spoils window of Conquerors of Wraeclast
 > - recognises new items that poe.ninja has a price for and the original does not know
 > - fewer requests to the trade site: mod tiers, "Only search if a group matches", and a
 >   limit on all requests together
@@ -62,6 +63,11 @@ the newest release from github.com.
   tab and the inventory have their prices together). Gear, waystones and tablets, and whatever
   is not recognised for certain, get no price. Of orbs with three tiers the "II" or "III" on the
   item counts.
+- **War Spoils** (keyboard and mouse), the window of the Conquerors of Wraeclast league in which
+  you take one item: the price of every unique in it that is recognised for certain, with or
+  without sockets; the inventory beside it keeps its own prices. A Runemastered or Runeforged
+  unique looks like the plain one but can cost far more: the price shown is the plain one's, so
+  look at the base in the tooltip.
 - **New items**: what poe.ninja prices and the program does not know yet is recognised in the
   inventory and the Ritual window as soon as the prices are loaded, by the picture poe.ninja names.
   A unique that looks like an ordinary item of its base is left out.

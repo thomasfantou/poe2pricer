@@ -23,6 +23,8 @@ public sealed class Pipeline : IDisposable
     public InventoryPanel Inventory { get; }
     // The same panel by a quick look, and its grid: the inventory's own prices.
     public InventoryPlace Place { get; }
+    // The War Spoils window by its frame, and its grid.
+    public SpoilsPlace Spoils { get; }
 
     // The runes of Expedition remnants (data/runes beside data/ui): the crowned tile of a
     // remnant row and its rune.
@@ -51,6 +53,7 @@ public sealed class Pipeline : IDisposable
         Stash = new StashTabReader(uiDirectory);
         Inventory = new InventoryPanel(uiDirectory);
         Place = new InventoryPlace(uiDirectory);
+        Spoils = new SpoilsPlace(uiDirectory);
         Runes = new Runes.RuneBook(Path.Combine(Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(uiDirectory)) ?? uiDirectory, "runes"));
         Icons = icons ?? new IconStore();
         Identifier = new StashIdentifier(Icons);
@@ -104,6 +107,7 @@ public sealed class Pipeline : IDisposable
         Rumours.Dispose();
         Inventory.Dispose();
         Place.Dispose();
+        Spoils.Dispose();
         Runes.Dispose();
         Icons.Dispose();
     }

@@ -434,6 +434,8 @@
               </StackPanel>
               <!-- The fifth, Inventory, below Stash and Ritual. -->
               <CheckBox Grid.Row="2" Grid.Column="2" Margin="18,8,0,0" DataContext="{Binding Switches[4]}" Content="{Binding Label}" IsChecked="{Binding On}" Style="{StaticResource Check}"/>
+              <!-- The sixth, War Spoils, beside it below the two of Expedition. -->
+              <CheckBox Grid.Row="2" Grid.Column="1" Margin="0,8,0,0" DataContext="{Binding Switches[5]}" Content="{Binding Label}" IsChecked="{Binding On}" Style="{StaticResource Check}"/>
 
             </Grid>
           </GroupBox>

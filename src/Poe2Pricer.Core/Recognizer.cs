@@ -296,6 +296,35 @@ public sealed class Recognizer
             : null;
     }
 
+    // What one place of the picture, columns x rows cells large, looks like among the wanted items of
+    // that size: the best three, one entry per item. hidden: discs that lie over the item's picture
+    // (sockets), centre and radius in cells from the place's corner; nothing under them is compared.
+    // The learned references are left out: they were learned from places without sockets.
+    public Candidate[] Compare(Mat bgr, Box place, int columns, int rows, Func<CatalogItem, bool> wanted, IReadOnlyList<(double X, double Y, double Radius)> hidden)
+    {
+        if (!Within(place, bgr))
+            return [];
+        using var roi = new Mat(bgr, place.Rect());
+        var (gray, edge) = Describe(roi);
+        var color = ColorPixels(roi);
+        var seen = new bool[1152];
+        for (int y = 0; y < 48; y++)
+        for (int x = 0; x < 24; x++)
+        {
+            double cx = (x + .5) / 24 * columns, cy = (y + .5) / 48 * rows;
+            seen[y * 24 + x] = !hidden.Any(h => (cx - h.X) * (cx - h.X) + (cy - h.Y) * (cy - h.Y) <= h.Radius * h.Radius);
+        }
+        return references
+            .Where(r => !r.Trained && r.Item.Width == columns && r.Item.Height == rows && wanted(r.Item))
+            .Select(r => new Candidate(r.Item.Id, r.Item.NameEn, Score(r with { Mask = [.. r.Mask.Select((m, i) => seen[i] ? m : 0)] }, gray, edge, color)))
+            .Where(c => c.Score > 0)
+            .GroupBy(c => c.Id)
+            .Select(g => g.MaxBy(c => c.Score)!)
+            .OrderByDescending(c => c.Score)
+            .Take(3)
+            .ToArray();
+    }
+
     // Whether a cell holds (part of) an item on this frame.
     public static bool CellOccupied(Mat bgr, FavoursGrid grid, int column, int row)
     {

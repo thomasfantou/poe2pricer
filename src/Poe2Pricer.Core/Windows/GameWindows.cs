@@ -40,7 +40,8 @@ public sealed record AutoSwitch(string Label, Func<Settings, bool> Get, Func<Set
     public static readonly AutoSwitch Remnant = new("SwitchRemnant", s => s.AutoRemnant, (s, on) => s with { AutoRemnant = on });
     public static readonly AutoSwitch Stash = new("SwitchStash", s => s.AutoStash, (s, on) => s with { AutoStash = on });
     public static readonly AutoSwitch Inventory = new("SwitchInventory", s => s.AutoInventory, (s, on) => s with { AutoInventory = on });
-    public static readonly AutoSwitch[] All = [Ritual, Rumours, Remnant, Stash, Inventory];
+    public static readonly AutoSwitch Spoils = new("SwitchSpoils", s => s.AutoSpoils, (s, on) => s with { AutoSpoils = on });
+    public static readonly AutoSwitch[] All = [Ritual, Rumours, Remnant, Stash, Inventory, Spoils];
 }
 
 // One kind of game window the overlay knows (Favours, stash tab, remnant list, rumour panel).
@@ -140,10 +141,11 @@ public sealed class GameWindows(IReadOnlyList<IGameWindow> all)
     {
         var tooltips = new TooltipGameWindow(pipeline, tradePrices, history);
         // The inventory after the windows it gives way to, before the tooltips it holds itself;
-        // the stash window holds it beside a special tab (StashBesideInventory).
+        // the stash window holds it beside a special tab, the War Spoils window too
+        // (StashBesideInventory).
         var before = new List<IGameWindow>();
         var inventory = new InventoryGameWindow(pipeline, before, tooltips);
-        before.AddRange([new FavoursGameWindow(pipeline), new StashBesideInventory(new StashGameWindow(pipeline, tooltips), inventory), new RemnantGameWindow(pipeline, chain ?? new Runes.RuneChain()), new RumourGameWindow(pipeline)]);
+        before.AddRange([new FavoursGameWindow(pipeline), new StashBesideInventory(new StashGameWindow(pipeline, tooltips), inventory), new StashBesideInventory(new SpoilsGameWindow(pipeline), inventory), new RemnantGameWindow(pipeline, chain ?? new Runes.RuneChain()), new RumourGameWindow(pipeline)]);
         return new([.. before, inventory, tooltips]);
     }
 

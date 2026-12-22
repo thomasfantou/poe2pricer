@@ -6,8 +6,9 @@ namespace Poe2Pricer.Core;
 // A special stash tab with the inventory beside it, both with their prices. The engine shows one
 // window at a time; to it this is the stash window (same profile, same switch), which holds the
 // inventory as content. Without the inventory's switch, or with no inventory in view, it is the
-// stash window alone.
-public sealed class StashBesideInventory(StashGameWindow stash, InventoryGameWindow inventory) : IGameWindow
+// stash window alone. The War Spoils window stands beside the inventory in the same way
+// (SpoilsGameWindow), in the stash's place.
+public sealed class StashBesideInventory(IGameWindow stash, InventoryGameWindow inventory) : IGameWindow
 {
     public WindowProfile Profile => stash.Profile;
 

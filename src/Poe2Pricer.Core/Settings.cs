@@ -57,10 +57,11 @@ public sealed record Settings
     public bool AutoRemnant { get; init; } = true;
     public bool AutoStash { get; init; } = true;
     public bool AutoInventory { get; init; } = true;
+    public bool AutoSpoils { get; init; } = true;
 
     // The automatic scan runs: at least one window is ticked.
     [System.Text.Json.Serialization.JsonIgnore]
-    public bool AutoAny => AutoRitual || AutoRumours || AutoRemnant || AutoStash || AutoInventory;
+    public bool AutoAny => AutoRitual || AutoRumours || AutoRemnant || AutoStash || AutoInventory || AutoSpoils;
 
     // Items worth less get no label and do not compete for "most valuable" (default: show all).
     public decimal FloorValue { get; init; }

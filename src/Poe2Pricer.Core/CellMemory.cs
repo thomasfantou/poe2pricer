@@ -90,6 +90,7 @@ public readonly record struct CellLook(double Brightness, double Structure)
 // memory with more cells stored.
 public sealed class CellMemory
 {
+    // Rows: of the Favours grid; other grids have as many as their height says (Empty).
     public const int Columns = 12,
         Rows = 10;
 
@@ -106,8 +107,11 @@ public sealed class CellMemory
         this.occupied = occupied;
     }
 
-    public static CellMemory Empty(FavoursGrid grid) =>
-        new(grid, new byte[grid.Bounds.Width * grid.Bounds.Height], new bool[Columns * Rows], new bool[Columns * Rows]);
+    public static CellMemory Empty(FavoursGrid grid)
+    {
+        int cells = Columns * (int)Math.Round(grid.Bounds.Height / grid.CellSize);
+        return new(grid, new byte[grid.Bounds.Width * grid.Bounds.Height], new bool[cells], new bool[cells]);
+    }
 
     public bool Stored(int cell) => stored[cell];
 
@@ -142,7 +146,7 @@ public sealed class CellMemory
     // Every stored cell against its picture; null for a cell never read.
     public CellLook?[] Look(GridPicture now)
     {
-        var looks = new CellLook?[Columns * Rows];
+        var looks = new CellLook?[stored.Length];
         for (int cell = 0; cell < looks.Length; cell++)
             if (stored[cell])
                 looks[cell] = Compare(now, Place(cell));

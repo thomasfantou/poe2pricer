@@ -99,6 +99,12 @@
   <data name="InventoryStatus" xml:space="preserve">
     <value>Инвентарь · {0} · {1} · {2}</value>
   </data>
+  <data name="SwitchSpoils" xml:space="preserve">
+    <value>Военные трофеи (War Spoils)</value>
+  </data>
+  <data name="SpoilsStatus" xml:space="preserve">
+    <value>Военные трофеи · {0} · {1} · {2}</value>
+  </data>
   <data name="SwitchStash" xml:space="preserve">
     <value>Сундук</value>
   </data>
