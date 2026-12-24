@@ -1440,6 +1440,11 @@ public static class Tuning
         public const int OffMiddle = 10;
         public const int WordGap = 28;
 
+        // In French as much more between two numbers: the recognition loses the "à" of "Ajoute 25(21-31)
+        // à 40(36-53) Dégâts Physiques", a word of one letter. No other word as short stands between two
+        // numbers in the French mods (24.12.2026, a drawn tooltip; no French client was at hand).
+        public const int LostLetter = 20;
+
         // Where a lost number is looked for: so much above and below the words (the brackets are
         // taller), and so far beyond the edge of the hole.
         public const int NumberAbove = 5;

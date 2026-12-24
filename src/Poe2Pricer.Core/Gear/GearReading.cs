@@ -45,12 +45,12 @@ public sealed partial record GearReading(GearRow[] Rows, bool Corrupted, bool Un
     // The line below the title: with Alt held it names the item level ("WAND: ITEM LEVEL 82"),
     // without it only the item type. Level null: Alt is held, the number was not read. One letter
     // may be misread; "Requires: Level 64" is two away.
-    public static (bool Alt, int? Level) TypeLine(IEnumerable<string> lines)
+    public static (bool Alt, int? Level) TypeLine(IEnumerable<string> lines, string language = GameLanguage.English)
     {
         foreach (string line in lines)
         {
-            string key = GearMods.KeyOf(line);
-            if (key.Length < ItemLevel.Length || WaystoneMods.PartDistance(ItemLevel, key) > 1)
+            string key = GearMods.KeyOf(line, language);
+            if (!In(language, ItemLevel).Any(word => key.Length >= word.Length && WaystoneMods.PartDistance(word, key) <= 1))
                 continue;
             var digits = Digits().Matches(line);
             return (true, digits.Count > 0 && int.TryParse(digits[^1].Value, out int level) && level is >= 1 and <= 100 ? level : null);
@@ -58,28 +58,34 @@ public sealed partial record GearReading(GearRow[] Rows, bool Corrupted, bool Un
         return (false, null);
     }
 
-    private const string ItemLevel = "itemlevel";
+    // The words of the tooltip, English and French (Exiled Exchange 2 has them from the game files; the
+    // asking price is a guess). Under a French window (GameConfig) both count.
+    private static readonly (string[] English, string[] French) ItemLevel = (["itemlevel"], ["niveaudelobjet"]);
+
+    private static string[] In(string language, (string[] English, string[] French) words) => language == GameLanguage.French ? [.. words.English, .. words.French] : words.English;
 
     // The rows from any number of readings of the same tooltip (the text recognition run on
     // differently prepared pictures, or on later ones). middle: where the tooltip's text is
     // centred, from its left edge. written: whether something in the colour of a mod stands in
     // this part of the tooltip, for a last row nobody read. number: the number that stands in a part
     // of it, by the game's own digits (NumberGlyphs), for one the recognition left out.
-    public static GearReading Of(GearClass itemClass, IReadOnlyList<IReadOnlyList<OcrLine>> readings, Box tooltip, double middle, double popup, Func<Box, bool>? written = null, Func<Box, string?>? number = null)
+    public static GearReading Of(GearClass itemClass, IReadOnlyList<IReadOnlyList<OcrLine>> readings, Box tooltip, double middle, double popup, Func<Box, bool>? written = null, Func<Box, string?>? number = null, string language = GameLanguage.English)
     {
         double Px(double reference) => reference * popup;
-        bool Says(string word) => readings.Any(r => r.Any(l => l.Words.Any(w => Near(GearMods.KeyOf(w.Text), word))));
-        bool corrupted = Says("corrupted"), unidentified = Says("unidentified");
+        bool Says((string[], string[]) words) => readings.Any(r => r.Any(l => l.Words.Any(w => GearMods.KeyOf(w.Text, language) is var key && In(language, words).Any(word => Near(key, word)))));
+        bool Marks(OcrWord word, (string[], string[]) affix) => GearMods.KeyOf(word.Text, language) is var key && In(language, affix).Any(a => Near(key, a));
+        // One word each: "Non identifié" is told by its second.
+        bool corrupted = Says((["corrupted"], ["corrompu"])), unidentified = Says((["unidentified"], ["identifie"]));
 
         // "PREFIX" and "SUFFIX", in the column at the left edge, each beside the first row of its
         // kind.
         var marks = readings.SelectMany(r => r).SelectMany(l => l.Words)
-            .Where(w => w.Box.Right - tooltip.X <= Px(Tune.SideColumn + 8) && Affix.Any(a => Near(GearMods.KeyOf(w.Text), a)))
-            .Select(w => (Row: w.Box.Y + w.Box.Height / 2.0 - tooltip.Y + Px(Tune.MarkAbove), Prefix: Near(GearMods.KeyOf(w.Text), Affix[0]))).OrderBy(m => m.Row).ToArray();
+            .Where(w => w.Box.Right - tooltip.X <= Px(Tune.SideColumn + 8) && (Marks(w, Prefix) || Marks(w, Suffix)))
+            .Select(w => (Row: w.Box.Y + w.Box.Height / 2.0 - tooltip.Y + Px(Tune.MarkAbove), Prefix: Marks(w, Prefix))).OrderBy(m => m.Row).ToArray();
         if (marks.Length == 0)
             return new([], corrupted, unidentified);
 
-        var found = Found(readings, tooltip, middle, popup, number);
+        var found = Found(readings, tooltip, middle, popup, number, language);
         var rows = new List<(double Y, GearRow Row)>();
         void Unread(double y) => rows.Add((y, new(new(0, (int)(y - Px(Tune.LetterHeight) / 2), 0, 0), "", null, null, [], [], false)));
 
@@ -111,7 +117,7 @@ public sealed partial record GearReading(GearRow[] Rows, bool Corrupted, bool Un
                     Unread(before + missing * pitch);
                 break;
             }
-            var row = Named(itemClass, found[i]);
+            var row = Named(itemClass, found[i], language);
             double y = found[i].Y;
             int steps = Math.Max(1, (int)Math.Round((y - before) / pitch));
             if (!row.Known && (steps > Tune.MissingAtMost || Math.Abs(y - before - steps * pitch) > slack))
@@ -123,7 +129,7 @@ public sealed partial record GearReading(GearRow[] Rows, bool Corrupted, bool Un
             for (int missing = 1; missing < Math.Min(steps, Tune.MissingAtMost); missing++)
                 Unread(before + missing * pitch);
             // A long mod on two rows: neither is one by itself.
-            if (!row.Known && i + 1 < found.Count && !found[i + 1].Ends && found[i + 1].Y - y <= pitch + slack && Named(itemClass, found[i].With(found[i + 1])) is { Known: true } both)
+            if (!row.Known && i + 1 < found.Count && !found[i + 1].Ends && found[i + 1].Y - y <= pitch + slack && Named(itemClass, found[i].With(found[i + 1]), language) is { Known: true } both)
             {
                 row = both;
                 y = found[++i].Y;
@@ -157,7 +163,7 @@ public sealed partial record GearReading(GearRow[] Rows, bool Corrupted, bool Un
     // middle.
     // What it loses most is the number with its range, "175(170-179)%", at the start of a row: that
     // is looked for in the hole it leaves.
-    private static List<Row> Found(IReadOnlyList<IReadOnlyList<OcrLine>> readings, Box tooltip, double middle, double popup, Func<Box, string?>? number)
+    private static List<Row> Found(IReadOnlyList<IReadOnlyList<OcrLine>> readings, Box tooltip, double middle, double popup, Func<Box, string?>? number, string language)
     {
         double Px(double reference) => reference * popup;
         double left = Px(Tune.SideColumn) - 2, right = 2 * middle - Px(Tune.SideColumn);
@@ -177,7 +183,9 @@ public sealed partial record GearReading(GearRow[] Rows, bool Corrupted, bool Un
             var read = Enumerable.Range(0, readings.Count).Select(i => row.Where(p => p.Reading == i).SelectMany(p => p.Words).OrderBy(w => w.Box.X).ToArray()).ToArray();
             string Text(OcrWord[] words) => string.Join(' ', words.Select(w => w.Text));
             bool Middled(OcrWord[] words) => words.Length > 0 && Math.Abs((words[0].Box.Left + words.Max(w => w.Box.Right)) / 2.0 - tooltip.X - middle) <= Px(Tune.OffMiddle);
-            bool Whole(OcrWord[] words) => Middled(words) && !words.Zip(words.Skip(1)).Any(p => p.Second.Box.Left - p.First.Box.Right > Px(Tune.WordGap));
+            double Gap(OcrWord before, OcrWord after) =>
+                Px(Tune.WordGap + (language == GameLanguage.French && before.Text.Any(char.IsAsciiDigit) && after.Text.Any(char.IsAsciiDigit) ? Tune.LostLetter : 0));
+            bool Whole(OcrWord[] words) => Middled(words) && !words.Zip(words.Skip(1)).Any(p => p.Second.Box.Left - p.First.Box.Right > Gap(p.First, p.Second));
             for (int i = 0; i < read.Length; i++)
                 if (read[i].Length > 0 && !Whole(read[i]) && number is not null)
                     read[i] = Filled(read[i], tooltip, middle, popup, number);
@@ -185,7 +193,7 @@ public sealed partial record GearReading(GearRow[] Rows, bool Corrupted, bool Un
             var all = read.Where(Whole).DefaultIfEmpty(read.SelectMany(w => w).ToArray()).SelectMany(w => w).ToArray();
             int x = all.Min(w => w.Box.Left), top = all.Min(w => w.Box.Top);
             return new Row(row.Average(p => p.Y), new(x - tooltip.X, top - tooltip.Y, all.Max(w => w.Box.Right) - x, all.Max(w => w.Box.Bottom) - top),
-                read.Select(w => Whole(w) ? Text(w) : "").ToArray(), read.Select(Text).MaxBy(t => t.Length)!, read.Any(Middled), read.Any(w => Below.Any(b => Near(GearMods.KeyOf(Text(w)), b))));
+                read.Select(w => Whole(w) ? Text(w) : "").ToArray(), read.Select(Text).MaxBy(t => t.Length)!, read.Any(Middled), read.Any(w => In(language, Below).Any(b => Near(GearMods.KeyOf(Text(w), language), b))));
         }).ToList();
     }
 
@@ -217,10 +225,11 @@ public sealed partial record GearReading(GearRow[] Rows, bool Corrupted, bool Un
     // About how wide the game writes a character of a number, with the space after it.
     private static double WidthOf(char c) => c switch { '1' => 8.5, '(' or ')' => 7.5, '-' => 8.5, '%' => 19.5, _ => 12 };
 
-    private static readonly string[] Affix = ["prefix", "suffix"];
+    private static readonly (string[], string[]) Prefix = (["prefix"], ["prefixe"]), Suffix = (["suffix"], ["suffixe"]);
 
     // What may stand below the mods.
-    private static readonly string[] Below = ["corrupted", "askingprice", "fractureditem", "mirrored", "unidentified", "sanctified"];
+    private static readonly (string[], string[]) Below = (["corrupted", "askingprice", "fractureditem", "mirrored", "unidentified", "sanctified"],
+        ["corrompu", "prixdemande", "objetfissure", "reflete", "nonidentifie", "sanctifie"]);
 
     private static bool Near(string key, string word) => key == word || Math.Abs(key.Length - word.Length) <= 1 && TitleReader.Distance(key, word) <= 1;
 
@@ -234,14 +243,14 @@ public sealed partial record GearReading(GearRow[] Rows, bool Corrupted, bool Un
     // What the readings make of a row. With a range in the line one reading is enough: range,
     // value and words vouch for each other. Without one two must agree, since a misread digit
     // would be another tier and nothing would show it. Two that contradict each other: not certain.
-    private static GearRow Named(GearClass itemClass, Row row)
+    private static GearRow Named(GearClass itemClass, Row row, string language)
     {
         var could = new HashSet<GearMod>();
         bool known = false;
         var votes = new List<(GearMod Mod, int Tier, bool Range, decimal[] Values, string Line)>();
         foreach (string text in row.Texts)
         {
-            if (text.Length == 0 || Words(itemClass, GearMods.KeyOf(text)) is not { } found)
+            if (text.Length == 0 || Words(itemClass, GearMods.KeyOf(text, language), language) is not { } found)
                 continue;
             known = true;
             could.UnionWith(found.Select(f => f.Mod));
@@ -262,18 +271,19 @@ public sealed partial record GearReading(GearRow[] Rows, bool Corrupted, bool Un
     // The lines of the item type's mods with these words; empty: words of a mod it cannot roll
     // now; null: no mod's words. A letter in six may be misread, as on waystones, if one text
     // is nearer than every other.
-    private static (GearMod Mod, GearLine Line)[]? Words(GearClass itemClass, string key)
+    private static (GearMod Mod, GearLine Line)[]? Words(GearClass itemClass, string key, string language)
     {
-        var own = itemClass.Mods.SelectMany(m => m.Lines.Select(l => (Mod: m, Line: l))).ToArray();
+        var own = itemClass.Mods.SelectMany(m => m.LinesIn(language).Select(l => (Mod: m, Line: l))).ToArray();
         if (own.Any(o => o.Line.Key == key))
             return own.Where(o => o.Line.Key == key).ToArray();
-        if (GearMods.Known.Contains(key))
+        var known = GearMods.KnownIn(language);
+        if (known.Contains(key))
             return [];
         if (key.Length < WaystoneMods.MinimumKey)
             return null;
         string? best = null;
         int bestDistance = int.MaxValue, next = int.MaxValue;
-        foreach (string text in own.Select(o => o.Line.Key).Concat(GearMods.Known).Distinct())
+        foreach (string text in own.Select(o => o.Line.Key).Concat(known).Distinct())
         {
             if (Math.Abs(text.Length - key.Length) > WaystoneMods.Tolerance(text.Length))
                 continue;

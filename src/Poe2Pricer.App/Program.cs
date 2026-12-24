@@ -643,7 +643,7 @@ public static class Program
             var (found, client) = gameConfig.FoundAndClientLanguage;
             string language = GameLanguage.Known(client);
             // The search texts in the words of the client (it may have been switched since).
-            model.Waystones.GameLanguage = model.Tablets.GameLanguage = language;
+            model.Waystones.GameLanguage = model.Tablets.GameLanguage = model.Gear.GameLanguage = language;
             bool missing = !found;
             if (missing && !toldNotFound)
                 Warn(new("GameSettingsNotFound", gameConfig.File));

@@ -30,7 +30,7 @@
   <GroupBox Header="{views:Text GroupGear}" Style="{StaticResource Section}">
     <DockPanel>
       <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8" LastChildFill="False">
-        <ComboBox Width="200" ItemsSource="{Binding Classes}" DisplayMemberPath="Name" SelectedItem="{Binding Selected}" ToolTip="{views:Text TipGearClass}"/>
+        <ComboBox Width="200" ItemsSource="{Binding ClassNames}" SelectedItem="{Binding SelectedName}" ToolTip="{views:Text TipGearClass}"/>
         <TextBlock Text="{Binding Summary}" Foreground="{StaticResource Text}" VerticalAlignment="Center" Margin="12,0,0,0"/>
         <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipGear}"/>
         <Button DockPanel.Dock="Right" Content="{views:Text TierClear}" Command="{Binding ClearCommand}" Style="{StaticResource PlainButton}" Margin="8,0,0,0"/>

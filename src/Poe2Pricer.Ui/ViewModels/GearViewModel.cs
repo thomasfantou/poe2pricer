@@ -40,9 +40,38 @@ public sealed class GearViewModel : ObservableObject
         {
             if (value is null || !SetProperty(ref selected, value))
                 return;
+            OnPropertyChanged(nameof(SelectedName));
             Load();
         }
     }
+
+    // The item types in the words of the game (GameLanguage), as the box shows them.
+    public IReadOnlyList<string> ClassNames => Classes.Select(c => c.Worded(gameLanguage)).ToArray();
+
+    public string? SelectedName
+    {
+        get => selected.Worded(gameLanguage);
+        // null: the box while its list is replaced.
+        set => Selected = Classes.FirstOrDefault(c => c.Worded(gameLanguage) == value) ?? selected;
+    }
+
+    // The language the game is read in (GameConfig): the types and mods are shown in it. English where
+    // there is no other text.
+    public string GameLanguage
+    {
+        get => gameLanguage;
+        set
+        {
+            if (value == gameLanguage)
+                return;
+            gameLanguage = value;
+            OnPropertyChanged(nameof(ClassNames));
+            OnPropertyChanged(nameof(SelectedName));
+            Load();
+        }
+    }
+
+    private string gameLanguage = Core.GameLanguage.English;
 
     public IReadOnlyList<GearRowViewModel> Rows { get => rows; private set => SetProperty(ref rows, value); }
 
@@ -63,7 +92,7 @@ public sealed class GearViewModel : ObservableObject
         var rules = settings.RulesOf(selected.Id);
         // A row takes its rules like a choice; that is no change of the player's.
         loading = true;
-        Rows = selected.Mods.Select(m => new GearRowViewModel(selected.Id, m, rules, Changed)).OrderBy(r => r.Rule.Empty).ToArray();
+        Rows = selected.Mods.Select(m => new GearRowViewModel(selected.Id, m, rules, Changed, gameLanguage)).OrderBy(r => r.Rule.Empty).ToArray();
         loading = false;
         Told();
     }
@@ -115,10 +144,11 @@ public sealed class GearRowViewModel : ObservableObject
     private readonly string itemClass;
     private readonly GearMod mod;
     private readonly Action changed;
+    private readonly string language;
 
-    public GearRowViewModel(string itemClass, GearMod mod, IEnumerable<GearRule> rules, Action changed)
+    public GearRowViewModel(string itemClass, GearMod mod, IEnumerable<GearRule> rules, Action changed, string language = GameLanguage.English)
     {
-        (this.itemClass, this.mod, this.changed) = (itemClass, mod, changed);
+        (this.itemClass, this.mod, this.changed, this.language) = (itemClass, mod, changed, language);
         Choices = [Never, .. mod.Tiers.Select((_, i) => $"T{i + 1}")];
         Rule = new(itemClass, mod.Kind, mod.Text);
         Set(rules);
@@ -127,8 +157,8 @@ public sealed class GearRowViewModel : ObservableObject
     public GearRule Rule { get; private set; }
 
     // In words, as at the tooltip's edge: beside the tiers an "S" would be one of them.
-    public string Kind => mod.Kind == "prefix" ? "Prefix" : "Suffix";
-    public string Text => mod.ToString();
+    public string Kind => (mod.Kind == "prefix" ? "Prefix" : "Suffix", language) switch { ("Prefix", GameLanguage.French) => "Préfixe", (_, GameLanguage.French) => "Suffixe", var (kind, _) => kind };
+    public string Text => mod.Worded(language);
 
     // "Prefix · T1 170–179 · T2 155–169 · …": what the tiers roll, the best first.
     public string Tiers => Kind + " · " + string.Join(" · ", mod.Tiers.Select((t, i) => $"T{i + 1}{Rolls(t)}"));

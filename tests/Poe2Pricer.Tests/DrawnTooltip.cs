@@ -18,7 +18,7 @@ internal static class DrawnTooltip
     private static readonly Color Blue = Color.FromRgb(136, 136, 255), Grey = Color.FromRgb(127, 127, 127), White = Color.FromRgb(220, 220, 220), Mark = Color.FromRgb(170, 170, 170), Red = Color.FromRgb(210, 0, 0);
 
     // The rows begin right below "PREFIX", which stands at markY; a row is 29.5 px high.
-    public static GameCapture.Frame Magic(string title, string type, int markY, string[] prefixes, string[] suffixes, bool corrupted)
+    public static GameCapture.Frame Magic(string title, string type, int markY, string[] prefixes, string[] suffixes, bool corrupted, bool french = false)
     {
         var visual = new DrawingVisual();
         using (var dc = visual.RenderOpen())
@@ -38,9 +38,9 @@ internal static class DrawnTooltip
             }
             Text(title, 22, Blue, 24);
             Text(type, TitleHeight + 26, White, 20);
-            Text("REQUIRES: LEVEL 78, 163 DEX", TitleHeight + 26 + 41, White, 20);
+            Text(french ? "PRÉREQUIS : NIVEAU 78, 163 DEX" : "REQUIRES: LEVEL 78, 163 DEX", TitleHeight + 26 + 41, White, 20);
             double row = markY + Tuning.Gear.MarkAbove;
-            foreach (var (mark, mods) in new[] { ("PREFIX", prefixes), ("SUFFIX", suffixes) })
+            foreach (var (mark, mods) in new[] { (french ? "PRÉFIXE" : "PREFIX", prefixes), (french ? "SUFFIXE" : "SUFFIX", suffixes) })
             {
                 Text(mark, row - Tuning.Gear.MarkAbove, Mark, 13, Left + 6);
                 foreach (string mod in mods)
@@ -50,7 +50,7 @@ internal static class DrawnTooltip
                 }
             }
             if (corrupted)
-                Text("CORRUPTED", row + 10, Red, 20);
+                Text(french ? "CORROMPU" : "CORRUPTED", row + 10, Red, 20);
         }
         var bitmap = new RenderTargetBitmap(3440, 1440, 96, 96, PixelFormats.Pbgra32);
         bitmap.Render(visual);

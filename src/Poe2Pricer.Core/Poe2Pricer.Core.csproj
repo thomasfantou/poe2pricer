@@ -23,6 +23,7 @@
     <EmbeddedResource Include="../../data/tablets/mods.json" LogicalName="Tablets.mods.json" />
     <EmbeddedResource Include="../../data/tiers/defaults.json" LogicalName="Tiers.defaults.json" />
     <EmbeddedResource Include="../../data/gear/mods.json" LogicalName="Gear.mods.json" />
+    <EmbeddedResource Include="../../data/gear/fr.json" LogicalName="Gear.fr.json" />
     <EmbeddedResource Include="../../data/gear/tiers.json" LogicalName="Gear.tiers.json" />
   </ItemGroup>
   <ItemGroup>

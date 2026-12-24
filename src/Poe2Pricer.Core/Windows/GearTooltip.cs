@@ -14,8 +14,9 @@ namespace Poe2Pricer.Core;
 internal sealed class GearTooltip(Pipeline pipeline, PriceHistory? history)
 {
     // The item by its title. Rare: else magic. Middle: where the tooltip's text is centred, from
-    // its left edge; the right end of the title bar is not always found.
-    internal sealed record Item(GearClass Class, string Base, string Name, bool Rare, double Middle)
+    // its left edge; the right end of the title bar is not always found. Language: that the game is
+    // read in (GameConfig).
+    internal sealed record Item(GearClass Class, string Base, string Name, bool Rare, double Middle, string Language = GameLanguage.English)
     {
         public int TitleHeight => Rare ? Tuning.Titles.TwoLines : Tuning.Titles.OneLine;
     }
@@ -23,17 +24,17 @@ internal sealed class GearTooltip(Pipeline pipeline, PriceHistory? history)
     private static int Px(double reference, double popup) => (int)Math.Round(reference * popup);
 
     // null: no base of the table is in the title, or the item is neither magic nor rare.
-    internal static Item? ItemOf(Mat bgr, string style, Box tooltip, IReadOnlyList<OcrLine> title, double popup)
+    internal static Item? ItemOf(Mat bgr, string style, Box tooltip, IReadOnlyList<OcrLine> title, double popup, string language = GameLanguage.English)
     {
         if (style is not ("magic" or "rare"))
             return null;
         bool rare = style == "rare";
         int height = Px(rare ? Tuning.Titles.TwoLines : Tuning.Titles.OneLine, popup);
         var lines = title.Where(l => l.CenterY - tooltip.Y < height).OrderBy(l => l.CenterY).ThenBy(l => l.Left).ToArray();
-        if (lines.Length == 0 || GearMods.OfTitle(lines.Select(l => l.Text).ToArray()) is not { } named)
+        if (lines.Length == 0 || GearMods.OfTitle(lines.Select(l => l.Text).ToArray(), language) is not { } named)
             return null;
         // The line with the base, with the pieces of the same row.
-        var line = lines.MinBy(l => Waystones.WaystoneMods.PartDistance(GearMods.KeyOf(named.Base), GearMods.KeyOf(l.Text)))!;
+        var line = lines.MinBy(l => Waystones.WaystoneMods.PartDistance(GearMods.KeyOf(named.Shown, language), GearMods.KeyOf(l.Text, language)))!;
         var words = lines.Where(l => Math.Abs(l.CenterY - line.CenterY) < Px(Tune.LetterHeight, popup) / 2.0).SelectMany(l => l.Words).Where(w => w.Box.Height >= Px(Tune.LetterHeight, popup)).ToArray();
         if (words.Length == 0 || IsMagic(bgr, words) == rare)
             return null;
@@ -41,7 +42,7 @@ internal sealed class GearTooltip(Pipeline pipeline, PriceHistory? history)
         // The bar's own width where its right end was found.
         if (Math.Abs(tooltip.Width / 2.0 - middle) < Px(Tune.SideColumn, popup) / 2.0)
             middle = tooltip.Width / 2.0;
-        return new(named.Class, named.Base, string.Join(' ', lines.Select(l => l.Text)), rare, middle);
+        return new(named.Class, named.Base, string.Join(' ', lines.Select(l => l.Text)), rare, middle, language);
     }
 
     // The title of a magic item is blue, that of a rare one yellow: the ends of the two bars are
@@ -85,7 +86,7 @@ internal sealed class GearTooltip(Pipeline pipeline, PriceHistory? history)
         var area = TypeArea(tooltip, item, popup);
         var around = new Rect(area.X - Px(Tune.SideColumn, popup), tooltip.Y + Px(item.TitleHeight, popup), area.Width + 2 * Px(Tune.SideColumn, popup), 2 * Px(Tune.TypeHeight, popup));
         var lines = await pipeline.Titles.ReadLinesAsync(bgr, around);
-        var (alt, level) = GearReading.TypeLine(lines.Select(l => l.Text));
+        var (alt, level) = GearReading.TypeLine(lines.Select(l => l.Text), item.Language);
         return (alt || lines.Any(l => l.CenterY >= area.Top && l.CenterY <= area.Bottom && l.Text.Count(char.IsLetter) >= 3), alt, level);
     }
 
@@ -95,8 +96,8 @@ internal sealed class GearTooltip(Pipeline pipeline, PriceHistory? history)
 
     private volatile Seen? last;
 
-    internal Item? Recall(Mat bgr, Box tooltip, double popup) =>
-        last is { } seen && seen.Popup == popup && Math.Abs(seen.Tooltip.X - tooltip.X) <= Tuning.Waystones.GlanceSlack && Math.Abs(seen.Tooltip.Y - tooltip.Y) <= Tuning.Waystones.GlanceSlack
+    internal Item? Recall(Mat bgr, Box tooltip, double popup, string language) =>
+        last is { } seen && seen.Item.Language == language && seen.Popup == popup && Math.Abs(seen.Tooltip.X - tooltip.X) <= Tuning.Waystones.GlanceSlack && Math.Abs(seen.Tooltip.Y - tooltip.Y) <= Tuning.Waystones.GlanceSlack
         && TooltipGameWindow.Same(seen.Title, TitleLook(bgr, tooltip, seen.Item, popup)) >= Tune.TitleMatch ? seen.Item : null;
 
     // hosted: held by the inventory or stash window, also while Alt is up. By itself (without
@@ -353,7 +354,7 @@ internal sealed class GearTooltip(Pipeline pipeline, PriceHistory? history)
                         return;
                     readings.Lines = [.. readings.Lines, lines];
                     read++;
-                    readings.Said = GearReading.Of(Item.Class, readings.Lines, place, Item.Middle, Popup, Written, hole => hole.Rect().Intersect(place.Rect()) is { Width: > 0, Height: > 0 } there ? Gear.Glyphs.Read(body, there, Popup) : null);
+                    readings.Said = GearReading.Of(Item.Class, readings.Lines, place, Item.Middle, Popup, Written, hole => hole.Rect().Intersect(place.Rect()) is { Width: > 0, Height: > 0 } there ? Gear.Glyphs.Read(body, there, Popup) : null, Item.Language);
                     // "Corrupted" takes the marks of a magic item away, and a single reading may lose it.
                     if (Item.Rare && readings.Lines.Count >= 2 && readings.Said.Settled(rules, Item.Rare))
                         break;

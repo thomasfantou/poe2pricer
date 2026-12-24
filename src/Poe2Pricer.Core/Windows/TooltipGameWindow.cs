@@ -104,9 +104,9 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
         }
         foreach (var (style, box) in bars)
         {
-            var item = context.Settings.HighlightTiers ? gear.Recall(frame.Image, box, frame.Popup) : null;
+            var item = context.Settings.HighlightTiers ? gear.Recall(frame.Image, box, frame.Popup, frame.Language) : null;
             var reading = item is not null ? null : await ReadAsync(frame.Image, box, frame.Popup, frame.Language, title =>
-                context.Settings.HighlightTiers && (item = GearTooltip.ItemOf(frame.Image, style, box, title, frame.Popup)) is not null);
+                context.Settings.HighlightTiers && (item = GearTooltip.ItemOf(frame.Image, style, box, title, frame.Popup, frame.Language)) is not null);
             if (item is not null && await gear.LookAsync(this, frame, box, item, context, hosted) is { } held)
                 return held;
             if (reading is null)
