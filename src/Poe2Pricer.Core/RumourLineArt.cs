@@ -31,8 +31,9 @@ public enum RumourHand
 // publishes; against the game's lines both versions measure the same).
 public static class RumourLineArt
 {
-    // The hand of a client language.
-    public static RumourHand HandOf(string language) => language == GameLanguage.German ? RumourHand.CaveatBold : RumourHand.Quikhand;
+    // The hand of a client language. The French client's is a guess after the German one's, no picture
+    // was at hand: a line in another hand is not named and stays "?".
+    public static RumourHand HandOf(string language) => language is GameLanguage.German or GameLanguage.French ? RumourHand.CaveatBold : RumourHand.Quikhand;
 
     // The sizes a hand is drawn at for a picture of 1440 px height, against its usual size;
     // the first is the usual one.

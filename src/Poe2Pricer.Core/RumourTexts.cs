@@ -87,14 +87,66 @@ public static class RumourTexts
         ["Sulphite!"] = "Verbrannte Sandbank",
     };
 
+    // The same in French: the rumours as poe2db.tw/fr/Waystones lists them at their islands
+    // ("Rumeurs de l'île: …"), the islands from the game's table of areas (RePoE).
+    public static readonly IReadOnlyDictionary<string, string> French = new Dictionary<string, string>
+    {
+        ["All that glitters..."] = "Tout ce qui brille…",
+        ["Almost paradise."] = "Un coin de paradis.",
+        ["A good fellow..."] = "Un bon gars…",
+        ["Reflective waters..."] = "Des eaux miroitantes…",
+        ["Crazed Chieftain..."] = "Chef tribal dément…",
+        ["Somethin' fishy..."] = "Il y a anguille sous roche…",
+        ["End of the circle..."] = "La boucle prend fin…",
+        ["The last to fall..."] = "La dernière à succomber…",
+        ["Stardrinker..."] = "Le Buveur d'étoiles…",
+        ["Origin of the fall..."] = "L'Origine de la Chute",
+        ["Nothin' to drink..."] = "Plus une goutte à boire…",
+        ["Unknown ruins..."] = "Des ruines inconnues…",
+        ["It's dry at least..."] = "Au moins, c'est sec…",
+        ["Fallen stars..."] = "Des astres déchus…",
+        ["Endless cliffs..."] = "Des falaises sans fin…",
+        ["Warm but risky..."] = "Chaud, mais risqué…",
+        ["Bleak and awful..."] = "Morne et effroyable…",
+        ["Wild roaming free..."] = "La sauvagerie à l'état pur…",
+        ["Cold as ice..."] = "Un froid de mort…",
+        ["Sulphite!"] = "Du sulfite !",
+    };
+
+    public static readonly IReadOnlyDictionary<string, string> FrenchIslands = new Dictionary<string, string>
+    {
+        ["All that glitters..."] = "Naufrage",
+        ["Almost paradise."] = "Paradis immaculé",
+        ["A good fellow..."] = "Moment de quiétude",
+        ["Reflective waters..."] = "Le Lac fracturé",
+        ["Crazed Chieftain..."] = "Les Îles de Jade",
+        ["Somethin' fishy..."] = "Atoll stérile",
+        ["End of the circle..."] = "Jungle tentaculaire",
+        ["The last to fall..."] = "Falaise lugubre",
+        ["Stardrinker..."] = "Temple retiré",
+        ["Origin of the fall..."] = "Île obscure",
+        ["Nothin' to drink..."] = "Bassin stagnant",
+        ["Unknown ruins..."] = "Excavation abandonnée",
+        ["It's dry at least..."] = "Ravin érodé",
+        ["Fallen stars..."] = "Lande des Cieux tombés",
+        ["Endless cliffs..."] = "Péninsule escarpée",
+        ["Warm but risky..."] = "Prairie pâturée",
+        ["Bleak and awful..."] = "Bancs de sable blanchis",
+        ["Wild roaming free..."] = "Île luxuriante",
+        ["Cold as ice..."] = "Falaises glaciales",
+        ["Sulphite!"] = "Îlot calciné",
+    };
+
     // Rumour and island as the client of this language names them, for the table the overlay
     // draws beside the panel (it follows the game's language, not the program window's);
     // null: as the rumour table has them (English).
     public static (string Rumour, string Island)? Shown(string language, string english) =>
-        language == GameLanguage.German && German.TryGetValue(english, out var rumour) ? (rumour, GermanIslands[english]) : null;
+        language == GameLanguage.German && German.TryGetValue(english, out var rumour) ? (rumour, GermanIslands[english])
+        : language == GameLanguage.French && French.TryGetValue(english, out var french) ? (french, FrenchIslands[english]) : null;
 
     // The texts as the client of this language writes them, each with the English text it
     // stands for. A language without texts of its own: the English ones.
     public static IReadOnlyList<(string Shown, string English)> In(string language) =>
-        language == GameLanguage.German ? All.Select(t => (German[t.Text], t.Text)).ToArray() : All.Select(t => (t.Text, t.Text)).ToArray();
+        language == GameLanguage.German ? All.Select(t => (German[t.Text], t.Text)).ToArray()
+        : language == GameLanguage.French ? All.Select(t => (French[t.Text], t.Text)).ToArray() : All.Select(t => (t.Text, t.Text)).ToArray();
 }

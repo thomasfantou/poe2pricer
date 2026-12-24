@@ -118,14 +118,14 @@ public static class Program
         var rumourShapes = RumourShapes.Load(Path.Combine(Settings.Folder, "rumour-lines.json"));
         // Every rumour text of the game (built in, RumourTexts) in the game's hand: lines are
         // named by their picture from the start. The English lines come as pictures shipped with
-        // the program (data/rumours), the German ones are drawn with the built-in Caveat Bold;
+        // the program (data/rumours), the German and French ones are drawn with the built-in Caveat Bold;
         // the drawing takes a moment and must not hold up the start.
         var drawing = Task.Run(() =>
         {
             try
             {
                 FileLog.Write($"Rumour lines loaded: {rumourShapes.Draw(GameLanguage.English)} of {RumourTexts.All.Count} texts");
-                foreach (string language in new[] { GameLanguage.German })
+                foreach (string language in new[] { GameLanguage.German, GameLanguage.French })
                     FileLog.Write($"Rumour lines drawn ({language}): {rumourShapes.Draw(language)} of {RumourTexts.All.Count} texts");
             }
             catch (InvalidDataException e)
@@ -144,6 +144,9 @@ public static class Program
             if (Environment.GetEnvironmentVariable("POE2PRICER_LANGUAGE") is { Length: > 0 } shown)
                 Texts.Language = shown;
             var shownModel = new MainViewModel(settings, ["Forbidden Rites", "Runes of Aldur", "Standard"], RumourBook.LoadCached(), runes: pipeline.Runes);
+            // The mods in the words of the game, which is read in French with the window.
+            if (Texts.Language == GameLanguage.French)
+                shownModel.Waystones.GameLanguage = shownModel.Tablets.GameLanguage = shownModel.Gear.GameLanguage = GameLanguage.French;
             // POE2PRICER_WARNINGS: the window with two lasting warnings (how the lines look).
             if (Environment.GetEnvironmentVariable("POE2PRICER_WARNINGS") is { Length: > 0 })
             {

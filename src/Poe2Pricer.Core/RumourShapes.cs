@@ -185,6 +185,9 @@ public sealed class RumourShapes
             language == GameLanguage.English ? (Volatile.Read(ref drawn), Volatile.Read(ref drawnOtherSizes))
             : Volatile.Read(ref drawnBy).TryGetValue(language, out var set) ? set
             : ([], []);
+        // Under a French window the game may run in English all the same (GameConfig).
+        if (language == GameLanguage.French)
+            (ofLanguage, others) = ([.. ofLanguage, .. Volatile.Read(ref drawn)], [.. others, .. Volatile.Read(ref drawnOtherSizes)]);
         (string Name, LineShape Shape)[] usual;
         lock (gate)
             usual = [.. known, .. ofLanguage];
