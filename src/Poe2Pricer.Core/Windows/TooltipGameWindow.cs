@@ -31,7 +31,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
     // and the look of their title row: hovering a ring in the inventory would otherwise cost
     // an OCR at every automatic scan (review 20.10.). A tooltip elsewhere or with another
     // title is new.
-    private readonly Dictionary<(int X, int Y, int Width), double> rejected = [];
+    private readonly Dictionary<(int X, int Y, int Width, string Language), double> rejected = [];
     private readonly Lock rejecting = new();
 
     public WindowProfile Profile { get; } = new("Waystone", AutoSwitch.Stash);
@@ -75,7 +75,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
     {
         // Title bars not yet put aside as no waystone's or tablet's (Rejected: a ring in the
         // inventory costs one OCR, then nothing per scan).
-        var bars = Pipeline.StyledTooltips(frame.Image, frame.Popup).Where(b => !Rejected(frame.Image, b.Box, frame.Popup)).ToArray();
+        var bars = Pipeline.StyledTooltips(frame.Image, frame.Popup).Where(b => !Rejected(frame.Image, b.Box, frame.Popup, frame.Language)).ToArray();
         var boxes = bars.Select(b => b.Box).ToArray();
         if (boxes.Length == 0)
             return null;
@@ -105,7 +105,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
         foreach (var (style, box) in bars)
         {
             var item = context.Settings.HighlightTiers ? gear.Recall(frame.Image, box, frame.Popup) : null;
-            var reading = item is not null ? null : await ReadAsync(frame.Image, box, frame.Popup, title =>
+            var reading = item is not null ? null : await ReadAsync(frame.Image, box, frame.Popup, frame.Language, title =>
                 context.Settings.HighlightTiers && (item = GearTooltip.ItemOf(frame.Image, style, box, title, frame.Popup)) is not null);
             if (item is not null && await gear.LookAsync(this, frame, box, item, context, hosted) is { } held)
                 return held;
@@ -167,7 +167,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
         }).ToArray();
     }
 
-    private static readonly string[] AffixMark = ["PREFIX", "SUFFIX", "PRÄFIX", "PRAFIX"];
+    private static readonly string[] AffixMark = ["PREFIX", "SUFFIX", "PRÄFIX", "PRAFIX", "PRÉFIXE", "PREFIXE", "SUFFIXE"];
 
     // What a tooltip said: one of the two.
     internal sealed record Reading(WaystoneReading? Waystone, TabletReading? Tablet)
@@ -224,7 +224,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
     // 22.10.2026 on 30: 8 better, 4 worse — as the third, 12 better, none worse).
     // Whether this title bar was read before and found to be no waystone's or tablet's (the
     // same place and the same look of its title row, see ReadAsync).
-    private bool Rejected(Mat bgr, Box box, double popup)
+    private bool Rejected(Mat bgr, Box box, double popup, string language)
     {
         int width = Math.Min(box.Width, Px(Tune.MaxWidth, popup));
         var titleArea = new Rect(box.X, box.Y, width, Px(Tuning.Titles.TwoLines, popup)).Intersect(new Rect(0, 0, bgr.Width, bgr.Height));
@@ -234,12 +234,12 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
         var mean = Cv2.Mean(row);
         double look = mean.Val0 + mean.Val1 * 1000 + mean.Val2 * 1000000;
         lock (rejecting)
-            return rejected.TryGetValue((box.X, box.Y, width), out double seen) && seen == look;
+            return rejected.TryGetValue((box.X, box.Y, width, language), out double seen) && seen == look;
     }
 
     // other: a title that is neither a waystone's nor a tablet's; true: it is wanted, and the
     // tooltip is not put aside.
-    internal async Task<Reading?> ReadAsync(Mat bgr, Box box, double popup, Func<OcrLine[], bool>? other = null)
+    internal async Task<Reading?> ReadAsync(Mat bgr, Box box, double popup, string language, Func<OcrLine[], bool>? other = null)
     {
         int width = Math.Min(box.Width, Px(Tune.MaxWidth, popup));
         var titleArea = new Rect(box.X, box.Y, width, Px(Tuning.Titles.TwoLines, popup)).Intersect(new Rect(0, 0, bgr.Width, bgr.Height));
@@ -251,7 +251,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             var mean = Cv2.Mean(row);
             look = mean.Val0 + mean.Val1 * 1000 + mean.Val2 * 1000000;
         }
-        var key = (box.X, box.Y, width);
+        var key = (box.X, box.Y, width, language);
         lock (rejecting)
             if (rejected.TryGetValue(key, out double seen) && seen == look)
                 return null;
@@ -259,8 +259,8 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
         // The title's pieces in reading order, also read together: a magic item's one title line
         // comes in two pieces now and then (WaystoneTooltip.Parse).
         string whole = string.Join(" ", Lines(title));
-        bool waystone = title.Any(l => WaystoneTooltip.IsTitle(l.Text)) || WaystoneTooltip.IsTitle(whole),
-            tablet = !waystone && (title.Any(l => TabletTooltip.IsTitle(l.Text)) || TabletTooltip.IsTitle(whole));
+        bool waystone = title.Any(l => WaystoneTooltip.IsTitle(l.Text, language)) || WaystoneTooltip.IsTitle(whole, language),
+            tablet = !waystone && (title.Any(l => TabletTooltip.IsTitle(l.Text, language)) || TabletTooltip.IsTitle(whole, language));
         if (!waystone && !tablet)
         {
             if (other?.Invoke(title) == true)
@@ -281,7 +281,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
         if (waystone)
         {
             WaystoneReading? reading = null;
-            foreach (var parsed in texts.Select(WaystoneTooltip.Parse))
+            foreach (var parsed in texts.Select(t => WaystoneTooltip.Parse(t, language)))
                 if (parsed is not null)
                     reading = reading is null ? parsed : parsed.Tier == reading.Tier ? reading.Merge(parsed) : reading;
             if (reading is null)
@@ -290,16 +290,16 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             {
                 var mods = reading.Mods.ToList();
                 for (int i = 0; i < mods.Count; i++)
-                    if (mods[i].Mod.HasValue && mods[i].Value is null && GlyphValue(bgr, popup, readings, mods[i].Mod.Text, mods[i].Mod.De, mods[i].Mod.Max, line => WaystoneMods.Match(line) is { } f && f.Mod.Text == mods[i].Mod.Text) is { } filled)
+                    if (mods[i].Mod.HasValue && mods[i].Value is null && GlyphValue(bgr, popup, readings, mods[i].Mod.Text, mods[i].Mod.Worded(language) ?? mods[i].Mod.De, mods[i].Mod.Max, line => WaystoneMods.Match(line, language) is { } f && f.Mod.Text == mods[i].Mod.Text) is { } filled)
                         mods[i] = mods[i] with { Value = filled.Value, Line = mods[i].Line + " [" + filled.Glyphs + "]" };
                 reading = reading with { Mods = mods };
             }
-            return new(reading, null) { Places = PlacesOf(readings, box, WaystoneTooltip.LineOf) };
+            return new(reading, null) { Places = PlacesOf(readings, box, line => WaystoneTooltip.LineOf(line, language)) };
         }
         else
         {
             TabletReading? reading = null;
-            foreach (var parsed in texts.Select(TabletTooltip.Parse))
+            foreach (var parsed in texts.Select(t => TabletTooltip.Parse(t, language)))
                 if (parsed is not null)
                     reading = reading is null ? parsed : parsed.Kind == reading.Kind ? reading.Merge(parsed) : reading;
             if (reading is null)
@@ -308,11 +308,11 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             {
                 var mods = reading.Mods.ToList();
                 for (int i = 0; i < mods.Count; i++)
-                    if (mods[i].Mod.HasValue && mods[i].Value is null && GlyphValue(bgr, popup, readings, mods[i].Mod.Text, mods[i].Mod.De, mods[i].Mod.Max, line => TabletMods.Match(line, reading.Kind) is { } f && f.Mod.Text == mods[i].Mod.Text) is { } filled)
+                    if (mods[i].Mod.HasValue && mods[i].Value is null && GlyphValue(bgr, popup, readings, mods[i].Mod.Text, mods[i].Mod.Worded(language) ?? mods[i].Mod.De, mods[i].Mod.Max, line => TabletMods.Match(line, reading.Kind, language) is { } f && f.Mod.Text == mods[i].Mod.Text) is { } filled)
                         mods[i] = mods[i] with { Value = filled.Value, Line = mods[i].Line + " [" + filled.Glyphs + "]" };
                 reading = reading with { Mods = mods };
             }
-            return new(null, reading) { Places = PlacesOf(readings, box, line => (null, TabletTooltip.ModOf(line, reading.Kind))) };
+            return new(null, reading) { Places = PlacesOf(readings, box, line => (null, TabletTooltip.ModOf(line, reading.Kind, language))) };
         }
     }
 
@@ -320,13 +320,13 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
     // in the gap the number must lie in (NumberGlyphs): the first line of any reading that
     // names the mod gives the word boxes; the mod's text in the line's language says where
     // the number stands. A value the glyphs cannot vouch for (shape, roll, size) stays unread.
-    private (int Value, string Glyphs)? GlyphValue(Mat bgr, double popup, IEnumerable<OcrLine[]> readings, string text, string? de, int? max, Func<string, bool> names)
+    private (int Value, string Glyphs)? GlyphValue(Mat bgr, double popup, IEnumerable<OcrLine[]> readings, string text, string? own, int? max, Func<string, bool> names)
     {
         var line = readings.SelectMany(r => r).FirstOrDefault(l => names(l.Text));
         if (line is null)
             return null;
         string key = WaystoneMods.KeyOf(line.Text);
-        string template = de is not null && TitleReader.Distance(key, WaystoneMods.KeyOf(de)) < TitleReader.Distance(key, WaystoneMods.KeyOf(text)) ? de : text;
+        string template = own is not null && TitleReader.Distance(key, WaystoneMods.KeyOf(own)) < TitleReader.Distance(key, WaystoneMods.KeyOf(text)) ? own : text;
         if (NumberGlyphs.Gap(template, line.Words, popup, bgr.Width, bgr.Height) is not { } gap || Pipeline.Glyphs.Read(bgr, gap, popup) is not { } glyphs)
             return null;
         int? value = WaystoneMods.ValueOf(glyphs);
@@ -483,7 +483,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
                 context.Log($"{hidden}{Reading.What.ToLowerInvariant()} tooltip gone");
                 return null;
             }
-            var reading = await Kind.ReadAsync(frame.Image, box, frame.Popup);
+            var reading = await Kind.ReadAsync(frame.Image, box, frame.Popup, frame.Language);
             if (reading is null)
             {
                 Fetch?.Cancel.Cancel();

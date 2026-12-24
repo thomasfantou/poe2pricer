@@ -8,16 +8,21 @@ namespace Poe2Pricer.Core.Tablets;
 // A kind of tablet (Breach Tablet, Overseer Tablet, ...): its name as the tooltip's title
 // says it, the game's tag, and the two implicit lines every tablet of the kind carries
 // ("Adds Abysses to a Map", "# uses remaining"). De, ImplicitDe: the same in the German client
-// ("Abgrund-Tafel", "# Nutzungen übrig"); Name stays the kind's name everywhere else.
-public sealed record TabletKind(string Name, string Tag, string[] Implicit, string? De = null, string[]? ImplicitDe = null)
+// ("Abgrund-Tafel", "# Nutzungen übrig"), Fr, ImplicitFr in the French one; Name stays the kind's name everywhere else.
+public sealed record TabletKind(string Name, string Tag, string[] Implicit, string? De = null, string[]? ImplicitDe = null, string? Fr = null, string[]? ImplicitFr = null)
 {
+    // The name in the words of the client, where it has others than the English ones.
+    public string? Worded(string language) => language switch { GameLanguage.German => De, GameLanguage.French => Fr, _ => null };
+
+    public string[]? ImplicitIn(string language) => language switch { GameLanguage.German => ImplicitDe, GameLanguage.French => ImplicitFr, _ => null };
+
     public override string ToString() => Name;
 }
 
 // One line a tablet can carry, as WaystoneMod for waystones: Tablet names the kind that alone
 // rolls it, null for a line every kind rolls. From data/tablets/mods.json
 // (tools/tablet_mods.py).
-public sealed record TabletMod(string Kind, string? Tablet, string Text, string Stat, int? Min, int? Max, string? Trade, bool TradeNegated, string? De = null)
+public sealed record TabletMod(string Kind, string? Tablet, string Text, string Stat, int? Min, int? Max, string? Trade, bool TradeNegated, string? De = null, string? Fr = null)
 {
     public bool HasValue => Text.Contains('#');
 
@@ -25,6 +30,13 @@ public sealed record TabletMod(string Kind, string? Tablet, string Text, string 
 
     // The line as the German client writes it (WaystoneMod.KeyDe).
     public string KeyDe { get; } = WaystoneMods.KeyOf(De ?? Text);
+
+    public string KeyFr { get; } = WaystoneMods.KeyOf(Fr ?? Text);
+
+    // As WaystoneMod.KeysIn and Worded.
+    public string[] KeysIn(string language) => language == GameLanguage.French ? [Key, KeyFr] : [Key, KeyDe];
+
+    public string? Worded(string language) => language switch { GameLanguage.German => De, GameLanguage.French => Fr, _ => null };
 
     // The same thing said twice: a generic prefix ("Map contains an additional Essence") and
     // an Overseer suffix ("Map contains # additional Essences") have different stats and
@@ -49,7 +61,9 @@ public static partial class TabletMods
         Kinds = root.GetProperty("kinds").EnumerateArray()
             .Select(k => new TabletKind(k.GetProperty("name").GetString()!, k.GetProperty("tag").GetString()!, k.GetProperty("implicit").EnumerateArray().Select(l => l.GetString()!).ToArray(),
                 k.TryGetProperty("de", out var de) ? de.GetString() : null,
-                k.TryGetProperty("implicitDe", out var implicitDe) ? implicitDe.EnumerateArray().Select(l => l.GetString()!).ToArray() : null))
+                k.TryGetProperty("implicitDe", out var implicitDe) ? implicitDe.EnumerateArray().Select(l => l.GetString()!).ToArray() : null,
+                k.TryGetProperty("fr", out var fr) ? fr.GetString() : null,
+                k.TryGetProperty("implicitFr", out var implicitFr) ? implicitFr.EnumerateArray().Select(l => l.GetString()!).ToArray() : null))
             .ToArray();
         var mods = new List<TabletMod>();
         foreach (var entry in root.GetProperty("mods").EnumerateArray())
@@ -66,7 +80,8 @@ public static partial class TabletMods
                     line.TryGetProperty("max", out var max) && max.ValueKind == JsonValueKind.Number ? max.GetInt32() : null,
                     line.TryGetProperty("trade", out var trade) && trade.ValueKind == JsonValueKind.String ? trade.GetString() : null,
                     line.TryGetProperty("tradeNegated", out var negated) && negated.ValueKind == JsonValueKind.True,
-                    line.TryGetProperty("de", out var lineDe) && lineDe.ValueKind == JsonValueKind.String ? lineDe.GetString() : null));
+                    line.TryGetProperty("de", out var lineDe) && lineDe.ValueKind == JsonValueKind.String ? lineDe.GetString() : null,
+                    line.TryGetProperty("fr", out var lineFr) && lineFr.ValueKind == JsonValueKind.String ? lineFr.GetString() : null));
         }
         foreach (var generic in mods.Where(m => m.Tablet is null && !m.HasValue))
         foreach (var own in mods.Where(m => m.Tablet is not null && m.HasValue && m.Stat != generic.Stat))
@@ -100,11 +115,15 @@ public static partial class TabletMods
     // The kind a title line names: "Irradiated Tablet" on its own line (a rare tablet, the
     // name stands above) or inside the name of a magic one ("Abounding Irradiated Tablet of
     // Shrines").
-    // In the German client "Bestrahlte Tafel", "Abgrund-Tafel" (with Alt held the English name).
-    public static TabletKind? KindOf(string line)
+    // In the German client "Bestrahlte Tafel", "Abgrund-Tafel" (with Alt held the English name), in
+    // the French one "Tablette irradiée", "Tablette d'Abysse", "Tablette du Temple".
+    public static TabletKind? KindOf(string line, string language = GameLanguage.English)
     {
         if (Title().Match(line) is { Success: true } m)
             return Kinds.FirstOrDefault(k => k.Name.StartsWith(m.Groups[1].Value, StringComparison.OrdinalIgnoreCase));
+        if (language == GameLanguage.French)
+            return FrenchTitle().Matches(line).Select(m => WaystoneMods.KeyOf(m.Groups[1].Value))
+                .Select(word => Kinds.FirstOrDefault(k => k.Fr is { } fr && WaystoneMods.KeyOf(fr.Split(' ', '\'')[^1]) is var own && (word == own || word == "d" + own))).FirstOrDefault(k => k is not null);
         foreach (Match german in GermanTitle().Matches(line))
         {
             string word = WaystoneMods.KeyOf(german.Groups[1].Value);
@@ -114,12 +133,12 @@ public static partial class TabletMods
         return null;
     }
 
-    public static bool IsTitle(string line) => KindOf(line) is not null;
+    public static bool IsTitle(string line, string language = GameLanguage.English) => KindOf(line, language) is not null;
 
     // The mod of this kind an OCR line stands for, as WaystoneMods.Match: nearest key within
     // the tolerance, letters only.
-    public static (TabletMod Mod, int Distance)? Match(string line, TabletKind kind) =>
-        WaystoneMods.Nearest(WaystoneMods.KeyOf(line), For(kind), m => [m.Key, m.KeyDe]);
+    public static (TabletMod Mod, int Distance)? Match(string line, TabletKind kind, string language = GameLanguage.English) =>
+        WaystoneMods.Nearest(WaystoneMods.KeyOf(line), For(kind), m => m.KeysIn(language));
 
     [GeneratedRegex(@"\b(Abyss|Breach|Delirium|Expedition|Irradiated|Overseer|Ritual|Temple)\W{1,3}Tablet\b", RegexOptions.IgnoreCase)]
     private static partial Regex Title();
@@ -127,4 +146,9 @@ public static partial class TabletMods
     // "<word> Tafel" or "<word>-Tafel": the word names the kind (Abgrund, Riss, Bestrahlte, ...).
     [GeneratedRegex(@"(\w+)\W{1,3}Tafel\b", RegexOptions.IgnoreCase)]
     private static partial Regex GermanTitle();
+
+    // The kind behind "Tablette", with or without "de", "du", "d'"; a lost apostrophe leaves the "d"
+    // at the word.
+    [GeneratedRegex(@"\bTablette\W{1,3}(?:d[eu]?\W{1,3})?(\w+)", RegexOptions.IgnoreCase)]
+    private static partial Regex FrenchTitle();
 }

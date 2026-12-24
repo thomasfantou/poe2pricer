@@ -59,17 +59,23 @@ public static class Labels
     // The German client: the note names the item as that client does ("Kopfjäger"). Its rows
     // read "Einzigartiger Gürtel" and "5x zufällige Währung" (the game's table of remnant
     // recipes, Expedition2Recipes).
+    // The French client: how its two rows read is a guess, without accents (GameNames.Plain); the
+    // English ones count too.
     private static readonly (string Language, string[] Words, string Note)[] FixedNotes =
     [
         (GameLanguage.English, ["unique", "belt"], "Headhunter!"),
         (GameLanguage.English, ["random", "currency"], "5 Mirrors"),
         (GameLanguage.German, ["einzigartig", "gürtel"], "Kopfjäger!"),
         (GameLanguage.German, ["zufällig", "währung"], "5 Spiegel"),
+        (GameLanguage.French, ["ceinture", "unique"], "Chasseur de têtes !"),
+        (GameLanguage.French, ["monetaire", "aleatoire"], "5 Miroirs"),
+        (GameLanguage.French, ["unique", "belt"], "Chasseur de têtes !"),
+        (GameLanguage.French, ["random", "currency"], "5 Miroirs"),
     ];
 
     public static string? Fixed(string rowText, string language = GameLanguage.English)
     {
-        var text = rowText.ToLowerInvariant();
+        var text = GameNames.Plain(language, rowText).ToLowerInvariant();
         return FixedNotes.FirstOrDefault(f => f.Language == language && f.Words.All(text.Contains)).Note;
     }
 

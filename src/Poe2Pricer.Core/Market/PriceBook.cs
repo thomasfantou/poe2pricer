@@ -68,7 +68,7 @@ public sealed class PriceBook(string league)
                 return names;
             names = language == GameLanguage.English
                 ? byName.Keys.Select(n => (n, n)).ToArray()
-                : byName.Keys.Select(n => (Shown: GameNames.In(language, n), English: n)).GroupBy(n => n.Shown).Where(g => g.Count() == 1).Select(g => g.Single()).ToArray();
+                : byName.Keys.SelectMany(n => GameNames.Read(language, n).Select(shown => (Shown: shown, English: n))).GroupBy(n => n.Shown).Where(g => g.Count() == 1).Select(g => g.Single()).ToArray();
             return shownIn[language] = names;
         }
     }
@@ -98,7 +98,7 @@ public sealed class PriceBook(string league)
     public (string Name, Price Price)? Match(string text, string language = GameLanguage.English)
     {
         static string Digits(string s) => new(s.Where(char.IsDigit).ToArray());
-        string Fold(string s) => new(s.Replace('’', '\'').ToLowerInvariant().Where(c => char.IsLetterOrDigit(c) || c == '\'').ToArray());
+        string Fold(string s) => new(GameNames.Plain(language, s).Replace('’', '\'').ToLowerInvariant().Where(c => char.IsLetterOrDigit(c) || c == '\'').ToArray());
         var key = Fold(text);
         if (key.Length < Tuning.Labels.MinimumKeyLength)
             return null;

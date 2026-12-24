@@ -190,11 +190,11 @@ public sealed class TitleReader
     // from the nearest catalog name.
     public static (CatalogItem Item, int Distance)? Match(IEnumerable<string> lines, IEnumerable<CatalogItem> candidates, string language = GameLanguage.English)
     {
-        var keys = lines.Select(Key).Where(k => k.Length >= Tune.MinimumKeyLength).ToArray();
+        var keys = lines.Select(l => Key(GameNames.Plain(language, l))).Where(k => k.Length >= Tune.MinimumKeyLength).ToArray();
         if (keys.Length == 0)
             return null;
         var best = candidates
-            .Select(c => (Item: c, Name: Key(GameNames.In(language, c.NameEn))))
+            .SelectMany(c => GameNames.Read(language, c.NameEn).Select(name => (Item: c, Name: Key(GameNames.Plain(language, name)))))
             .Select(c => (c.Item, c.Name, Distance: keys.Min(k => Distance(k, c.Name))))
             .MinBy(c => c.Distance);
         return best.Item is not null && best.Distance <= Math.Max(1, best.Name.Length / Tune.DistancePerLength)

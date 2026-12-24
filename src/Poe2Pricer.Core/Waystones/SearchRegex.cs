@@ -41,12 +41,24 @@ public static partial class SearchRegex
 
     public static IReadOnlyList<string> PoolDe { get; } = [.. LabelsDe, .. WaystoneMods.All.Select(m => m.De ?? m.Text)];
 
+    // The French client's labels as Exiled Exchange 2 has them from the game files; the sentence at
+    // the end is written after the tablets' one.
+    public static readonly string[] LabelsFr =
+    [
+        "Pierre de téléportation (Palier #)", "Résurrections disponibles: #", "Rareté des objets: +#%", "Taille des Groupes: +#%",
+        "Rareté des Monstres: +#%", "Efficacité des Monstres: +#%", "Chances de trouver des Pierres de téléportation: +#%", "Corrompu",
+        "À utiliser dans votre Dispositif cartographique pour accéder à une Carte. Les Pierres de téléportation ne peuvent être utilisées qu'une seule fois.",
+    ];
+
+    public static IReadOnlyList<string> PoolFr { get; } = [.. LabelsFr, .. WaystoneMods.All.Select(m => m.Fr ?? m.Text)];
+
     // What one language of the client brings: its labels, its pool, a mod's template in it.
     private sealed record Wording(string[] Labels, IReadOnlyList<string> Pool, Func<WaystoneMod, string> Text);
 
-    private static readonly Wording English = new(Labels, Pool, m => m.Text), German = new(LabelsDe, PoolDe, m => m.De ?? m.Text);
+    private static readonly Wording English = new(Labels, Pool, m => m.Text), German = new(LabelsDe, PoolDe, m => m.De ?? m.Text),
+        French = new(LabelsFr, PoolFr, m => m.Fr ?? m.Text);
 
-    private static Wording In(string language) => language == GameLanguage.German ? German : English;
+    private static Wording In(string language) => language switch { GameLanguage.German => German, GameLanguage.French => French, _ => English };
 
     private const RegexOptions Options = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
 

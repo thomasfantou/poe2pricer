@@ -4,6 +4,7 @@
   {
    "name": "Abyss Tablet",
    "de": "Abgrund-Tafel",
+   "fr": "Tablette d'Abysse",
    "id": "Metadata/Items/TowerAugment/AbyssAugment",
    "tag": "tower_augment_abyss",
    "implicit": [
@@ -13,11 +14,16 @@
    "implicitDe": [
     "Fügt einer Karte Abgründe hinzu",
     "# Nutzungen übrig"
+   ],
+   "implicitFr": [
+    "Ajoute des Abysses à une Carte",
+    "# utilisations restantes"
    ]
   },
   {
    "name": "Breach Tablet",
    "de": "Riss-Tafel",
+   "fr": "Tablette de Brèche",
    "id": "Metadata/Items/TowerAugment/BreachAugment",
    "tag": "tower_augment_breach",
    "implicit": [
@@ -27,11 +33,16 @@
    "implicitDe": [
     "Fügt einer Karte einen Riss ins Jenseits hinzu",
     "# Nutzungen übrig"
+   ],
+   "implicitFr": [
+    "Ajoute une Brèche à une Carte",
+    "# utilisations restantes"
    ]
   },
   {
    "name": "Delirium Tablet",
    "de": "Delirium-Tafel",
+   "fr": "Tablette de Délire",
    "id": "Metadata/Items/TowerAugment/DeliriumAugment",
    "tag": "tower_augment_delirium",
    "implicit": [
@@ -41,11 +52,16 @@
    "implicitDe": [
     "Fügt einer Karte einen Spiegel des Deliriums hinzu",
     "# Nutzungen übrig"
+   ],
+   "implicitFr": [
+    "Ajoute un Miroir du Délire à une Carte",
+    "# utilisations restantes"
    ]
   },
   {
    "name": "Expedition Tablet",
    "de": "Expedition-Tafel",
+   "fr": "Tablette d'Expédition",
    "id": "Metadata/Items/TowerAugment/ExpeditionAugment",
    "tag": "tower_augment_expedition",
    "implicit": [
@@ -55,11 +71,16 @@
    "implicitDe": [
     "Fügt einer Karte eine kalguurische Expedition hinzu",
     "# Nutzungen übrig"
+   ],
+   "implicitFr": [
+    "Ajoute une Expédition kalguurienne à une Carte",
+    "# utilisations restantes"
    ]
   },
   {
    "name": "Irradiated Tablet",
    "de": "Bestrahlte Tafel",
+   "fr": "Tablette irradiée",
    "id": "Metadata/Items/TowerAugment/GenericAugment",
    "tag": "tower_augment_generic",
    "implicit": [
@@ -69,11 +90,16 @@
    "implicitDe": [
     "Fügt einer Karte Bestrahlung hinzu",
     "# Nutzungen übrig"
+   ],
+   "implicitFr": [
+    "Ajoute Irradiation à une Carte",
+    "# utilisations restantes"
    ]
   },
   {
    "name": "Overseer Tablet",
    "de": "Aufseher-Tafel",
+   "fr": "Tablette du Superviseur",
    "id": "Metadata/Items/TowerAugment/MapBossAugment",
    "tag": "tower_augment_map_boss",
    "implicit": [
@@ -83,11 +109,16 @@
    "implicitDe": [
     "Verstärkt den Kartenboss einer Karte",
     "# Nutzungen übrig"
+   ],
+   "implicitFr": [
+    "Améliore le Boss de Carte d'une Carte",
+    "# utilisations restantes"
    ]
   },
   {
    "name": "Ritual Tablet",
    "de": "Ritual-Tafel",
+   "fr": "Tablette de Rituel",
    "id": "Metadata/Items/TowerAugment/RitualAugment",
    "tag": "tower_augment_ritual",
    "implicit": [
@@ -97,11 +128,16 @@
    "implicitDe": [
     "Fügt einer Karte Ritual-Altäre hinzu",
     "# Nutzungen übrig"
+   ],
+   "implicitFr": [
+    "Ajoute des Autels de Rituel à une Carte",
+    "# utilisations restantes"
    ]
   },
   {
    "name": "Temple Tablet",
    "de": "Tempel-Tafel",
+   "fr": "Tablette du Temple",
    "id": "Metadata/Items/TowerAugment/IncursionAugment",
    "tag": "tower_augment_incursion",
    "implicit": [
@@ -111,6 +147,10 @@
    "implicitDe": [
     "Fügt einer Karte Vaal-Leuchtfeuer hinzu",
     "# Nutzungen übrig"
+   ],
+   "implicitFr": [
+    "Ajoute des Balises vaal à une Carte",
+    "# utilisations restantes"
    ]
   }
  ],
@@ -125,6 +165,7 @@
     {
      "text": "#% increased Experience gain in Map",
      "de": "#% erhöhter Erfahrungsgewinn in der Karte",
+     "fr": "#% d'Augmentation du gain d'Expérience dans la Carte",
      "stat": "map_experience_gain_+%",
      "min": 12,
      "max": 18,
@@ -148,6 +189,7 @@
     {
      "text": "#% increased Gold found in Map",
      "de": "#% erhöhtes gefundenes Gold in der Karte",
+     "fr": "#% d'Augmentation de l'Or trouvé dans la Carte",
      "stat": "map_extra_gold_piles_chance_%",
      "min": 25,
      "max": 35,
@@ -171,6 +213,7 @@
     {
      "text": "#% increased Pack Size in Map",
      "de": "#% erhöhte Gruppengröße in der Karte",
+     "fr": "#% d'Augmentation de la Taille des Groupes dans la Carte",
      "stat": "map_pack_size_+%",
      "min": 5,
      "max": 7,
@@ -194,6 +237,7 @@
     {
      "text": "#% increased Rarity of Items found in Map",
      "de": "#% erhöhte Seltenheit gefundener Gegenstände in der Karte",
+     "fr": "#% d'Augmentation de la Rareté des Objets trouvés dans la Carte",
      "stat": "map_item_drop_rarity_+%",
      "min": 8,
      "max": 12,
@@ -217,6 +261,7 @@
     {
      "text": "Map contains # additional Azmeri Spirit",
      "de": "Karte enthält # zusätzlichen Azmeri-Geist",
+     "fr": "La Carte contient # Esprit azmérien supplémentaire",
      "stat": "map_spawn_extra_torment_spirits",
      "min": 1,
      "max": 1,
@@ -240,6 +285,7 @@
     {
      "text": "Map contains # additional Rare Chests",
      "de": "Karte enthält # zusätzliche seltene Truhen",
+     "fr": "La Carte contient # Coffres Rares supplémentaires",
      "stat": "map_addtional_rare_chest_amount",
      "min": 2,
      "max": 3,
@@ -263,6 +309,7 @@
     {
      "text": "Map contains an additional Essence",
      "de": "Karte enthält eine zusätzliche Essenz",
+     "fr": "La Carte contient une Essence supplémentaire",
      "stat": "map_extra_monoliths",
      "trade": "explicit.stat_395808938"
     }
@@ -278,6 +325,7 @@
     {
      "text": "Map contains an additional Summoning Circle",
      "de": "Karte enthält einen zusätzlichen Beschwörungskreis",
+     "fr": "La Carte contient un Cercle d'invocation supplémentaire",
      "stat": "map_num_extra_stone_circles",
      "trade": "explicit.stat_2839545956"
     }
@@ -293,6 +341,7 @@
     {
      "text": "Map has #% increased Magic Monsters",
      "de": "Karte hat #% erhöhte magische Monster",
+     "fr": "#% d'Augmentation du nombre de Monstres Magiques dans la Carte",
      "stat": "map_number_of_magic_packs_+%",
      "min": 30,
      "max": 40,
@@ -316,6 +365,7 @@
     {
      "text": "Map has #% increased Monster Rarity",
      "de": "Karte hat #% erhöhte Monsterseltenheit",
+     "fr": "#% d'Augmentation de la Rareté des Monstres dans la Carte",
      "stat": "map_number_of_magic_and_rare_packs_+%_and_rare_monster_modifiers_chance_%",
      "min": 15,
      "max": 20,
@@ -339,6 +389,7 @@
     {
      "text": "Map has #% increased number of Rare Monsters",
      "de": "Karte hat #% erhöhte Anzahl seltener Monster",
+     "fr": "#% d'Augmentation du nombre de Monstres Rares dans la Carte",
      "stat": "map_number_of_rare_packs_+%",
      "min": 25,
      "max": 35,
@@ -362,6 +413,7 @@
     {
      "text": "Map is inhabited by # additional Rogue Exile",
      "de": "Karte ist von # zusätzlichen Abtrünnigen Verbannten besiedelt",
+     "fr": "La Carte est habitée par # Exilé renégat supplémentaire",
      "stat": "map_spawn_extra_exiles",
      "min": 1,
      "max": 1,
@@ -385,6 +437,7 @@
     {
      "text": "Monsters have #% increased Effectiveness",
      "de": "Monster haben #% erhöhte Schlagkraft",
+     "fr": "Les Monstres ont #% d'Augmentation d'Efficacité",
      "stat": "map_monster_potency_+%",
      "min": 10,
      "max": 15,
@@ -408,6 +461,7 @@
     {
      "text": "#% increased Quantity of Waystones found in Map",
      "de": "#% erhöhte Menge gefundener Wegsteine in der Karte",
+     "fr": "#% d'Augmentation de la Quantité de Pierres de téléportation trouvées dans la Carte",
      "stat": "map_map_item_drop_chance_+%",
      "min": 30,
      "max": 40,
@@ -431,6 +485,7 @@
     {
      "text": "Map contains an additional Shrine",
      "de": "Karte enthält einen zusätzlichen Schrein",
+     "fr": "La Carte contient un Autel supplémentaire",
      "stat": "map_num_extra_shrines",
      "trade": "explicit.stat_1468737867"
     }
@@ -446,6 +501,7 @@
     {
      "text": "Map contains an additional Strongbox",
      "de": "Karte enthält einen zusätzlichen Tresor",
+     "fr": "La Carte contient un Coffre-fort supplémentaire",
      "stat": "map_num_extra_strongboxes",
      "trade": "explicit.stat_3240183538"
     }
@@ -461,6 +517,7 @@
     {
      "text": "Map has # additional random Modifier",
      "de": "Karte verfügt über # zufälligen zusätzlichen Modifikator",
+     "fr": "La Carte a # Modificateur aléatoire supplémentaire",
      "stat": "map_number_of_additional_mods",
      "min": 1,
      "max": 2,
@@ -484,6 +541,7 @@
     {
      "text": "Map has #% increased chance to contain a Summoning Circle",
      "de": "Karte hat #% erhöhte Chance, einen Beschwörungskreis zu enthalten",
+     "fr": "La Carte a #% d'Augmentation de chances de contenir un Cercle d'invocation",
      "stat": "map_stone_circle_chance_+%",
      "min": 70,
      "max": 100,
@@ -507,6 +565,7 @@
     {
      "text": "Map has #% increased chance to contain Azmeri Spirits",
      "de": "Karte hat #% erhöhte Chance, Azmeri-Geister zu enthalten",
+     "fr": "La Carte a #% d'Augmentation de chances de contenir des Esprits azmériens",
      "stat": "map_tormented_spirit_chance_+%",
      "min": 70,
      "max": 100,
@@ -530,6 +589,7 @@
     {
      "text": "Map has #% increased chance to contain Essences",
      "de": "Karte hat #% erhöhte Chance, Essenzen zu enthalten",
+     "fr": "La Carte a #% d'Augmentation de chances de contenir des Essences",
      "stat": "map_monolith_chance_+%",
      "min": 70,
      "max": 100,
@@ -553,6 +613,7 @@
     {
      "text": "Map has #% increased chance to contain Rogue Exiles",
      "de": "Karte hat #% erhöhte Chance, Abtrünnige Verbannte zu enthalten",
+     "fr": "La Carte a #% d'Augmentation de chances de contenir des Exilés renégats",
      "stat": "map_rogue_exile_chance_+%",
      "min": 70,
      "max": 100,
@@ -576,6 +637,7 @@
     {
      "text": "Map has #% increased chance to contain Shrines",
      "de": "Karte hat #% erhöhte Chance, Schreine zu enthalten",
+     "fr": "La Carte a #% d'Augmentation de chances de contenir des Autels",
      "stat": "map_shrine_chance_+%",
      "min": 70,
      "max": 100,
@@ -599,6 +661,7 @@
     {
      "text": "Map has #% increased chance to contain Strongboxes",
      "de": "Karte hat #% erhöhte Chance, Tresore zu enthalten",
+     "fr": "La Carte a #% d'Augmentation de chances de contenir des Coffres-forts",
      "stat": "map_strongbox_chance_+%",
      "min": 70,
      "max": 100,
@@ -622,6 +685,7 @@
     {
      "text": "Unique Monsters have # additional Rare Modifier",
      "de": "Einzigartige Monster haben # zusätzlichen Modifikator",
+     "fr": "Les Monstres Uniques ont # Modificateur supplémentaire",
      "stat": "map_unique_monster_num_additional_modifiers",
      "min": 1,
      "max": 1,
@@ -645,6 +709,7 @@
     {
      "text": "# additional Rare Monsters are spawned from Abysses in Map",
      "de": "# zusätzliche seltene Monster werden von Abgründen in der Karte beschworen",
+     "fr": "Dans la Carte, les Abysses génèrent # Monstres Rares supplémentaires",
      "stat": "map_abyss_num_additional_rare_monsters",
      "min": 2,
      "max": 3,
@@ -668,6 +733,7 @@
     {
      "text": "#% increased chance for Abyssal monsters in Map to have Abyssal Modifiers",
      "de": "#% erhöhte Chance, dass Abgrund-Monster in der Karte Abgrund-Modifikatoren haben",
+     "fr": "Dans la Carte, les Monstres Abyssaux ont #% d'Augmentation de chances d'avoir des Modificateurs abyssaux",
      "stat": "map_abyss_monster_abyssal_modifier_chance_+%",
      "min": 20,
      "max": 30,
@@ -691,6 +757,7 @@
     {
      "text": "#% increased chance for Desecrated Currency from Abysses in Map",
      "de": "#% erhöhte Chance auf entweihte Währung aus Abgründen in der Karte",
+     "fr": "Dans la Carte, les Objets monétaires générés par les Abysses ont #% d'Augmentation de chances d'être Profanés",
      "stat": "map_abyss_ticket_chance_+%",
      "min": 20,
      "max": 30,
@@ -714,6 +781,7 @@
     {
      "text": "Abyss Pits in Map are twice as likely to have Rewards",
      "de": "Abgrund-Gruben in der Karte haben mit doppelter Wahrscheinlichkeit Belohnungen",
+     "fr": "Dans la Carte, les Fosses d'Abysse ont deux fois plus de chances de contenir des Récompenses",
      "stat": "map_abyss_no_reward_chance_+%",
      "trade": "explicit.stat_4256531808"
     }
@@ -729,6 +797,7 @@
     {
      "text": "Abyssal Monsters have #% increased Effectiveness for each closed Pit, up to 100%",
      "de": "Abgrund-Monster haben #% erhöhte Schlagkraft für jede geschlossene Grube, bis zu 100%",
+     "fr": "Les Monstres Abyssaux ont #% d'Augmentation d'Efficacité pour chaque Fosse fermée, jusqu'à un maximum de 100%",
      "stat": "map_abyss_monster_potency_+%_per_chasm_closed",
      "min": 8,
      "max": 12,
@@ -752,6 +821,7 @@
     {
      "text": "Abysses in Map have #% increased chance to lead to an Abyssal Depths",
      "de": "Abgründe in der Karte haben #% erhöhte Chance, in Abgründige Tiefen zu führen",
+     "fr": "Dans la Carte, les Abysses ont #% d'Augmentation de chances de mener à des Profondeurs abyssales",
      "stat": "map_abyss_depths_chance_+%",
      "min": 10,
      "max": 20,
@@ -775,6 +845,7 @@
     {
      "text": "Abysses in Map spawn #% increased Monsters",
      "de": "Abgründe in der Karte beschwören #% erhöhte Monster",
+     "fr": "Dans la Carte, les Abysses ont #% d'Augmentation de nombre de Monstres générés",
      "stat": "map_abyss_monster_spawn_amount_+%",
      "min": 20,
      "max": 30,
@@ -798,6 +869,7 @@
     {
      "text": "Map contains an additional Abyss",
      "de": "Karte enthält einen zusätzlichen Abgrund",
+     "fr": "La Carte contient un Abysse supplémentaire",
      "stat": "map_num_extra_abysses",
      "trade": "explicit.stat_1070816711"
     }
@@ -813,6 +885,7 @@
     {
      "text": "Map has #% chance to contain four additional Abysses",
      "de": "Karte hat #% Chance, vier zusätzliche Abgründe zu enthalten",
+     "fr": "La Carte a #% de chances de contenir quatre Abysses supplémentaires",
      "stat": "map_chance_for_4_additional_abysses_%",
      "min": 20,
      "max": 40,
@@ -836,6 +909,7 @@
     {
      "text": "#% increased Effectiveness of Rare Breach Monsters in Map",
      "de": "#% erhöhte Schlagkraft von seltenen Riss-Monstern in Karten",
+     "fr": "Dans la Carte, les Monstres de Brèche Rares ont #% d'Augmentation d'Efficacité",
      "stat": "map_breach_rare_monster_potency_+%",
      "min": 5,
      "max": 20,
@@ -859,6 +933,7 @@
     {
      "text": "#% increased Quantity of Hiveblood found in Map",
      "de": "#% erhöhte Menge gefundenen Schwarmbluts in der Karte",
+     "fr": "#% d'Augmentation de la Quantité de Sang de Ruchené trouvée dans la Carte",
      "stat": "map_breach_hiveblood_quantity_+%",
      "min": 30,
      "max": 60,
@@ -882,6 +957,7 @@
     {
      "text": "#% increased Quantity of Wombgifts found in Map",
      "de": "#% erhöhte Menge gefundener Fruchtkeime in der Karte",
+     "fr": "#% d'Augmentation de la Quantité de Dons de la matrice trouvés dans la Carte",
      "stat": "map_breach_wombgift_quantity_+%",
      "min": 30,
      "max": 60,
@@ -905,6 +981,7 @@
     {
      "text": "Breaches in Map have #% increased Pack Size",
      "de": "Risse in der Karte haben #% erhöhte Gruppengröße",
+     "fr": "Dans la Carte, les Brèches ont #% d'Augmentation de Taille des Groupes",
      "stat": "map_breach_monster_quantity_+%",
      "min": 5,
      "max": 15,
@@ -928,6 +1005,7 @@
     {
      "text": "Unstable Breaches in Map have #% increased chance to contain Vruun, Marshal of Xesht",
      "de": "Instabile Risse in der Karte haben #% erhöhte Chance, Vruun, Marschall von Xesht zu enthalten",
+     "fr": "Dans la Carte, les Brèches instables ont #% d'Augmentation de chances de contenir Vruun, Maréchal de Xesht",
      "stat": "map_chance_for_breaches_to_contain_boss_+%",
      "min": 20,
      "max": 50,
@@ -951,6 +1029,7 @@
     {
      "text": "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised",
      "de": "Instabile Risse in Karten erzeugen # zusätzliche seltene Monster, wenn sie stabilisiert werden",
+     "fr": "Dans la Carte, les Brèches instables génèrent # Monstres Rares supplémentaires une fois Stabilisées",
      "stat": "map_unstable_breach_enrage_x_additional_rare_monsters",
      "min": 1,
      "max": 2,
@@ -974,6 +1053,7 @@
     {
      "text": "Wombgifts have #% chance to drop one Level higher in Map",
      "de": "Fruchtkeime in Karte haben #% Chance, eine Stufe höher fallen gelassen zu werden",
+     "fr": "Dans la Carte, les Dons de la matrice ont #% de chances d'être cédés avec +1 niveau",
      "stat": "map_breach_wombgift_additional_item_level_chance_%",
      "min": 10,
      "max": 30,
@@ -997,6 +1077,7 @@
     {
      "text": "#% increased Stack size of Simulacrum Splinters found in Map",
      "de": "#% erhöhte Stapelgröße gefundener Simulacrum-Splitter in der Karte",
+     "fr": "#% d'Augmentation de la taille des Ensembles d'Esquilles de Simulacre trouvés dans la Carte",
      "stat": "map_delirium_splinter_stack_size_+%",
      "min": 15,
      "max": 30,
@@ -1020,6 +1101,7 @@
     {
      "text": "Delirium Encounters in Map are #% more likely to spawn Unique Bosses",
      "de": "Delirium-Begegnungen in der Karte beschwören mit #% größerer Wahrscheinlichkeit einzigartige Bosse",
+     "fr": "Dans la Carte, les Rencontres du Délire ont #% davantage de chances de générer des Boss Uniques",
      "stat": "map_affliction_encounter_boss_chance_+%",
      "min": 15,
      "max": 30,
@@ -1043,6 +1125,7 @@
     {
      "text": "Delirium Fog in Map applies #% increased Deliriousness to Players",
      "de": "Delirium-Nebel in der Karte wendet auf Spieler #% erhöhte Deliriösität an",
+     "fr": "Dans la Carte, les Brumes du Délire appliquent #% d'Augmentation de Délire aux Joueurs",
      "stat": "map_affliction_encounter_monster_depth_+%",
      "min": 15,
      "max": 30,
@@ -1066,6 +1149,7 @@
     {
      "text": "Delirium Fog in Map dissipates #% slower",
      "de": "Delirium-Nebel in der Karte löst sich #% langsamer auf",
+     "fr": "Dans la Carte, les Brumes du Délire se dissipent #% plus lentement",
      "stat": "map_affliction_secondary_wave_acceleration_+%",
      "min": 20,
      "max": 30,
@@ -1090,6 +1174,7 @@
     {
      "text": "Delirium Fog in Map lasts # additional seconds before dissipating",
      "de": "Delirium-Nebel in der Karte hält # zusätzliche Sekunden an, bevor er sich auflöst",
+     "fr": "Dans la Carte, les Brumes du Délire durent # secondes supplémentaires avant de se dissiper",
      "stat": "map_affliction_secondary_wave_delay_seconds_+",
      "min": 6,
      "max": 12,
@@ -1113,6 +1198,7 @@
     {
      "text": "Delirium Fog in Map spawns #% increased Fracturing Mirrors",
      "de": "Delirium-Nebel in der Karte beschwört #% erhöhte zerbrechende Spiegel",
+     "fr": "Dans la Carte, les Brumes du Délire ont #% d'Augmentation du nombre de Miroirs fissurants générés",
      "stat": "map_delirium_doodads_+%_final",
      "min": 15,
      "max": 30,
@@ -1136,6 +1222,7 @@
     {
      "text": "Delirium Fog in Map spawns #% increased Mirror Shards",
      "de": "Delirium-Nebel in Karte beschwört #% erhöhte Spiegel-Splitter",
+     "fr": "Dans la Carte, les Brumes du Délire ont #% d'Augmentation du nombre d'Éclats de Miroir générés",
      "stat": "map_delirium_special_event_all_chance_+%",
      "min": 12,
      "max": 26,
@@ -1159,6 +1246,7 @@
     {
      "text": "Delirium Monsters in Map have #% increased Pack Size",
      "de": "Delirium-Monster in der Karte haben #% erhöhte Gruppengröße",
+     "fr": "Dans la Carte, les Monstres du Délire ont #% d'Augmentation de Taille des Groupes",
      "stat": "map_affliction_pack_size_+%",
      "min": 15,
      "max": 30,
@@ -1182,6 +1270,7 @@
     {
      "text": "Slaying Rare Monsters in Map pauses the Delirium Mirror Timer for # seconds",
      "de": "Das Töten von seltenen Monstern in der Karte pausiert den Timer des Deliriumspiegels für # Sekunden",
+     "fr": "Dans la Carte, tuer des Monstres Rares met le compte à rebours du Miroir du Délire en pause pendant # secondes",
      "stat": "map_killing_rare_monsters_pauses_delirium_mirror_timer_for_x_seconds",
      "min": 3,
      "max": 5,
@@ -1205,6 +1294,7 @@
     {
      "text": "#% increased Expedition Explosive Area of Effect in Map",
      "de": "#% vergrößerter Wirkungsbereich von Expedition-Sprengstoffen in der Karte",
+     "fr": "#% d'Augmentation de la Zone d'effet des Explosifs d'Expédition dans la Carte",
      "stat": "map_expedition_explosion_area_of_effect_+%",
      "min": 5,
      "max": 10,
@@ -1228,6 +1318,7 @@
     {
      "text": "#% increased Expedition Monster Rarity in Map",
      "de": "#% erhöhte Monsterseltenheit bei Expeditionen in der Karte",
+     "fr": "#% d'Augmentation de la Rareté des Monstres d'Expédition dans la Carte",
      "stat": "map_expedition_number_of_magic_and_rare_packs_+%_and_rare_monster_modifiers_chance_%",
      "min": 15,
      "max": 25,
@@ -1251,6 +1342,7 @@
     {
      "text": "#% increased Quantity of Expedition Logbooks dropped by Runic Monsters in Map",
      "de": "#% erhöhte Menge fallen gelassener Expedition-Logbücher von Runenmonstern in der Karte",
+     "fr": "#% d'Augmentation de la Quantité de Journaux de bord d'Expédition cédés par les Monstres runiques dans la Carte",
      "stat": "expedition_monsters_logbook_chance_+%",
      "min": 15,
      "max": 25,
@@ -1274,6 +1366,7 @@
     {
      "text": "Expeditions contain # Additional Bosses encased in ice in Map",
      "de": "Expeditionen in der Karte enthalten # zusätzliche Bosse, die in Eis eingeschlossen sind",
+     "fr": "Dans la Carte, les Expéditions contiennent # Boss supplémentaires piégés dans la glace",
      "stat": "map_expedition_num_frozen_bosses_+",
      "min": 1,
      "max": 2,
@@ -1297,6 +1390,7 @@
     {
      "text": "Expeditions contain # Additional Verisium Sentries in Map",
      "de": "Expeditionen in der Karte enthalten # zusätzliche Verisium-Wächter",
+     "fr": "Dans la Carte, les Expéditions contiennent # Sentinelles de Vérisium supplémentaires",
      "stat": "map_expedition_num_sentinels_+",
      "min": 1,
      "max": 2,
@@ -1320,6 +1414,7 @@
     {
      "text": "Expeditions contain # buried Strongboxes in Map",
      "de": "Expeditionen in der Karte enthalten # vergrabene Tresore",
+     "fr": "Dans la Carte, les Expéditions contiennent # Coffres-forts enfouis",
      "stat": "map_expedition_num_buried_strongboxes_+",
      "min": 1,
      "max": 2,
@@ -1343,6 +1438,7 @@
     {
      "text": "Expeditions contain # Vaal Relics in Map",
      "de": "Expeditionen in der Karte enthalten # Vaal-Relikte",
+     "fr": "Dans la Carte, les Expéditions contiennent # Reliques vaal",
      "stat": "map_expedition_num_vaal_relics_+",
      "min": 1,
      "max": 2,
@@ -1366,6 +1462,7 @@
     {
      "text": "Expeditions have +#% Surpassing chance to contain an additional Verisium Remnant",
      "de": "Expeditionen in der Karte haben +#% übertreffende Chance, ein zusätzliches Verisium-Relikt zu enthalten",
+     "fr": "Les Expéditions ont +#% de chances Cumulatives de contenir un Vestige de Vérisium supplémentaire",
      "stat": "map_expedition_remnants_surpassing_chance_%",
      "min": 30,
      "max": 40,
@@ -1389,6 +1486,7 @@
     {
      "text": "Expeditions have +#% Surpassing chance to Duplicate Runic Monsters in Map",
      "de": "Expeditionen in der Karte haben +#% übertreffende Chance, Runenmonster zu duplizieren",
+     "fr": "Dans la Carte, les Expéditions ont +#% de chances Cumulatives de Dupliquer les Monstres Runiques",
      "stat": "map_expedition_twinned_elites_surpassing_chance_%",
      "min": 30,
      "max": 40,
@@ -1412,6 +1510,7 @@
     {
      "text": "Map contains #% increased number of Runic Monster Markers",
      "de": "Karte enthält #% erhöhte Anzahl von Markierungen für Runenmonster",
+     "fr": "La Carte a #% d'Augmentation du nombre de Marqueurs de Monstres Runiques",
      "stat": "map_expedition_elite_marker_count_+%",
      "min": 15,
      "max": 25,
@@ -1435,6 +1534,7 @@
     {
      "text": "Monsters from Verisium Remnants drop #% increased Verisium",
      "de": "Monster von Verisium-Relikten lassen #% erhöhtes Verisium fallen",
+     "fr": "Les Monstres générés par les Vestiges de Vérisium cèdent #% d'Augmentation de Vérisium",
      "stat": "map_verisium_stack_size_+%",
      "min": 15,
      "max": 25,
@@ -1458,6 +1558,7 @@
     {
      "text": "The first # unearthed Runic Monsters will be Rare Monsters in Map",
      "de": "Die ersten # freigelegten Runenmonster in der Karte werden seltene Monster sein",
+     "fr": "Dans la Carte, les # premiers Monstres runiques exhumés seront des Monstres Rares",
      "stat": "map_expedition_first_X_unearthed_runic_monsters_are_rare",
      "min": 1,
      "max": 2,
@@ -1481,6 +1582,7 @@
     {
      "text": "Verisium Remnants have +#% chance to add an additional Runic Modifier in Map",
      "de": "Verisium-Relikte in der Karte haben +#% Chance, einen zusätzlichen Runen-Modifikator hinzuzufügen",
+     "fr": "Dans la Carte, les Vestiges de Vérisium ont +#% de chances d'ajouter un Modificateur Runique supplémentaire",
      "stat": "map_expedition_remnants_pass_2_runic_modifiers_chance_%",
      "min": 25,
      "max": 35,
@@ -1504,6 +1606,7 @@
     {
      "text": "#% increased Quantity of Items dropped by Map Bosses",
      "de": "#% erhöhte Menge fallen gelassener Gegenstände von Kartenbossen",
+     "fr": "#% d'Augmentation de la Quantité d'Objets cédés par les Boss de Carte",
      "stat": "map_boss_dropped_item_quantity_+%",
      "min": 13,
      "max": 20,
@@ -1527,6 +1630,7 @@
     {
      "text": "#% increased Quantity of Waystones dropped by Map Bosses",
      "de": "#% erhöhte Menge fallen gelassener Wegsteine von Kartenbossen",
+     "fr": "#% d'Augmentation de Quantité la de Pierres de téléportations cédées par les Boss de Carte",
      "stat": "map_map_boss_bonus_map_drop_chance_+%",
      "min": 18,
      "max": 30,
@@ -1550,6 +1654,7 @@
     {
      "text": "#% increased Rarity of Items dropped by Map Bosses",
      "de": "#% erhöhte Seltenheit fallen gelassener Gegenstände von Kartenbossen",
+     "fr": "#% d'Augmentation de la Rareté des Objets cédés par les Boss de Carte",
      "stat": "map_boss_item_rarity_+%",
      "min": 35,
      "max": 60,
@@ -1573,6 +1678,7 @@
     {
      "text": "Map Bosses grant #% increased Experience",
      "de": "Kartenbosse gewähren #% erhöhte Erfahrung",
+     "fr": "Les Boss de Carte ont #% d'Augmentation de l'Expérience octroyée",
      "stat": "map_boss_experience_+%_final",
      "min": 40,
      "max": 80,
@@ -1596,6 +1702,7 @@
     {
      "text": "Map contains # additional Azmeri Spirits",
      "de": "Karte enthält # zusätzliche Azmeri-Geister",
+     "fr": "La Carte contient # Esprits azmériens supplémentaires",
      "stat": "maps_with_powerful_bosses_additional_spirit_+",
      "min": 1,
      "max": 2,
@@ -1619,6 +1726,7 @@
     {
      "text": "Map contains # additional Essences",
      "de": "Karte enthält # zusätzliche Essenzen",
+     "fr": "La Carte contient # Essences supplémentaires",
      "stat": "maps_with_powerful_bosses_additional_essence_+",
      "min": 1,
      "max": 2,
@@ -1642,6 +1750,7 @@
     {
      "text": "Map contains # additional Shrines",
      "de": "Karte enthält # zusätzliche Schreine",
+     "fr": "La Carte contient # Autels supplémentaires",
      "stat": "maps_with_powerful_bosses_additional_shrine_+",
      "min": 1,
      "max": 2,
@@ -1665,6 +1774,7 @@
     {
      "text": "Map contains # additional Strongboxes",
      "de": "Karte enthält # zusätzliche Tresore",
+     "fr": "La Carte contient # Coffres-forts supplémentaires",
      "stat": "maps_with_powerful_bosses_additional_strongbox_+",
      "min": 1,
      "max": 2,
@@ -1688,6 +1798,7 @@
     {
      "text": "Deferring Favours at Ritual Altars in Map costs #% reduced Tribute",
      "de": "Das Aufbewahren von Gaben in Ritual-Altären in der Karte kostet #% verringerten Tribut",
+     "fr": "Dans la Carte, les Faveurs Différées auprès des Autels de Rituel ont #% de Réduction de coût en Tribut",
      "stat": "map_ritual_defer_reward_tribute_cost_+%",
      "min": 20,
      "max": 30,
@@ -1712,6 +1823,7 @@
     {
      "text": "Favours Deferred at Ritual Altars in Map reappear #% sooner",
      "de": "Aufbewahrte Gaben in Ritual-Altären in der Karte erscheinen #% früher wieder",
+     "fr": "Dans la Carte, les Faveurs Différées auprès des Autels de Rituel réapparaissent #% plus tôt",
      "stat": "map_ritual_deferred_rewards_are_offered_again_+%_sooner",
      "min": 25,
      "max": 40,
@@ -1735,6 +1847,7 @@
     {
      "text": "Favours Rerolled at Ritual Altars in Map have #% chance to cost no Tribute",
      "de": "Neu gewürfelte Gaben in Ritual-Altären in der Karte haben #% Chance, kein Tribut zu kosten",
+     "fr": "Dans la Carte, les Faveurs relancées auprès des Autels de Rituel ont #% de chances de ne pas coûter de Tribut",
      "stat": "map_ritual_offered_rewards_from_rerolls_have_permyriad_chance_to_cost_no_tribute",
      "min": 3,
      "max": 6,
@@ -1758,6 +1871,7 @@
     {
      "text": "Monsters Sacrificed at Ritual Altars in Map grant #% increased Tribute",
      "de": "Bei Ritual-Altären geopferte Monster in der Karte gewähren #% erhöhten Tribut",
+     "fr": "Dans la Carte, les Monstres Sacrifiés sur les Autels de Rituel ont #% d'Augmentation du Tribut octroyé",
      "stat": "map_ritual_tribute_+%",
      "min": 18,
      "max": 30,
@@ -1781,6 +1895,7 @@
     {
      "text": "Rerolling Favours at Ritual Altars in Map costs #% reduced Tribute",
      "de": "Das Würfeln von Gaben bei Ritual-Altären in der Karte kostet #% verringerten Tribut",
+     "fr": "Dans la Carte, le coût en Tribut d'un tirage aléatoire de nouvelles Faveurs auprès d'un Autel de Rituel a #% de Réduction",
      "stat": "map_ritual_rewards_reroll_cost_+%_final",
      "min": 20,
      "max": 30,
@@ -1805,6 +1920,7 @@
     {
      "text": "Revived Monsters from Ritual Altars in Map have #% increased chance to be Magic",
      "de": "Wiederbelebte Monster von Ritual-Altären in der Karte haben #% erhöhte Chance, magisch zu sein",
+     "fr": "Dans la Carte, les Monstres Ressuscités par les Autels de Rituel ont #% d'Augmentation de chances d'être Magiques",
      "stat": "map_ritual_magic_monsters_+%",
      "min": 35,
      "max": 70,
@@ -1828,6 +1944,7 @@
     {
      "text": "Revived Monsters from Ritual Altars in Map have #% increased chance to be Rare",
      "de": "Wiederbelebte Monster von Ritual-Altären in der Karte haben #% erhöhte Chance, selten zu sein",
+     "fr": "Dans la Carte, les Monstres Ressuscités par les Autels de Rituel ont #% d'Augmentation de chances d'être Rares",
      "stat": "map_ritual_rare_monsters_+%",
      "min": 25,
      "max": 40,
@@ -1851,6 +1968,7 @@
     {
      "text": "Ritual Altars in Map allow rerolling Favours # additional times",
      "de": "Gaben von Ritual-Altäre in der Karte können # zusätzliche Male gewürfelt werden",
+     "fr": "Dans la Carte, les Autels de Rituel vous permettent de tirer au sort de nouvelles Faveurs # fois de plus",
      "stat": "map_ritual_additional_reward_rerolls",
      "min": 1,
      "max": 3,
@@ -1874,6 +1992,7 @@
     {
      "text": "Ritual Favours in Map have #% increased chance to be Omens",
      "de": "Ritualgaben in der Karte haben #% erhöhte Chance, Omen zu sein",
+     "fr": "Dans la Carte, les Faveurs de Rituel ont #% d'Augmentation de chances d'être des Présages",
      "stat": "map_ritual_omen_chance_+%",
      "min": 35,
      "max": 70,
@@ -1895,6 +2014,7 @@
     {
      "text": "# extra pack of Monsters around Vaal Beacons in Map",
      "de": "# extra Gruppe von Monstern um Vaal-Leuchtfeuer in der Karte",
+     "fr": "Dans la Carte, # groupe de Monstres supplémentaire entoure les Balises vaal",
      "stat": "map_incursion_vaal_beacon_extra_packs_+",
      "min": 1,
      "max": 1,
@@ -1916,6 +2036,7 @@
     {
      "text": "#% chance for an extra packs of Monsters around Vaal Beacons in Map",
      "de": "#% Chance auf eine extra Gruppe von Monstern um Vaal-Leuchtfeuer in der Karte",
+     "fr": "#% de chances qu'un groupe de Monstres supplémentaire entoure les Balises vaal dans la Carte",
      "stat": "map_incursion_vaal_beacon_extra_packs_chance_%",
      "min": 30,
      "max": 60,
@@ -1937,6 +2058,7 @@
     {
      "text": "#% chance to add a Vaal Beacon Unique Monster to the Map",
      "de": "#% Chance, der Karte ein einzigartiges Monster von Vaal-Leuchtfeuern hinzuzufügen",
+     "fr": "#% de chances d'ajouter un Monstre Unique de Balise vaal à la Carte",
      "stat": "map_incursion_vaal_beacon_boss_added_to_area_chance_%",
      "min": 10,
      "max": 25,
@@ -1958,6 +2080,7 @@
     {
      "text": "#% chance to gain an additional Crystal from Vaal Beacons in Map",
      "de": "#% Chance, einen zusätzlichen Kristall von Vaal-Leuchtfeuern in der Karte zu erhalten",
+     "fr": "#% de chances de gagner un Cristal supplémentaire via les Balises vaal dans la Carte",
      "stat": "map_incursion_token_chance_+%",
      "min": 5,
      "max": 10,
@@ -1979,6 +2102,7 @@
     {
      "text": "#% increased chance Vaal Beacon Chests are Rare in Map",
      "de": "#% erhöhte Chance, dass Vaal-Leuchtfeuer-Truhen in der Karte selten sind",
+     "fr": "#% d'Augmentation des chances que les Coffres de Balise vaal soient Rares dans la Carte",
      "stat": "map_incursion_vaal_beacon_chest_rare_chance_+%",
      "min": 30,
      "max": 60,
@@ -2000,6 +2124,7 @@
     {
      "text": "#% increased chance Vaal Beacons summon additional Monsters in Map",
      "de": "#% erhöhte Chance, dass Vaal-Leuchtfeuer in der Karte zusätzliche Monster beschwören",
+     "fr": "Dans la Carte, les Balises vaal ont #% d'Augmentation de chances d'invoquer des Monstres supplémentaires",
      "stat": "map_incursion_vaal_beacon_secondary_encounter_chance_+%",
      "min": 25,
      "max": 50,
@@ -2021,6 +2146,7 @@
     {
      "text": "#% increased Pack Size for Monsters around Vaal Beacons in Map",
      "de": "#% erhöhte Gruppengröße von Monstern um Vaal-Leuchtfeuer in der Karte",
+     "fr": "Dans la Carte, les Monstres qui entourent les Balises vaal ont #% d'Augmentation de Taille des Groupes",
      "stat": "map_incursion_vaal_beacon_pack_size_+%",
      "min": 10,
      "max": 30,

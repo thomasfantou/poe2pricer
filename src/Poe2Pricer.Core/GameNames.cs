@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Text;
 using System.Text.Json;
 
 namespace Poe2Pricer.Core;
@@ -33,4 +35,15 @@ public static class GameNames
     // (many names are the same in both).
     public static string In(string language, string english) =>
         language == GameLanguage.English ? english : Of(language).GetValueOrDefault(english, english);
+
+    // Every name the item may be read by. In French the English one too: the game is read in French
+    // because the window is (GameConfig), and it may run in English all the same.
+    public static string[] Read(string language, string english) =>
+        In(language, english) is var name && language == GameLanguage.French && name != english ? [name, english] : [name];
+
+    // A text of the French client without its accents, "œ" as "oe": the English text recognition
+    // reads them now and then, and now and then not. Any other language: as it is.
+    public static string Plain(string language, string text) =>
+        language != GameLanguage.French ? text
+            : new(text.Replace("œ", "oe").Replace("Œ", "OE").Normalize(NormalizationForm.FormD).Where(c => char.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark).ToArray());
 }

@@ -9,6 +9,7 @@
    "name": {
     "en": "Fire Rune",
     "de": "Feuerrune",
+    "fr": "Rune de Feu",
     "ru": "Руна огня"
    },
    "effect": {
@@ -19,6 +20,10 @@
     "de": [
      "Monster erhalten:",
      "Zusätzlicher Feuerschaden"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Des Dégâts de feu supplémentaires"
     ],
     "ru": [
      "Монстры получают:",
@@ -33,6 +38,7 @@
    "name": {
     "en": "Cold Rune",
     "de": "Kälterune",
+    "fr": "Rune de Froid",
     "ru": "Руна холода"
    },
    "effect": {
@@ -43,6 +49,10 @@
     "de": [
      "Monster erhalten:",
      "Zusätzlicher Kälteschaden"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Des Dégâts de Froid supplémentaires"
     ],
     "ru": [
      "Монстры получают:",
@@ -57,6 +67,7 @@
    "name": {
     "en": "Lightning Rune",
     "de": "Blitzrune",
+    "fr": "Rune de Foudre",
     "ru": "Руна молнии"
    },
    "effect": {
@@ -67,6 +78,10 @@
     "de": [
      "Monster erhalten:",
      "Zusätzlicher Blitzschaden"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Des Dégâts de Foudre supplémentaires"
     ],
     "ru": [
      "Монстры получают:",
@@ -81,6 +96,7 @@
    "name": {
     "en": "Tempest Rune",
     "de": "Sturmwind-Rune",
+    "fr": "Rune de Tempête",
     "ru": "Руна бури"
    },
    "effect": {
@@ -93,6 +109,11 @@
      "Monster erhalten:",
      "Kann nicht geschockt oder unterkühlt werden",
      "Sämtlicher Schaden wird auf die Magnitude für Schock und Unterkühlen angerechnet"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Ne peuvent pas être Électrocutés ou Frigorifiés",
+     "Tous les Dégâts Contribuent aux chances d'Électrocuter et à l'Amplitude de la Frigorification"
     ],
     "ru": [
      "Монстры получают:",
@@ -108,6 +129,7 @@
    "name": {
     "en": "Momentum Rune",
     "de": "Momentumrune",
+    "fr": "Rune de Vélocité",
     "ru": "Руна импульса"
    },
    "effect": {
@@ -120,6 +142,11 @@
      "Monster erhalten:",
      "Erhöhte Bewegungsgeschwindigkeit",
      "Bewegungsgeschwindigkeit kann nicht unter die Basisgeschwindigkeit verlangsamt werden"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Une Augmentation de Vitesse de déplacement",
+     "La Vitesse de déplacement ne peut pas être réduite en dessous de sa valeur de base"
     ],
     "ru": [
      "Монстры получают:",
@@ -135,6 +162,7 @@
    "name": {
     "en": "Bloodletting Rune",
     "de": "Aderlassrune",
+    "fr": "Rune de Saignée",
     "ru": "Руна кровопускания"
    },
    "effect": {
@@ -149,6 +177,12 @@
      "Lebensraub",
      "Leben kann nicht geraubt werden",
      "Verursacht bei Treffer Verderbtes Blut"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Drain de Vie",
+     "Leur Vie ne peut pas être Drainée",
+     "Infligent du Sang corrompu au Toucher"
     ],
     "ru": [
      "Монстры получают:",
@@ -165,6 +199,7 @@
    "name": {
     "en": "Stone Rune",
     "de": "Steinrune",
+    "fr": "Rune de Pierre",
     "ru": "Руна камня"
    },
    "effect": {
@@ -179,6 +214,12 @@
      "Gepanzert",
      "Erhöhte Betäubungsschwelle",
      "Irdisches Gefängnis"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "De l'Armure",
+     "Une Augmentation de Seuil d'Étourdissement",
+     "Prison de terre"
     ],
     "ru": [
      "Монстры получают:",
@@ -195,6 +236,7 @@
    "name": {
     "en": "Adaptive Rune",
     "de": "Anpassungsfähige Rune",
+    "fr": "Rune adaptative",
     "ru": "Руна адаптации"
    },
    "effect": {
@@ -205,6 +247,10 @@
     "de": [
      "Monster erhalten:",
      "Anpassung"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Adaptation"
     ],
     "ru": [
      "Монстры получают:",
@@ -219,6 +265,7 @@
    "name": {
     "en": "Arcane Rune",
     "de": "Arkanrune",
+    "fr": "Rune arcanique",
     "ru": "Руна колдовства"
    },
    "effect": {
@@ -231,6 +278,11 @@
      "Monster erhalten:",
      "Extra Energieschild",
      "Löst eine betäubende Nova aus, wenn der Energieschild aufgebraucht ist"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Du Bouclier d'énergie supplémentaire",
+     "Déclenchent une nova Étourdissante lorsque leur Bouclier d'énergie est épuisé"
     ],
     "ru": [
      "Монстры получают:",
@@ -246,6 +298,7 @@
    "name": {
     "en": "Toxic Rune",
     "de": "Giftige Rune",
+    "fr": "Rune toxique",
     "ru": "Руна токсинов"
    },
    "effect": {
@@ -260,6 +313,12 @@
      "Chance, bei Treffer zu vergiften",
      "Chance, bei Tod Giftige Explosionen zu erzeugen",
      "Sämtlicher Schaden trägt zur Magnitude der Chance auf Vergiften bei"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Des chances d'Empoisonner au Toucher",
+     "Des chances de générer des Instabilités toxiques en mourant",
+     "Tous les Dégâts au Toucher Contribuent à l'Amplitude du Poison"
     ],
     "ru": [
      "Монстры получают:",
@@ -276,6 +335,7 @@
    "name": {
     "en": "Electrocuting Rune",
     "de": "Elektrisierungsrune",
+    "fr": "Rune foudroyante",
     "ru": "Руна электризации"
    },
    "effect": {
@@ -290,6 +350,12 @@
      "Zusätzlicher Blitzschaden",
      "Blitzschaden elektrisiert",
      "Spuren aus schockendem Boden"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Des Dégâts de Foudre supplémentaires",
+     "Les Dégâts de Foudre Foudroient",
+     "Laissent des Traînées de Sol électrocutant"
     ],
     "ru": [
      "Монстры получают:",
@@ -306,6 +372,7 @@
    "name": {
     "en": "Protective Rune",
     "de": "Schützende Rune",
+    "fr": "Rune protectrice",
     "ru": "Руна защиты"
    },
    "effect": {
@@ -316,6 +383,10 @@
     "de": [
      "Monster erhalten:",
      "Erhaltet regelmäßig Verisium-Annäherungsschilde"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Gagnent périodiquement des Boucliers de proximité de Vérisium"
     ],
     "ru": [
      "Монстры получают:",
@@ -330,6 +401,7 @@
    "name": {
     "en": "Cyclonic Rune",
     "de": "Wirbelsturm-Rune",
+    "fr": "Rune cyclonique",
     "ru": "Руна вихря"
    },
    "effect": {
@@ -344,6 +416,12 @@
      "Chance, bei Treffer Anfälligkeit zu verursachen",
      "Rüstungsbruch bei Treffer",
      "Verkümmern bei Treffer"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Des chances d'infliger Exposition au Toucher",
+     "Brisent l'Armure au Toucher",
+     "Infligent Flétrissure au Toucher"
     ],
     "ru": [
      "Монстры получают:",
@@ -360,6 +438,7 @@
    "name": {
     "en": "Vision Rune",
     "de": "Visionsrune",
+    "fr": "Rune de Vision",
     "ru": "Руна видения"
    },
    "effect": {
@@ -374,6 +453,12 @@
      "Reflektiert Flüche",
      "Chance, Schocken zu reflektieren",
      "Chance, Unterkühlen zu reflektieren"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Renvoient les Malédictions",
+     "Des chances de Renvoyer l'Électrocution",
+     "Des chances de Renvoyer la Frigorification"
     ],
     "ru": [
      "Монстры получают:",
@@ -390,6 +475,7 @@
    "name": {
     "en": "Tidal Rune",
     "de": "Gezeitenrune",
+    "fr": "Rune de Marée",
     "ru": "Руна прилива"
    },
    "effect": {
@@ -400,6 +486,10 @@
     "de": [
      "Relikt erhält:",
      "Erzeugt Flutwellen"
+    ],
+    "fr": [
+     "Le Vestige obtient :",
+     "Fait apparaître des Raz-de-marée"
     ],
     "ru": [
      "Реликт получает:",
@@ -414,6 +504,7 @@
    "name": {
     "en": "Rebirth Rune",
     "de": "Wiederbelebungsrune",
+    "fr": "Rune de Résurrection",
     "ru": "Руна перерождения"
    },
    "effect": {
@@ -424,6 +515,10 @@
     "de": [
      "Monster erhalten:",
      "Chance, bei Tod wiedergeboren zu werden"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Des chances de Ressusciter en mourant"
     ],
     "ru": [
      "Монстры получают:",
@@ -438,6 +533,7 @@
    "name": {
     "en": "Prismatic Rune",
     "de": "Prismatische Rune",
+    "fr": "Rune prismatique",
     "ru": "Руна радуги"
    },
    "effect": {
@@ -455,6 +551,13 @@
      "Sämtlicher Schaden kann entzünden",
      "Erhöhte Elementarwiderstände"
     ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Tous les Dégâts peuvent Électrocuter",
+     "Tous les Dégâts peuvent Frigorifier",
+     "Tous les Dégâts peuvent Embraser",
+     "Une Augmentation des Résistances élémentaires"
+    ],
     "ru": [
      "Монстры получают:",
      "Весь урон может наложить шок",
@@ -471,6 +574,7 @@
    "name": {
     "en": "Volcanic Rune",
     "de": "Vulkanische Rune",
+    "fr": "Rune volcanique",
     "ru": "Руна вулкана"
    },
    "effect": {
@@ -485,6 +589,12 @@
      "Extra Feuerschaden",
      "Sämtlicher Schaden kann entzünden",
      "Spuren aus entzündetem Boden"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Des Dégâts de Feu supplémentaires",
+     "Tous les Dégâts peuvent Embraser",
+     "Laissent des Traînées de Sol embrasé"
     ],
     "ru": [
      "Монстры получают:",
@@ -501,6 +611,7 @@
    "name": {
     "en": "Moon Rune",
     "de": "Mondrune",
+    "fr": "Rune lunaire",
     "ru": "Руна луны"
    },
    "effect": {
@@ -511,6 +622,10 @@
     "de": [
      "Relikt erhält:",
      "Erzeugt Mondstrahlen"
+    ],
+    "fr": [
+     "Le Vestige obtient :",
+     "Fait apparaître des Rayons lunaires"
     ],
     "ru": [
      "Реликт получает:",
@@ -525,6 +640,7 @@
    "name": {
     "en": "Celestial Rune",
     "de": "Himmlische Rune",
+    "fr": "Rune céleste",
     "ru": "Руна небес"
    },
    "effect": {
@@ -539,6 +655,12 @@
      "Chance einer Feuerexplosion bei Tod",
      "Chance einer Kälteexplosion bei Tod",
      "Chance einer Blitzexplosion bei Tod"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Des chances de provoquer une Explosion de Feu en mourant",
+     "Des chances de provoquer une Explosion de Froid en mourant",
+     "Des chances de provoquer une Explosion de Foudre en mourant"
     ],
     "ru": [
      "Монстры получают:",
@@ -555,6 +677,7 @@
    "name": {
     "en": "Opulent Rune",
     "de": "Prunkrune",
+    "fr": "Rune d'Opulence",
     "ru": "Руна богатства"
    },
    "effect": {
@@ -565,6 +688,10 @@
     "de": [
      "Monster erhalten:",
      "Erhöhte Monsterseltenheit"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Une Augmentation de Rareté des Monstres"
     ],
     "ru": [
      "Монстры получают:",
@@ -579,6 +706,7 @@
    "name": {
     "en": "Rage Rune",
     "de": "Rauschrune",
+    "fr": "Rune de Rage",
     "ru": "Руна ярости"
    },
    "effect": {
@@ -589,6 +717,10 @@
     "de": [
      "Monster erhalten:",
      "Erzürnen regelmäßig"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Enragent périodiquement"
     ],
     "ru": [
      "Монстры получают:",
@@ -603,6 +735,7 @@
    "name": {
     "en": "Wisdom Rune",
     "de": "Weisheitsrune",
+    "fr": "Rune de Sagesse",
     "ru": "Руна мудрости"
    },
    "effect": {
@@ -613,6 +746,10 @@
     "de": [
      "Monster erhalten:",
      "Erhöhter Erfahrungsgewinn"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Une Augmentation de l'Expérience octroyée"
     ],
     "ru": [
      "Монстры получают:",
@@ -627,6 +764,7 @@
    "name": {
     "en": "Sky Rune",
     "de": "Himmelsrune",
+    "fr": "Rune du Ciel",
     "ru": "Руна неба"
    },
    "effect": {
@@ -637,6 +775,10 @@
     "de": [
      "Relikt erhält:",
      "Erzeugt Elementartornados"
+    ],
+    "fr": [
+     "Le Vestige obtient :",
+     "Fait apparaître des Tornades élémentaires"
     ],
     "ru": [
      "Реликт получает:",
@@ -651,6 +793,7 @@
    "name": {
     "en": "Earth Rune",
     "de": "Erdrune",
+    "fr": "Rune tellurique",
     "ru": "Руна земли"
    },
    "effect": {
@@ -661,6 +804,10 @@
     "de": [
      "Relikt erhält:",
      "Erzeugt Erdstachel"
+    ],
+    "fr": [
+     "Le Vestige obtient :",
+     "Fait apparaître des Pieux telluriques"
     ],
     "ru": [
      "Реликт получает:",
@@ -675,6 +822,7 @@
    "name": {
     "en": "Life Rune",
     "de": "Lebensrune",
+    "fr": "Rune de Vie",
     "ru": "Руна жизни"
    },
    "effect": {
@@ -685,6 +833,10 @@
     "de": [
      "Monster erhalten:",
      "Geteiltes Leben"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Vie partagée"
     ],
     "ru": [
      "Монстры получают:",
@@ -699,6 +851,7 @@
    "name": {
     "en": "Bond Rune",
     "de": "Bandrune",
+    "fr": "Rune de Lien",
     "ru": "Руна связи"
    },
    "effect": {
@@ -716,6 +869,13 @@
      "Erhöhte Chance, seltene Monster zu beschwören",
      "Seltene Monster haben mehr Monster-Modifikatoren"
     ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Les Monstres Rares peuvent transférer un Mod en mourant",
+     "Le Vestige obtient :",
+     "Une Augmentation des chances de générer des Monstres Rares",
+     "Les Monstres Rares ont une Davantage de Modificateurs de Monstre"
+    ],
     "ru": [
      "Монстры получают:",
      "Редкие монстры могут передать свойство при смерти",
@@ -732,6 +892,7 @@
    "name": {
     "en": "Ward Rune",
     "de": "Schutzrune",
+    "fr": "Rune de Sauvegarde",
     "ru": "Руна барьера"
    },
    "effect": {
@@ -742,6 +903,10 @@
     "de": [
      "Monster erhalten:",
      "Durch Runenschutz geschützt"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Protégés par de la Sauvegarde runique"
     ],
     "ru": [
      "Монстры получают:",
@@ -756,6 +921,7 @@
    "name": {
     "en": "Soul Rune",
     "de": "Seelenrune",
+    "fr": "Rune d'Âme",
     "ru": "Руна души"
    },
    "effect": {
@@ -766,6 +932,10 @@
     "de": [
      "Monster erhalten:",
      "Einheit der Seelen"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Union des Âmes"
     ],
     "ru": [
      "Монстры получают:",
@@ -780,6 +950,7 @@
    "name": {
     "en": "Death Rune",
     "de": "Todesrune",
+    "fr": "Rune de Mort",
     "ru": "Руна смерти"
    },
    "effect": {
@@ -790,6 +961,10 @@
     "de": [
      "Monster erhalten:",
      "Getötete Monster können zu stärkeren Monstern verschmelzen"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Les Monstres tués peuvent fusionner et engendrer des Monstres plus forts"
     ],
     "ru": [
      "Монстры получают:",
@@ -804,6 +979,7 @@
    "name": {
     "en": "Oath Rune",
     "de": "Schwurrune",
+    "fr": "Rune de Serment",
     "ru": "Руна клятвы"
    },
    "effect": {
@@ -814,6 +990,10 @@
     "de": [
      "Monster erhalten:",
      "Kann ein Monster erzeugen, das Verbündete beschwört"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Peut faire apparaître un Monstre qui invoque des Alliés"
     ],
     "ru": [
      "Монстры получают:",
@@ -828,6 +1008,7 @@
    "name": {
     "en": "Time Rune",
     "de": "Zeitrune",
+    "fr": "Rune du Temps",
     "ru": "Руна времени"
    },
    "effect": {
@@ -838,6 +1019,10 @@
     "de": [
      "Monster erhalten:",
      "Getötete Monster können mit höherer Seltenheit wieder beschworen werden"
+    ],
+    "fr": [
+     "Les Monstres obtiennent :",
+     "Les Monstres tués peuvent revenir à la vie avec une Rareté plus élevée"
     ],
     "ru": [
      "Монстры получают:",
@@ -852,6 +1037,7 @@
    "name": {
     "en": "Power Rune",
     "de": "Machtrune",
+    "fr": "Rune de Puissance",
     "ru": "Руна силы"
    },
    "effect": {
@@ -862,6 +1048,10 @@
     "de": [
      "Runen erhalten:",
      "Ermächtigt"
+    ],
+    "fr": [
+     "Les Runes obtiennent :",
+     "Améliorées"
     ],
     "ru": [
      "Руны получают:",

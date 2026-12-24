@@ -12,7 +12,7 @@ namespace Poe2Pricer.Ui.ViewModels;
 // A mod in the lists of the Waystones and Tablets tabs: prefix or suffix, its text as the
 // game writes it (ModText, English: the name a profile keeps), the span of its number; Text is
 // the line shown in the list, in the words of the game client (Shown, German for a German
-// client: the list says what the tooltip says).
+// client, French for a French one: the list says what the tooltip says).
 public sealed record ModChoice(string Kind, string ModText, bool HasValue, int? Min, int? Max, string? Shown = null)
 {
     public string Text => (Kind == "prefix" ? "P · " : "S · ") + Line;
@@ -26,11 +26,13 @@ public sealed record ModChoice(string Kind, string ModText, bool HasValue, int? 
 
     private static readonly IReadOnlyList<ModChoice> WaystonesDe = Ordered(WaystoneMods.All.Select(m => new ModChoice(m.Kind, m.Text, m.HasValue, m.Min, m.Max, m.De)));
 
-    public static IReadOnlyList<ModChoice> ForWaystones(string language) => language == GameLanguage.German ? WaystonesDe : Waystones;
+    private static readonly IReadOnlyList<ModChoice> WaystonesFr = Ordered(WaystoneMods.All.Select(m => new ModChoice(m.Kind, m.Text, m.HasValue, m.Min, m.Max, m.Fr)));
+
+    public static IReadOnlyList<ModChoice> ForWaystones(string language) => language switch { GameLanguage.German => WaystonesDe, GameLanguage.French => WaystonesFr, _ => Waystones };
 
     // The lines a tablet of this kind can carry: the generic ones and the kind's own.
     public static IReadOnlyList<ModChoice> Tablets(TabletKind kind, string language = GameLanguage.English) =>
-        Ordered(TabletMods.For(kind).Select(m => new ModChoice(m.Kind, m.Text, m.HasValue, m.Min, m.Max, language == GameLanguage.German ? m.De : null)));
+        Ordered(TabletMods.For(kind).Select(m => new ModChoice(m.Kind, m.Text, m.HasValue, m.Min, m.Max, m.Worded(language))));
 
     private static ModChoice[] Ordered(IEnumerable<ModChoice> choices) => choices.OrderBy(c => c.Kind == "prefix" ? 0 : 1).ThenBy(c => c.Shown ?? c.ModText).ToArray();
 }

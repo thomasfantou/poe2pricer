@@ -8,9 +8,9 @@ namespace Poe2Pricer.Core.Waystones;
 // sits; prefix or suffix; the span of the number over all tiers; the stat id of the trade
 // site's filter (TradeNegated: the site knows the line with the opposite sign, "more" for
 // "less"). From data/waystones/mods.json, built by tools/waystone_mods.py from the game files.
-// De: the line as the German client writes it; Text stays the line's name everywhere else
-// (profiles, trade, search), so a profile holds in both languages.
-public sealed record WaystoneMod(string Kind, string Text, string Stat, int? Min, int? Max, string? Trade, bool TradeNegated, string? De = null)
+// De, Fr: the line as the German and the French client write it; Text stays the line's name everywhere else
+// (profiles, trade, search), so a profile holds in every language.
+public sealed record WaystoneMod(string Kind, string Text, string Stat, int? Min, int? Max, string? Trade, bool TradeNegated, string? De = null, string? Fr = null)
 {
     public bool HasValue => Text.Contains('#');
 
@@ -18,6 +18,15 @@ public sealed record WaystoneMod(string Kind, string Text, string Stat, int? Min
     public string Key { get; } = WaystoneMods.KeyOf(Text);
 
     public string KeyDe { get; } = WaystoneMods.KeyOf(De ?? Text);
+
+    public string KeyFr { get; } = WaystoneMods.KeyOf(Fr ?? Text);
+
+    // What a line is compared with: the English text and the German one, under a French window
+    // (GameConfig) the French one instead of the German.
+    public string[] KeysIn(string language) => language == GameLanguage.French ? [Key, KeyFr] : [Key, KeyDe];
+
+    // The line in the words of the client, where it has others than the English ones.
+    public string? Worded(string language) => language switch { GameLanguage.German => De, GameLanguage.French => Fr, _ => null };
 
     public override string ToString() => Text;
 }
@@ -44,7 +53,8 @@ public static partial class WaystoneMods
                     line.TryGetProperty("max", out var max) ? max.GetInt32() : null,
                     line.TryGetProperty("trade", out var trade) && trade.ValueKind == JsonValueKind.String ? trade.GetString() : null,
                     line.TryGetProperty("tradeNegated", out var negated) && negated.GetBoolean(),
-                    line.TryGetProperty("de", out var de) && de.ValueKind == JsonValueKind.String ? de.GetString() : null));
+                    line.TryGetProperty("de", out var de) && de.ValueKind == JsonValueKind.String ? de.GetString() : null,
+                    line.TryGetProperty("fr", out var fr) && fr.ValueKind == JsonValueKind.String ? fr.GetString() : null));
         }
         return mods.ToArray();
     }
@@ -54,9 +64,9 @@ public static partial class WaystoneMods
     // that the number, signs, per cent and the OCR's punctuation drop out.
     // Accents go too, "ß" is "ss": the English OCR reads a German line with "É", "Å" or "Ü"
     // where the game wrote "e", "ä" or "ü" (21.10.2026, "MONSTERSELTENHÉIT", "PRÅFIX"), and the
-    // German texts are compared in the same plain letters.
+    // German texts are compared in the same plain letters; the French ones too, "œ" as "oe".
     public static string KeyOf(string line) =>
-        new(Plain(line).Replace("ß", "ss").Replace("ẞ", "SS").Normalize(System.Text.NormalizationForm.FormD).ToLowerInvariant()
+        new(Plain(line).Replace("ß", "ss").Replace("ẞ", "SS").Replace("œ", "oe").Replace("Œ", "OE").Normalize(System.Text.NormalizationForm.FormD).ToLowerInvariant()
             .Where(char.IsLetter).ToArray());
 
     private static string Plain(string line) => TierSuffix().Replace(RollSpan().Replace(line, ""), "");
@@ -84,7 +94,7 @@ public static partial class WaystoneMods
     // a letter here and there, which the letters-only key absorbs for the most part). Among
     // the four "Monsters deal #% of Damage as Extra <element>" lines the nearest wins; a
     // garble would have to hit the element's letters alone to cross over.
-    public static (WaystoneMod Mod, int Distance)? Match(string line) => Nearest(KeyOf(line), All, m => [m.Key, m.KeyDe]);
+    public static (WaystoneMod Mod, int Distance)? Match(string line, string language = GameLanguage.English) => Nearest(KeyOf(line), All, m => m.KeysIn(language));
 
     // The item whose text a line's key stands for. First the whole line, within Tolerance of
     // the letters. Failing that, a part of a line: the OCR now and then loses the first words
@@ -99,7 +109,7 @@ public static partial class WaystoneMods
         int bestDistance = int.MaxValue, bestLength = 0, runnerUp = int.MaxValue;
         foreach (var item in items)
         {
-            // The item's nearest wording (English or German).
+            // The item's nearest wording (English or that of the client).
             int distance = int.MaxValue, length = 0;
             foreach (string itemKey in keysOf(item))
             {

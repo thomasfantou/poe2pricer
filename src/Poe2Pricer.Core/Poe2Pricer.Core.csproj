@@ -18,6 +18,7 @@
     <!-- Built into the assembly: no loose file beside the program, nothing fetched at run time. -->
     <EmbeddedResource Include="../../data/fonts/Caveat-Bold.ttf" LogicalName="Caveat-Bold.ttf" />
     <EmbeddedResource Include="../../data/names/de.json" LogicalName="Names.de.json" />
+    <EmbeddedResource Include="../../data/names/fr.json" LogicalName="Names.fr.json" />
     <EmbeddedResource Include="../../data/waystones/mods.json" LogicalName="Waystones.mods.json" />
     <EmbeddedResource Include="../../data/tablets/mods.json" LogicalName="Tablets.mods.json" />
     <EmbeddedResource Include="../../data/tiers/defaults.json" LogicalName="Tiers.defaults.json" />

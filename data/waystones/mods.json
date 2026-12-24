@@ -10,6 +10,7 @@
     {
      "text": "#% increased Monster Damage",
      "de": "#% erhöhter Monsterschaden",
+     "fr": "#% d'Augmentation des Dégâts des Monstres",
      "stat": "map_monsters_damage_+%",
      "min": 5,
      "max": 24,
@@ -44,6 +45,7 @@
     {
      "text": "#% more Monster Life",
      "de": "#% mehr Monsterleben",
+     "fr": "#% Davantage de Vie des Monstres",
      "stat": "map_monsters_life_+%",
      "min": 10,
      "max": 30,
@@ -78,6 +80,7 @@
     {
      "text": "Monster Damage Penetrates #% Elemental Resistances",
      "de": "Monsterschaden durchdringt #% Elementarwiderstände",
+     "fr": "Les Monstres ont #% de Pénétration des Résistances élémentaires",
      "stat": "map_monsters_penetrate_elemental_resistances_%",
      "min": 6,
      "max": 16,
@@ -112,6 +115,7 @@
     {
      "text": "Monsters Break Armour equal to #% of Physical Damage dealt",
      "de": "Monster zerbrechen Rüstung in Höhe von #% des verursachten physischen Schadens",
+     "fr": "Les Monstres Brisent l'Armure à hauteur de #% des Dégâts Physiques infligés",
      "stat": "map_monsters_armour_break_physical_damage_%_dealt_as_armour_break",
      "min": 15,
      "max": 45,
@@ -146,6 +150,7 @@
     {
      "text": "Monsters deal #% of Damage as Extra Chaos",
      "de": "Monster verursachen #% des Schadens als extra Chaosschaden",
+     "fr": "Les Monstres Rajoutent #% de leurs Dégâts sous forme de Dégâts de Chaos",
      "stat": "map_monsters_%_all_damage_to_gain_as_chaos",
      "min": 5,
      "max": 24,
@@ -180,6 +185,7 @@
     {
      "text": "Monsters deal #% of Damage as Extra Cold",
      "de": "Monster verursachen #% des Schadens als extra Kälteschaden",
+     "fr": "Les Monstres Rajoutent #% de leurs Dégâts sous forme de Dégâts de Froid",
      "stat": "map_monsters_%_all_damage_to_gain_as_cold",
      "min": 5,
      "max": 24,
@@ -214,6 +220,7 @@
     {
      "text": "Monsters deal #% of Damage as Extra Fire",
      "de": "Monster verursachen #% des Schadens als extra Feuerschaden",
+     "fr": "Les Monstres Rajoutent #% de leurs Dégâts sous forme de Dégâts de Feu",
      "stat": "map_monsters_%_all_damage_to_gain_as_fire",
      "min": 5,
      "max": 24,
@@ -248,6 +255,7 @@
     {
      "text": "Monsters deal #% of Damage as Extra Lightning",
      "de": "Monster verursachen #% des Schadens als extra Blitzschaden",
+     "fr": "Les Monstres Rajoutent #% de leurs Dégâts sous forme de Dégâts de Foudre",
      "stat": "map_monsters_%_all_damage_to_gain_as_lightning",
      "min": 5,
      "max": 24,
@@ -282,6 +290,7 @@
     {
      "text": "Monsters have #% chance to inflict Bleeding on Hit",
      "de": "Monster haben #% Chance, bei Treffer Bluten zu verursachen",
+     "fr": "Les Monstres ont #% de chances d'infliger le Saignement au Toucher",
      "stat": "map_monsters_chance_to_inflict_bleeding_%",
      "min": 5,
      "max": 25,
@@ -316,6 +325,7 @@
     {
      "text": "Monsters have #% chance to Poison on Hit",
      "de": "Monster haben #% Chance, bei Treffer zu vergiften",
+     "fr": "Les Monstres ont #% de chances d'Empoisonner au Toucher",
      "stat": "map_monsters_chance_to_poison_on_hit_%",
      "min": 13,
      "max": 40,
@@ -350,6 +360,7 @@
     {
      "text": "Monsters have #% increased Accuracy Rating",
      "de": "Monster haben #% erhöhte Treffgenauigkeit",
+     "fr": "Les Monstres ont #% d'Augmentation du Score de Précision",
      "stat": "map_monsters_accuracy_rating_+%",
      "min": 10,
      "max": 50,
@@ -384,6 +395,7 @@
     {
      "text": "Monsters have #% increased Attack, Cast and Movement Speed",
      "de": "Monster haben #% erhöhte Angriffs-, Zauber- und Bewegungsgeschwindigkeit",
+     "fr": "Les Monstres ont #% d'Augmentation de la Vitesse dAttaque, d'incantation et de déplacement",
      "stat": "map_monster_attack_cast_and_movement_speed_+%",
      "min": 10,
      "max": 15,
@@ -410,6 +422,7 @@
     {
      "text": "Monsters have #% increased Critical Hit Chance",
      "de": "Monster haben #% erhöhte kritische Trefferchance",
+     "fr": "Les Monstres ont #% d'Augmentation des Chances de Touche critique",
      "stat": "map_monsters_critical_strike_chance_+%",
      "min": 80,
      "max": 300,
@@ -436,6 +449,7 @@
     {
      "text": "Monsters have +#% Critical Damage Bonus",
      "de": "Monster haben +#% zu Bonus für kritische Treffer",
+     "fr": "+#% au Bonus de Dégâts critiques des Monstres",
      "stat": "map_monsters_critical_strike_multiplier_+",
      "min": 11,
      "max": 30,
@@ -470,6 +484,7 @@
     {
      "text": "Monsters have #% increased Stun Buildup",
      "de": "Monster haben #% erhöhten Betäubungsaufbau",
+     "fr": "Les Monstres ont #% d'Augmentation d'Accumulation d'Étourdissement",
      "stat": "map_monsters_hit_damage_stun_multiplier_+%",
      "min": 50,
      "max": 110,
@@ -504,6 +519,7 @@
     {
      "text": "#% less effect of Curses on Monsters",
      "de": "#% weniger Wirkung von Flüchen auf Monster",
+     "fr": "Les Malédictions ont #% de Perte d'Effet sur les Monstres",
      "stat": "map_monsters_curse_effect_on_self_+%_final",
      "min": 20,
      "max": 50,
@@ -538,6 +554,7 @@
     {
      "text": "+#% Monster Elemental Resistances",
      "de": "+#% zu Monster-Elementarwiderständen",
+     "fr": "+#% à la Résistance élémentaire des Monstres",
      "stat": "map_monsters_additional_elemental_resistance",
      "min": 20,
      "max": 40,
@@ -572,6 +589,7 @@
     {
      "text": "-#% maximum Player Resistances",
      "de": "-#% maximale Spielerwiderstände",
+     "fr": "-#% aux Résistances maximales des joueurs",
      "stat": "map_additional_player_maximum_resistances_%",
      "min": 3,
      "max": 10,
@@ -606,6 +624,7 @@
     {
      "text": "Area has patches of Chilled Ground",
      "de": "Gebiet hat stellenweise unterkühlenden Boden",
+     "fr": "La Zone contient des surfaces de Sol frigorifiant",
      "stat": "map_ground_ice_base_magnitude",
      "trade": "explicit.stat_349586058"
     }
@@ -620,6 +639,7 @@
     {
      "text": "Area has patches of Ignited Ground",
      "de": "Gebiet hat stellenweise entzündeten Boden",
+     "fr": "La Zone a des surfaces de Sol embrasé",
      "stat": "map_base_ground_fire_damage_to_deal_per_10_seconds",
      "trade": "explicit.stat_133340941"
     }
@@ -634,6 +654,7 @@
     {
      "text": "Area has patches of Shocked Ground",
      "de": "Gebiet hat stellenweise schockenden Boden",
+     "fr": "La Zone contient des surfaces Sol électrocutant",
      "stat": "map_ground_lightning",
      "trade": "explicit.stat_3477720557"
     }
@@ -648,6 +669,7 @@
     {
      "text": "Monster have #% increased Elemental Ailment Application",
      "de": "Monster haben #% erhöhte Anwendung von elementaren Beeinträchtigungen",
+     "fr": "Les Monstres ont #% d'Augmentation d'Application des Altérations Élémentaires",
      "stat": "map_monsters_elemental_ailment_chance_+%",
      "min": 60,
      "max": 130,
@@ -682,6 +704,7 @@
     {
      "text": "Monsters are Armoured",
      "de": "Monster haben Rüstung",
+     "fr": "Les Monstres ont de l'Armure",
      "stat": "map_monsters_additional_strength_ratio_%_for_armour",
      "trade": "explicit.stat_2539290279"
     }
@@ -696,6 +719,7 @@
     {
      "text": "Monsters are Evasive",
      "de": "Monster sind ausweichend",
+     "fr": "Les Monstres sont Évasifs",
      "stat": "map_monsters_additional_dexterity_ratio_%_for_evasion",
      "trade": "explicit.stat_2570249991"
     }
@@ -710,6 +734,7 @@
     {
      "text": "Monsters gain #% of maximum Life as Extra maximum Energy Shield",
      "de": "Monster erhalten #% des maximalen Lebens als extra maximalen Energieschild",
+     "fr": "Les Monstres Rajoutent #% de leur Vie Maximale sous forme de Bouclier d'énergie",
      "stat": "map_monsters_maximum_life_%_to_add_to_maximum_energy_shield",
      "min": 12,
      "max": 25,
@@ -732,6 +757,7 @@
     {
      "text": "Monsters have #% increased Stun Threshold",
      "de": "Monster haben #% erhöhte Betäubungsschwelle",
+     "fr": "Les Monstres ont #% d'Augmentation de Seuil d'Étourdissement",
      "stat": "map_monsters_stun_threshold_+%",
      "min": 30,
      "max": 79,
@@ -758,6 +784,7 @@
     {
      "text": "Monsters have #% increased Ailment Threshold",
      "de": "Monster haben #% erhöhte Schwelle für Beeinträchtigungen",
+     "fr": "Les Monstres ont #% d'Augmentation de Seuil d'Altération",
      "stat": "map_monsters_ailment_threshold_+%",
      "min": 30,
      "max": 79,
@@ -792,6 +819,7 @@
     {
      "text": "Monsters take #% reduced Extra Damage from Critical Hits",
      "de": "Monster erleiden #% verringerten extra Schaden von kritischen Treffern",
+     "fr": "Les monstres ont #% de Réduction des Dégâts supplémentaires découlant de Touches critiques qu'ils subissent",
      "stat": "map_monsters_base_self_critical_strike_multiplier_-%",
      "min": 15,
      "max": 30,
@@ -826,6 +854,7 @@
     {
      "text": "Players are periodically Cursed with Elemental Weakness",
      "de": "Spieler werden periodisch verflucht mit Elementarempfindlichkeit",
+     "fr": "Les Joueurs sont périodiquement Maudits par Sensibilité aux éléments",
      "stat": "map_elemental_weakness_curse_zones",
      "trade": "explicit.stat_554690751"
     }
@@ -840,6 +869,7 @@
     {
      "text": "Players are periodically Cursed with Enfeeble",
      "de": "Spieler werden periodisch verflucht mit Schwächen",
+     "fr": "Les Joueurs sont périodiquement Maudits avec Affaiblissement",
      "stat": "map_enfeeble_curse_zones",
      "trade": "explicit.stat_2029171424"
     }
@@ -854,6 +884,7 @@
     {
      "text": "Players are periodically Cursed with Temporal Chains",
      "de": "Spieler werden periodisch verflucht mit Fesseln der Zeit",
+     "fr": "Les Joueurs sont périodiquement Maudits avec Chaînes temporelles",
      "stat": "map_temporal_chains_curse_zones",
      "trade": "explicit.stat_1629357380"
     }
@@ -868,6 +899,7 @@
     {
      "text": "Players gain #% reduced Flask Charges",
      "de": "Spieler erhalten #% verringerte Fläschchenfüllungen",
+     "fr": "Les joueurs ont #% de Réduction des charges de Flacon gagnées",
      "stat": "map_player_charges_gained_+%",
      "min": 20,
      "max": 35,
@@ -902,6 +934,7 @@
     {
      "text": "Players have #% less Cooldown Recovery Rate",
      "de": "Spieler haben #% weniger Abklingzeit-Rate",
+     "fr": "Les Joueurs ont #% de Perte de Vitesse de recharge",
      "stat": "map_player_cooldown_speed_+%_final",
      "min": 15,
      "max": 30,
@@ -937,6 +970,7 @@
     {
      "text": "Players have #% less Recovery Rate of Life and Energy Shield",
      "de": "Spieler haben #% weniger Lebens-, Mana- und Energieschild-Wiederherstellungsrate",
+     "fr": "Les joueurs ont #% de Perte de Récupération de Vie et de Bouclier d'énergie",
      "stat": "map_player_life_and_es_recovery_speed_+%_final",
      "min": 20,
      "max": 40,

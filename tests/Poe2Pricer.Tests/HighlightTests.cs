@@ -40,7 +40,7 @@ public sealed class HighlightTests : IDisposable
         new(null, Written.Tablet("Abyss Tablet", mods)) { Places = Places(mods.Select((m, i) => Line(m, 400 + 30 * i)).ToArray()) };
 
     private static TooltipGameWindow.Reading Waystone(params string[] lines) =>
-        new(Written.Waystone(lines), null) { Places = TooltipGameWindow.PlacesOf([lines.Select((l, i) => Line(l, 400 + 30 * i)).ToArray()], Tooltip, WaystoneTooltip.LineOf) };
+        new(Written.Waystone(lines), null) { Places = TooltipGameWindow.PlacesOf([lines.Select((l, i) => Line(l, 400 + 30 * i)).ToArray()], Tooltip, line => WaystoneTooltip.LineOf(line)) };
 
     private static Settings Tiers(params string[] tiers) =>
         new() { Tablets = new() { Tiers = [new("Abyss Tablet", Written.Tiers(tiers, _ => true))] } };
