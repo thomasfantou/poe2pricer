@@ -54,7 +54,8 @@ POECDN = "https://web.poecdn.com"
 AGENT = "poe2pricer catalog_update (+https://github.com/saxe78/poe2pricer)"
 # Wie NinjaClient.ExchangeTypes und UniqueTypes.
 EXCHANGE = ["Ritual", "Currency", "Fragments", "Essences", "SoulCores", "Idols", "Runes", "Delirium",
-            "Verisium", "Expedition", "Abyss", "Breach", "UncutGems", "LineageSupportGems"]
+            "Verisium", "Expedition", "Abyss", "Breach", "UncutGems", "LineageSupportGems",
+            "Forgemarks"]
 UNIQUES = ["UniqueArmours", "UniqueWeapons", "UniqueAccessories", "UniqueJewels", "UniqueFlasks",
            "UniqueCharms", "UniqueSanctumRelics", "UniqueTablets", "PrecursorTablets"]
 PAUSE = 1.1   # Sekunden zwischen zwei Anfragen an poe.ninja (NinjaClient: eine je Sekunde)

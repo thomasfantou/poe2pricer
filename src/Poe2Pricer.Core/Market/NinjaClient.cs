@@ -32,6 +32,9 @@ public sealed class NinjaClient : IDisposable
         // rewards.
         "UncutGems",
         "LineageSupportGems",
+        // The things of the Sanguar sieges (1.0): iron, hide, gold, bloodvials. No stash tab of
+        // their own; they lie in free slots.
+        "Forgemarks",
     ];
 
     public static readonly string[] UniqueTypes =
