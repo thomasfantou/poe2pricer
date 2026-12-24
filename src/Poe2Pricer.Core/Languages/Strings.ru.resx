@@ -902,7 +902,7 @@
     <value>Выйти</value>
   </data>
   <data name="GameLanguageNotRead" xml:space="preserve">
-    <value>Язык игры «{0}» не распознаётся: для цен нужен английский или немецкий клиент игры.</value>
+    <value>Язык игры «{0}» не распознаётся: для цен нужен английский, немецкий или французский клиент игры.</value>
   </data>
   <data name="SwitchRumours" xml:space="preserve">
     <value>Экспедиция (слухи)</value>

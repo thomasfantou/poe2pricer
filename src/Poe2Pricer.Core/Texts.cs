@@ -20,7 +20,7 @@ public static class Texts
     public static string DecimalSeparator => culture.NumberFormat.NumberDecimalSeparator;
 
     // The languages there is a file for; the first is the main language.
-    public static IReadOnlyList<string> Languages { get; } = [Default, "de", "ru"];
+    public static IReadOnlyList<string> Languages { get; } = [Default, "de", "fr", "ru"];
 
     // The window shows its texts anew; a status line already written stays as it is.
     public static event Action? Changed;
@@ -61,10 +61,13 @@ public static class Texts
     public static string CountIn(string language, string key, int count, params object?[] args) =>
         In(language, key + CountForm(Culture(language), count), [count, .. args]);
 
+    // French: 0 and 1 objet, from 2 on objets.
     // Russian: 1/21 предмет, 2–4/22–24 предмета, 0/5–20 предметов.
     // Keep _other for the many form so the existing English/German keys stay unchanged.
     private static string CountForm(CultureInfo language, int count)
     {
+        if (language.TwoLetterISOLanguageName == "fr")
+            return count is >= -1 and <= 1 ? "_one" : "_other";
         if (language.TwoLetterISOLanguageName != "ru")
             return count == 1 ? "_one" : "_other";
         long n = Math.Abs((long)count);

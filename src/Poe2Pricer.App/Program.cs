@@ -629,8 +629,8 @@ public static class Program
         // Without the game's settings file the popup size is taken for the standard; with
         // another size set in the game, tooltips and the rumour panel would not be recognised.
         // Looked at again with every save and with the prices drawn, like the text size below.
-        // Along with it the client's language: one the program does not read (English and
-        // German it does) means nothing is recognised, neither the tooltips nor the stash search
+        // Along with it the client's language: one the program does not read (English,
+        // German and French it does) means nothing is recognised, neither the tooltips nor the stash search
         // text match the game's words, and a window in Russian must not suggest otherwise. A red
         // line in the window as long as it lasts (no "✕": it is a fault, not a hint), once in
         // the log and the tray when the value changes — the game writes its file when the
@@ -657,6 +657,8 @@ public static class Program
         }
         CheckGameConfig();
         model.Settings.Saved += _ => CheckGameConfig();
+        // French in the window is French in the game (GameConfig): at once, not with the next prices.
+        Texts.Changed += CheckGameConfig;
         model.Settings.Saved += s => savedSettings = s;
         engine.Draw += _ => app.Dispatcher.BeginInvoke(CheckGameConfig);
         if (gameConfig.Found)

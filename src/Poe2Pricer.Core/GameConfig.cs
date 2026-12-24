@@ -95,6 +95,10 @@ public sealed class GameConfig
         }
     }
 
+    // With the program window in French the game is read in French, whatever the file says: with
+    // GeForce NOW the file on this PC is not the one of the game that is streamed.
+    private static string Chosen(string inFile) => Texts.Language == GameLanguage.French ? GameLanguage.French : inFile;
+
     // The language the client runs in ("language" below [LANGUAGE]); what the program cannot
     // read the game in, and a missing file or entry, counts as English.
     public string Language
@@ -104,7 +108,7 @@ public sealed class GameConfig
             lock (gate)
             {
                 Look();
-                return language;
+                return Chosen(language);
             }
         }
     }
@@ -119,7 +123,7 @@ public sealed class GameConfig
             lock (gate)
             {
                 Look();
-                return clientLanguage;
+                return Chosen(clientLanguage);
             }
         }
     }
@@ -133,12 +137,12 @@ public sealed class GameConfig
             lock (gate)
             {
                 Look();
-                return (stamp is not null, clientLanguage);
+                return (stamp is not null, Chosen(clientLanguage));
             }
         }
     }
 
-    // The program reads the game in this language (GameLanguage: English and German). In any
+    // The program reads the game in this language (GameLanguage: English, German, French). In any
     // other, nothing is recognised: the tooltips are not read and the stash search text is in
     // the wrong words — said in the window, not swallowed (23.10.2026, a Russian client).
     public bool LanguageSupported => GameLanguage.Known(ClientLanguage) == ClientLanguage;

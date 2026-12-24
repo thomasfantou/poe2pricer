@@ -54,6 +54,11 @@
                 <Rectangle Canvas.Top="4" Width="24" Height="4" Fill="#DD0000"/>
                 <Rectangle Canvas.Top="8" Width="24" Height="4" Fill="#FFCE00"/>
               </Canvas>
+              <Canvas x:Name="fr" Width="24" Height="12" ClipToBounds="True" Visibility="Collapsed">
+                <Rectangle Width="8" Height="12" Fill="#000091"/>
+                <Rectangle Canvas.Left="8" Width="8" Height="12" Fill="White"/>
+                <Rectangle Canvas.Left="16" Width="8" Height="12" Fill="#E1000F"/>
+              </Canvas>
               <Canvas x:Name="ru" Width="24" Height="12" ClipToBounds="True" Visibility="Collapsed">
                 <Rectangle Width="24" Height="4" Fill="White"/>
                 <Rectangle Canvas.Top="4" Width="24" Height="4" Fill="#0039A6"/>
@@ -69,6 +74,9 @@
           </DataTrigger>
           <DataTrigger Binding="{Binding Code}" Value="de">
             <Setter TargetName="de" Property="Visibility" Value="Visible"/>
+          </DataTrigger>
+          <DataTrigger Binding="{Binding Code}" Value="fr">
+            <Setter TargetName="fr" Property="Visibility" Value="Visible"/>
           </DataTrigger>
           <DataTrigger Binding="{Binding Code}" Value="ru">
             <Setter TargetName="ru" Property="Visibility" Value="Visible"/>

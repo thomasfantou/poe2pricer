@@ -1,0 +1,1021 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- French, translated from the English wording of Strings.resx, with the same names. Game
+     terms as the French client has them: Réserve (Stash), Faveurs (Favours), Pierre de
+     téléportation (Waystone), Tablette (Tablet), Palier (Tier), Rumeurs de l'île (Island
+     Rumours), Orbe exalté, Orbe divin. "War Spoils" keeps its English name: the French one is
+     not known. Counted texts: _one for 0 and 1, _other from 2 on (Texts.CountForm). A space
+     before : ; ! ? % and inside « » is a no-break space. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Subtitle" xml:space="preserve">
+    <value>Prix du marché de poe.ninja · Faveurs · Vestiges · Rumeurs de l'île · Réserve · Pierres de téléportation · Tablettes</value>
+  </data>
+  <data name="TipClose" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="TipMinimize" xml:space="preserve">
+    <value>Réduire</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Quitter</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Aide</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="TabSettings" xml:space="preserve">
+    <value>Réglages</value>
+  </data>
+  <data name="TabRumours" xml:space="preserve">
+    <value>Rumeurs</value>
+  </data>
+  <data name="League" xml:space="preserve">
+    <value>Ligue</value>
+  </data>
+  <data name="GroupDisplay" xml:space="preserve">
+    <value>PRIX ET AFFICHAGE</value>
+  </data>
+  <data name="GroupHotkeys" xml:space="preserve">
+    <value>RACCOURCIS</value>
+  </data>
+  <data name="GroupAutoScan" xml:space="preserve">
+    <value>SCAN AUTOMATIQUE</value>
+  </data>
+  <data name="GroupStartup" xml:space="preserve">
+    <value>DÉMARRAGE</value>
+  </data>
+  <data name="LeagueAuto" xml:space="preserve">
+    <value>Auto ({0})</value>
+  </data>
+  <data name="LeagueAutoCurrent" xml:space="preserve">
+    <value>Auto (ligue actuelle)</value>
+  </data>
+  <data name="RefreshPrices" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="HidePricesBelow" xml:space="preserve">
+    <value>Masquer les prix sous</value>
+  </data>
+  <data name="PricesIn" xml:space="preserve">
+    <value>Prix en</value>
+  </data>
+  <data name="TipPriceUnit" xml:space="preserve">
+    <value>L'unité dans laquelle les prix sont écrits : Orbes exaltés ou Orbes du chaos. À partir d'un Orbe divin, ils sont toujours en Orbes divins. Le seuil de prix ci-dessus a sa propre unité.</value>
+  </data>
+  <data name="TipVersion" xml:space="preserve">
+    <value>Ce qui a changé dans cette version : le journal des modifications sur github.com (s'ouvre dans votre navigateur).</value>
+  </data>
+  <data name="ExtendedDiagnostics" xml:space="preserve">
+    <value>Diagnostic étendu</value>
+  </data>
+  <data name="TipExtendedDiagnostics" xml:space="preserve">
+    <value>Pour les rapports de bug : le programme garde aussi des images des moments où il a décidé seul, quelques-unes de chaque sorte, dans le dossier de diagnostic. Désactivé : seule la touche de diagnostic y écrit. Dans les deux cas, rien n'est envoyé.</value>
+  </data>
+  <data name="ToggleOverlay" xml:space="preserve">
+    <value>Afficher ou masquer</value>
+  </data>
+  <data name="SaveDiagnostics" xml:space="preserve">
+    <value>Diagnostic</value>
+  </data>
+  <data name="SwitchRitual" xml:space="preserve">
+    <value>Rituel (Faveurs)</value>
+  </data>
+  <data name="SwitchInventory" xml:space="preserve">
+    <value>Inventaire</value>
+  </data>
+  <data name="InventoryStatus" xml:space="preserve">
+    <value>Inventaire · {0} · {1} · {2}</value>
+  </data>
+  <data name="SwitchSpoils" xml:space="preserve">
+    <value>War Spoils</value>
+  </data>
+  <data name="SpoilsStatus" xml:space="preserve">
+    <value>War Spoils · {0} · {1} · {2}</value>
+  </data>
+  <data name="SwitchStash" xml:space="preserve">
+    <value>Réserve</value>
+  </data>
+  <data name="ScanIntervalIdle" xml:space="preserve">
+    <value>Intervalle (au repos)</value>
+  </data>
+  <data name="ScanIntervalOpen" xml:space="preserve">
+    <value>Intervalle (fenêtre ouverte)</value>
+  </data>
+  <data name="Seconds" xml:space="preserve">
+    <value>s</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Démarrer avec Windows</value>
+  </data>
+  <data name="CloseHint" xml:space="preserve">
+    <value>Fermer la fenêtre la réduit dans la zone de notification. « Quitter » arrête le programme.</value>
+  </data>
+  <data name="TipFloor" xml:space="preserve">
+    <value>Vaut pour les Faveurs, les récompenses des Vestiges (valeur de la ligne entière) et les onglets de Réserve (prix par objet). Sous le seuil, les Faveurs et les objets de la Réserve portent un « &lt; » gris ; les Vestiges n'affichent rien. Sans effet sur le meilleur prix, marqué en vert.</value>
+  </data>
+  <data name="TipHotkey" xml:space="preserve">
+    <value>Cliquez sur le champ, puis appuyez sur une touche ou une combinaison de touches. Active seulement quand PoE 2 est au premier plan.</value>
+  </data>
+  <data name="TipAutoScan" xml:space="preserve">
+    <value>Affiche les prix d'eux-mêmes dans les fenêtres cochées tant qu'elles sont ouvertes. Le raccourci les affiche toujours dans toutes ; si aucune n'est cochée, les prix n'apparaissent qu'avec le raccourci.</value>
+  </data>
+  <data name="TipIntervals" xml:space="preserve">
+    <value>Si le jeu saccade, augmentez les deux intervalles. Le premier vaut quand aucune fenêtre n'est affichée, le second quand il y en a une (les prix disparaissent alors d'autant plus tard). Minimum : {0} s et {1} s ; maximum du second : {2} s. Les valeurs hors limites sont corrigées à l'enregistrement.</value>
+  </data>
+  <data name="TipStartWithWindows" xml:space="preserve">
+    <value>Ajoute poe2pricer au démarrage de Windows pour ce compte ; il démarre alors dans la zone de notification, sans fenêtre. Pris en compte à l'enregistrement.</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Rechercher les mises à jour</value>
+  </data>
+  <data name="TipCheckForUpdates" xml:space="preserve">
+    <value>Demande une fois à chaque démarrage à github.com si la page Releases propose une version plus récente ; rien d'autre n'est envoyé, et rien n'est téléchargé ni installé sans votre clic. Une nouvelle version est signalée dans la ligne d'état et par une notification.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>La version {0} est disponible. Cliquez ici pour la page de téléchargement.</value>
+  </data>
+  <data name="UpdateAvailableTray" xml:space="preserve">
+    <value>poe2pricer {0} est disponible. Cliquez pour ouvrir la page de téléchargement.</value>
+  </data>
+  <data name="UpdateOffered" xml:space="preserve">
+    <value>La version {0} est disponible. Cliquez ici pour la télécharger et l'installer ; poe2pricer redémarre, le jeu n'est pas touché.</value>
+  </data>
+  <data name="UpdateOfferedTray" xml:space="preserve">
+    <value>poe2pricer {0} est disponible. Cliquez pour le télécharger et l'installer.</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Téléchargement de la version {0} … {1} %</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>La version {0} n'a pas pu être téléchargée : {1}. Elle sera de nouveau proposée au prochain démarrage.</value>
+  </data>
+  <data name="GroupIslandRumours" xml:space="preserve">
+    <value>RUMEURS DE L'ÎLE</value>
+  </data>
+  <data name="ColumnRumour" xml:space="preserve">
+    <value>Rumeur</value>
+  </data>
+  <data name="ColumnIsland" xml:space="preserve">
+    <value>Île</value>
+  </data>
+  <data name="ColumnMods" xml:space="preserve">
+    <value>Mods</value>
+  </data>
+  <data name="ColumnTier" xml:space="preserve">
+    <value>Palier</value>
+  </data>
+  <data name="ColumnCustom" xml:space="preserve">
+    <value>Perso</value>
+  </data>
+  <data name="ColumnNote" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="AddCustomRow" xml:space="preserve">
+    <value>+ Ajouter une ligne</value>
+  </data>
+  <data name="TipDeleteRow" xml:space="preserve">
+    <value>Supprimer la ligne (pris en compte à l'enregistrement)</value>
+  </data>
+  <data name="CustomTierHint" xml:space="preserve">
+    <value>Vos paliers remplacent ceux de la communauté et portent un * dans le jeu. Pris en compte à l'enregistrement.</value>
+  </data>
+  <data name="GroupCommunityData" xml:space="preserve">
+    <value>DONNÉES DE LA COMMUNAUTÉ</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Source : {0} · {1} · {2}</value>
+  </data>
+  <data name="SourceGnejs" xml:space="preserve">
+    <value>Gnejs PoE Tools (paliers et notes : Jestra1220)</value>
+  </data>
+  <data name="SourceSheet" xml:space="preserve">
+    <value>Expedition Cheatsheet (Google Sheets)</value>
+  </data>
+  <data name="SourceNone" xml:space="preserve">
+    <value>aucune pour l'instant</value>
+  </data>
+  <data name="SourceUpdated" xml:space="preserve">
+    <value>Mis à jour le {0:yyyy-MM-dd HH:mm}</value>
+  </data>
+  <data name="SourceNotLoaded" xml:space="preserve">
+    <value>pas encore chargé</value>
+  </data>
+  <data name="Entries_one" xml:space="preserve">
+    <value>{0:N0} entrée</value>
+  </data>
+  <data name="Entries_other" xml:space="preserve">
+    <value>{0:N0} entrées</value>
+  </data>
+  <data name="CreditsBy" xml:space="preserve">
+    <value>Paliers et notes par </value>
+  </data>
+  <data name="CreditsSheet" xml:space="preserve">
+    <value>Jestra1220 (Expedition Cheatsheet)</value>
+  </data>
+  <data name="CreditsCompiled" xml:space="preserve">
+    <value>, réunis par </value>
+  </data>
+  <data name="CreditsTools" xml:space="preserve">
+    <value>Gnejs PoE Tools</value>
+  </data>
+  <data name="CreditsThanks" xml:space="preserve">
+    <value>. Merci !</value>
+  </data>
+  <data name="HotkeysSwapped" xml:space="preserve">
+    <value>Raccourcis échangés</value>
+  </data>
+  <data name="InvalidHotkeysIdentical" xml:space="preserve">
+    <value>Saisie non valide : les deux raccourcis sont identiques</value>
+  </data>
+  <data name="InvalidUnknownKey" xml:space="preserve">
+    <value>Saisie non valide : touche « {0} » inconnue</value>
+  </data>
+  <data name="InvalidNotANumber" xml:space="preserve">
+    <value>Saisie non valide : le champ signalé n'est pas un nombre</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Enregistré</value>
+  </data>
+  <data name="SavedAdjusted" xml:space="preserve">
+    <value>Enregistré · les intervalles hors limites ont été corrigés</value>
+  </data>
+  <data name="SettingsNotSaved" xml:space="preserve">
+    <value>Impossible d'enregistrer les réglages ({0})</value>
+  </data>
+  <data name="CustomTiersNotSaved" xml:space="preserve">
+    <value>Réglages enregistrés, mais pas vos paliers de rumeurs ({0})</value>
+  </data>
+  <data name="CustomTiersNotSavedKept" xml:space="preserve">
+    <value>Réglages enregistrés. Vos paliers de rumeurs ne le sont pas, car le fichier n'a pas pu être lu au démarrage : {0}</value>
+  </data>
+  <data name="StartupNotChanged" xml:space="preserve">
+    <value>Impossible de modifier le démarrage avec Windows : {0}</value>
+  </data>
+  <data name="GameNotFound" xml:space="preserve">
+    <value>Path of Exile 2 introuvable</value>
+  </data>
+  <data name="NoWindowDetected" xml:space="preserve">
+    <value>Aucune fenêtre de Faveurs, de Vestiges ou de Rumeurs ni onglet de Réserve reconnu</value>
+  </data>
+  <data name="DiagnosticsNeedForeground" xml:space="preserve">
+    <value>Le diagnostic demande que Path of Exile 2 soit au premier plan</value>
+  </data>
+  <data name="DiagnosticsNoPictureScreen" xml:space="preserve">
+    <value>Image non enregistrée : lue à l'écran, elle pourrait montrer d'autres fenêtres</value>
+  </data>
+  <data name="DiagnosticsSaved" xml:space="preserve">
+    <value>Diagnostic enregistré : {0}</value>
+  </data>
+  <data name="DiagnosticsSavedTray" xml:space="preserve">
+    <value>Diagnostic enregistré</value>
+  </data>
+  <data name="LoadingPrices" xml:space="preserve">
+    <value>Chargement des prix…</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Prêt · {0} · {1}</value>
+  </data>
+  <data name="ItemImagesLoading" xml:space="preserve">
+    <value>Chargement des images d'objets ({0:N0} sur {1:N0})…</value>
+  </data>
+  <data name="ItemImagesLoaded" xml:space="preserve">
+    <value>Images d'objets chargées</value>
+  </data>
+  <data name="LoadingCommunityData" xml:space="preserve">
+    <value>Chargement des données de la communauté…</value>
+  </data>
+  <data name="CommunityDataLoaded" xml:space="preserve">
+    <value>Données de la communauté chargées · {0}</value>
+  </data>
+  <data name="CommunityDataNotLoaded" xml:space="preserve">
+    <value>Impossible de charger les données de la communauté. La dernière copie reste utilisée.</value>
+  </data>
+  <data name="HotkeysUnavailable" xml:space="preserve">
+    <value>Raccourcis indisponibles : Windows a refusé l'accès au clavier (erreur {0})</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>Erreur inattendue : {0}</value>
+  </data>
+  <data name="NinjaFailed" xml:space="preserve">
+    <value>poe.ninja : {0}</value>
+  </data>
+  <data name="NinjaRefreshFailed" xml:space="preserve">
+    <value>Échec de l'actualisation de poe.ninja : {0} · les anciens prix sont gardés</value>
+  </data>
+  <data name="NinjaNoPrices" xml:space="preserve">
+    <value>pas de prix pour la ligue « {0} »</value>
+  </data>
+  <data name="NinjaNotReachable" xml:space="preserve">
+    <value>inaccessible ({0})</value>
+  </data>
+  <data name="NinjaHttp" xml:space="preserve">
+    <value>HTTP {0} ({1})</value>
+  </data>
+  <data name="NinjaUnreadable" xml:space="preserve">
+    <value>réponse illisible ({0})</value>
+  </data>
+  <data name="NinjaRateMissing" xml:space="preserve">
+    <value>taux exalté/divin manquant</value>
+  </data>
+  <data name="NoReferenceImages" xml:space="preserve">
+    <value>Aucune image de référence trouvée</value>
+  </data>
+  <data name="ModelMismatch" xml:space="preserve">
+    <value>recognition-model.json ne correspond pas à la version du catalogue</value>
+  </data>
+  <data name="MissingFile" xml:space="preserve">
+    <value>Fichier manquant : {0}</value>
+  </data>
+  <data name="StashTabsEmpty" xml:space="preserve">
+    <value>stash-tabs.json est vide</value>
+  </data>
+  <data name="RumourLinesDamaged" xml:space="preserve">
+    <value>rumour-lines.json est endommagé</value>
+  </data>
+  <data name="FileEmpty" xml:space="preserve">
+    <value>{0} est vide</value>
+  </data>
+  <data name="CannotDrawRumourLines" xml:space="preserve">
+    <value>Impossible de dessiner les lignes de rumeurs : {0}</value>
+  </data>
+  <data name="FontMissing" xml:space="preserve">
+    <value>La police intégrée est manquante</value>
+  </data>
+  <data name="OcrMissing" xml:space="preserve">
+    <value>La reconnaissance de texte de Windows pour {0} n'est pas installée. Disponibles : {1}</value>
+  </data>
+  <data name="TextRecognitionOffer" xml:space="preserve">
+    <value>poe2pricer a besoin de la reconnaissance de texte anglaise de Windows (fonctionnalité linguistique « Anglais (États-Unis) »), même si le jeu est en français. Elle n'est pas installée sur cet ordinateur.
+
+L'installer maintenant ? Windows demande les droits d'administrateur et la télécharge ; il faut une connexion Internet, et cela peut prendre quelques minutes.
+
+Sans elle, poe2pricer ne peut pas démarrer.</value>
+  </data>
+  <data name="TextRecognitionFailed" xml:space="preserve">
+    <value>La reconnaissance de texte n'a pas pu être installée ({0}).
+
+Vous pouvez l'installer vous-même : Paramètres Windows → Heure et langue → Langue et région → Ajouter une langue → Anglais (États-Unis), en cochant « Reconnaissance optique de caractères ». Relancez ensuite poe2pricer.</value>
+  </data>
+  <data name="TextRecognitionRestart" xml:space="preserve">
+    <value>La reconnaissance de texte est installée. Veuillez relancer poe2pricer.</value>
+  </data>
+  <data name="TextRecognitionWindowsRestart" xml:space="preserve">
+    <value>La reconnaissance de texte est installée, mais Windows doit redémarrer pour terminer. Redémarrez Windows par Paramètres → Windows Update → Redémarrer maintenant (un redémarrage depuis le menu Démarrer peut remettre l'opération à plus tard), puis relancez poe2pricer.</value>
+  </data>
+  <data name="TextRecognitionRestartPending" xml:space="preserve">
+    <value>Windows attend un redémarrage pour terminer une mise à jour ; d'ici là, il ne peut pas installer la reconnaissance de texte anglaise. Redémarrez Windows par Paramètres → Windows Update → Redémarrer maintenant, puis relancez poe2pricer. Si la reconnaissance de texte manque encore, poe2pricer propose de l'installer.</value>
+  </data>
+  <data name="TextRecognitionInstalling" xml:space="preserve">
+    <value>Installation de la reconnaissance de texte anglaise. Windows vérifie d'abord ses fonctionnalités facultatives (le plus long), puis télécharge la fonctionnalité et l'installe ; durée mesurée : 3 à 10 minutes. poe2pricer démarre ensuite de lui-même. Cette fenêtre peut être réduite.</value>
+  </data>
+  <data name="TextRecognitionInstallingFor" xml:space="preserve">
+    <value>En cours depuis {0}</value>
+  </data>
+  <data name="TextRecognitionCancelled" xml:space="preserve">
+    <value>L'installation continue peut-être en arrière-plan. Relancez poe2pricer plus tard.</value>
+  </data>
+  <data name="Items_one" xml:space="preserve">
+    <value>{0:N0} objet</value>
+  </data>
+  <data name="Items_other" xml:space="preserve">
+    <value>{0:N0} objets</value>
+  </data>
+  <data name="Prices_one" xml:space="preserve">
+    <value>{0:N0} prix</value>
+  </data>
+  <data name="Prices_other" xml:space="preserve">
+    <value>{0:N0} prix</value>
+  </data>
+  <data name="Rows_one" xml:space="preserve">
+    <value>{0:N0} ligne</value>
+  </data>
+  <data name="Rows_other" xml:space="preserve">
+    <value>{0:N0} lignes</value>
+  </data>
+  <data name="FavoursStatus" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="AllBelowThreshold_one" xml:space="preserve">
+    <value>Le seul objet est sous le seuil ({1} {2})</value>
+  </data>
+  <data name="AllBelowThreshold_other" xml:space="preserve">
+    <value>Les {0:N0} objets sont tous sous le seuil ({1} {2})</value>
+  </data>
+  <data name="StashStatus" xml:space="preserve">
+    <value>Onglet {0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="StashAllBelowThreshold_one" xml:space="preserve">
+    <value>Onglet {3} · le seul objet est sous le seuil ({1} {2})</value>
+  </data>
+  <data name="StashAllBelowThreshold_other" xml:space="preserve">
+    <value>Onglet {3} · les {0:N0} objets sont tous sous le seuil ({1} {2})</value>
+  </data>
+  <data name="RemnantStatus" xml:space="preserve">
+    <value>Vestiges · {0} · {1} · {2}</value>
+  </data>
+  <data name="RumourStatus" xml:space="preserve">
+    <value>Rumeurs · {0}</value>
+  </data>
+  <data name="SettingsUnreadableBackup" xml:space="preserve">
+    <value>Réglages illisibles. Valeurs par défaut utilisées. Copie enregistrée : {0}</value>
+  </data>
+  <data name="SettingsUnreadableNoBackup" xml:space="preserve">
+    <value>Réglages illisibles ({0}). Valeurs par défaut utilisées. Échec de la copie : {1}</value>
+  </data>
+  <data name="SettingsUnreadable" xml:space="preserve">
+    <value>Réglages illisibles ({0}). Valeurs par défaut utilisées.</value>
+  </data>
+  <data name="KeyUnreadable" xml:space="preserve">
+    <value>La touche « {0} » des réglages est illisible. {1} est utilisée.</value>
+  </data>
+  <data name="CustomTiersUnreadableBackup" xml:space="preserve">
+    <value>Vos paliers de rumeurs sont illisibles. Copie enregistrée : {0}</value>
+  </data>
+  <data name="CustomTiersUnreadableNoBackup" xml:space="preserve">
+    <value>Vos paliers de rumeurs sont illisibles, et la copie a échoué ({0}). L'enregistrement est désactivé. Fichier : {1}</value>
+  </data>
+  <data name="CustomTiersLocked" xml:space="preserve">
+    <value>Vos paliers de rumeurs sont illisibles ({0}). L'enregistrement est désactivé pour cette session. Fichier : {1}</value>
+  </data>
+  <data name="StartFailed" xml:space="preserve">
+    <value>poe2pricer ne peut pas démarrer : {0}
+
+Détails : {1}</value>
+  </data>
+  <data name="GameSettingsNotFound" xml:space="preserve">
+    <value>Réglages du jeu introuvables ({0}). Taille des fenêtres contextuelles supposée par défaut.</value>
+  </data>
+  <data name="RunningInTray" xml:space="preserve">
+    <value>Actif dans la zone de notification. Appuyez sur {0} dans le jeu pour afficher les prix.</value>
+  </data>
+  <data name="GameSettingsFile" xml:space="preserve">
+    <value>Fichier de réglages du jeu</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Parcourir…</value>
+  </data>
+  <data name="TipGameSettingsFile" xml:space="preserve">
+    <value>Le fichier où Path of Exile 2 garde ses options (poe2_production_Config.ini). poe2pricer y lit la taille des fenêtres contextuelles (Popup Size) et la langue du jeu ; tant que ce programme est en français, le jeu est lu en français, quoi que dise le fichier. Pris en compte à l'enregistrement.</value>
+  </data>
+  <data name="InvalidFileNotFound" xml:space="preserve">
+    <value>Saisie non valide : fichier de réglages du jeu introuvable</value>
+  </data>
+  <data name="PickGameSettingsFile" xml:space="preserve">
+    <value>Choisir le fichier de réglages du jeu</value>
+  </data>
+  <data name="GameSettingsFileFilter" xml:space="preserve">
+    <value>Réglages du jeu (*.ini)</value>
+  </data>
+  <data name="KeyCtrl" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="KeyShift" xml:space="preserve">
+    <value>Maj</value>
+  </data>
+  <data name="KeyCapsLock" xml:space="preserve">
+    <value>Verr. Maj</value>
+  </data>
+  <data name="LanguageTip" xml:space="preserve">
+    <value>Langue du programme (en français, le jeu est lu en français aussi)</value>
+  </data>
+  <data name="KeyPageDown" xml:space="preserve">
+    <value>Page suiv.</value>
+  </data>
+  <data name="KeyPageUp" xml:space="preserve">
+    <value>Page préc.</value>
+  </data>
+  <data name="KeyEnter" xml:space="preserve">
+    <value>Entrée</value>
+  </data>
+  <data name="KeyBackspace" xml:space="preserve">
+    <value>Retour arrière</value>
+  </data>
+  <data name="KeyEsc" xml:space="preserve">
+    <value>Échap</value>
+  </data>
+  <data name="KeySpace" xml:space="preserve">
+    <value>Espace</value>
+  </data>
+  <data name="KeyDelete" xml:space="preserve">
+    <value>Suppr</value>
+  </data>
+  <data name="KeyInsert" xml:space="preserve">
+    <value>Inser</value>
+  </data>
+  <data name="KeyHome" xml:space="preserve">
+    <value>Origine</value>
+  </data>
+  <data name="KeyEnd" xml:space="preserve">
+    <value>Fin</value>
+  </data>
+  <data name="KeyLeft" xml:space="preserve">
+    <value>Gauche</value>
+  </data>
+  <data name="KeyRight" xml:space="preserve">
+    <value>Droite</value>
+  </data>
+  <data name="KeyUp" xml:space="preserve">
+    <value>Haut</value>
+  </data>
+  <data name="KeyDown" xml:space="preserve">
+    <value>Bas</value>
+  </data>
+  <data name="KeyPrintScreen" xml:space="preserve">
+    <value>Impr. écran</value>
+  </data>
+  <data name="KeyScrollLock" xml:space="preserve">
+    <value>Arrêt défil.</value>
+  </data>
+  <data name="KeyPause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="KeyNumLock" xml:space="preserve">
+    <value>Verr. num.</value>
+  </data>
+  <data name="GameVersionDiffers" xml:space="preserve">
+    <value>Version du jeu : {0} ; cette version du programme a été testée avec {1}. Une mise à jour du jeu peut changer les fenêtres que le programme lit.</value>
+  </data>
+  <data name="TooltipUnidentified" xml:space="preserve">
+    <value>non identifié, pas de prix</value>
+  </data>
+  <data name="GameTextSizeNotDefault" xml:space="preserve">
+    <value>La taille de texte « {0} » est moins testée : si des prix manquent dans une fenêtre, appuyez sur {1} et signalez-le.</value>
+  </data>
+  <data name="TipCloseHint" xml:space="preserve">
+    <value>Masquer jusqu'à la prochaine version</value>
+  </data>
+  <data name="TextSize_large" xml:space="preserve">
+    <value>Grande</value>
+  </data>
+  <data name="TextSize_extra_large" xml:space="preserve">
+    <value>Très grande</value>
+  </data>
+  <data name="OverlayNew" xml:space="preserve">
+    <value>nouveau</value>
+  </data>
+  <data name="OverlayExpeditionUnrated" xml:space="preserve">
+    <value>Expédition</value>
+  </data>
+  <data name="ExpeditionRumours_one" xml:space="preserve">
+    <value>{0} rumeur</value>
+  </data>
+  <data name="ExpeditionRumours_other" xml:space="preserve">
+    <value>{0} rumeurs</value>
+  </data>
+  <data name="ExpeditionRolls_one" xml:space="preserve">
+    <value>{0} tirage</value>
+  </data>
+  <data name="ExpeditionRolls_other" xml:space="preserve">
+    <value>{0} tirages</value>
+  </data>
+  <data name="ExpeditionProbablyComplete" xml:space="preserve">
+    <value>sans doute complet</value>
+  </data>
+  <data name="OverlayRollHint" xml:space="preserve">
+    <value>Déplacez un objet de l'inventaire pour voir d'autres rumeurs</value>
+  </data>
+  <data name="ExpeditionComplete" xml:space="preserve">
+    <value>complet</value>
+  </data>
+  <data name="GroupExpeditionTier" xml:space="preserve">
+    <value>POIDS DES PALIERS D'EXPÉDITION</value>
+  </data>
+  <data name="ExpeditionTierHint" xml:space="preserve">
+    <value>Le palier d'expédition d'une île est la moyenne de ces poids sur toutes les rumeurs qu'on y a vues (vos paliers comptent d'abord) ; affiché est le plus haut palier que la moyenne atteint. Pris en compte à l'enregistrement.</value>
+  </data>
+  <data name="TabletStatus" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="TabTablets" xml:space="preserve">
+    <value>Tablettes</value>
+  </data>
+  <data name="TipTabletKind" xml:space="preserve">
+    <value>La sorte de tablette. Chaque sorte a un seul profil ; les champs ci-dessous valent pour la sorte choisie ici, et une sorte qui a un profil est marquée dans la liste. ✕ vide les champs.</value>
+  </data>
+  <data name="TipTabletRemoveProfile" xml:space="preserve">
+    <value>Vider les champs : la sorte n'a alors plus de profil, et le prix de ses tablettes est demandé exactement selon leurs propres mods</value>
+  </data>
+  <data name="TipTabletTolerance" xml:space="preserve">
+    <value>En pour cent. La valeur d'un mod de la tablette, diminuée d'autant, est le minimum demandé au site d'échange : 36 avec 10 % demande 33 ou plus, 2 reste 2. Le minimum d'un profil compte comme atteint si la valeur n'est pas plus bas que cet écart.</value>
+  </data>
+  <data name="FieldUses" xml:space="preserve">
+    <value>Utilisations restantes</value>
+  </data>
+  <data name="TipTabletUses" xml:space="preserve">
+    <value>Une tablette commence avec 10 utilisations et en perd une par carte. Le site d'échange est interrogé sur les tablettes à qui il en reste au moins autant ; le texte de recherche et le jugement près de l'infobulle en tiennent compte aussi.</value>
+  </data>
+  <data name="TipTabletMods" xml:space="preserve">
+    <value>Quatre mods par groupe au plus, autant qu'une tablette en porte</value>
+  </data>
+  <data name="TabletProfileSaved" xml:space="preserve">
+    <value>Profil pour {0} enregistré</value>
+  </data>
+  <data name="TipTablets" xml:space="preserve">
+    <value>Le texte de recherche va dans le champ de recherche d'un onglet de Réserve : il met en évidence les tablettes de cette sorte qui correspondent au profil. Le prix est celui de la tablette la moins chère de la sorte décrite par le profil sur le site d'échange de pathofexile.com (sans les uniques), demandé seulement par « Voir le prix ». Près d'une infobulle, le profil dit ce qui est demandé ; pour une sorte sans profil, la tablette est demandée exactement telle qu'elle est. Le site fixe une limite de quelques requêtes par dix secondes ; le programme reste en dessous.</value>
+  </data>
+  <data name="TooltipExact" xml:space="preserve">
+    <value>exact, sans profil</value>
+  </data>
+  <data name="RuleAnd" xml:space="preserve">
+    <value>et</value>
+  </data>
+  <data name="RuleOr" xml:space="preserve">
+    <value>ou</value>
+  </data>
+  <data name="RuleNot" xml:space="preserve">
+    <value>sans</value>
+  </data>
+  <data name="RuleGroup" xml:space="preserve">
+    <value>Groupe {0}</value>
+  </data>
+  <data name="AddGroup" xml:space="preserve">
+    <value>+ Groupe</value>
+  </data>
+  <data name="TipAddGroup" xml:space="preserve">
+    <value>Un nouveau groupe juste après celui-ci ; ses lignes comptent ensemble selon sa sorte, les groupes tous ensemble.</value>
+  </data>
+  <data name="TipRemoveGroup" xml:space="preserve">
+    <value>Retirer ce groupe avec ses lignes</value>
+  </data>
+  <data name="TipGroupKind" xml:space="preserve">
+    <value>et : chaque ligne du groupe est exigée. ou : une ligne du groupe au moins suffit. sans : aucune des lignes ne doit être présente. Tous les groupes doivent être remplis ensemble.</value>
+  </data>
+  <data name="UnsavedProfile" xml:space="preserve">
+    <value>« {0} » a des changements non enregistrés. Les enregistrer avant de le quitter ?</value>
+  </data>
+  <data name="ExactPriceKey" xml:space="preserve">
+    <value>Forcer le prix en direct</value>
+  </data>
+  <data name="TipExactPriceKey" xml:space="preserve">
+    <value>Près de l'infobulle d'une pierre de téléportation ou d'une tablette : son prix en direct, demandé exactement pour l'objet tel qu'il est, avec chaque valeur et chaque mod, sans passer par les profils. Jusqu'à ce que la souris ou le curseur quitte l'objet. Cliquez sur le champ, puis appuyez sur une touche ou une combinaison de touches.</value>
+  </data>
+  <data name="TradeBusy" xml:space="preserve">
+    <value>site d'échange occupé, nouvel essai dans {0} s</value>
+  </data>
+  <data name="TradeNoRates" xml:space="preserve">
+    <value>en attente des taux de poe.ninja</value>
+  </data>
+  <data name="RefreshProfilePrice" xml:space="preserve">
+    <value>Voir le prix</value>
+  </data>
+  <data name="ProfilePriceAsk" xml:space="preserve">
+    <value>→ Voir le prix</value>
+  </data>
+  <data name="ExactKeyTaken" xml:space="preserve">
+    <value>La touche {0} pour forcer le prix en direct est déjà l'une des deux autres : elle est donc désactivée. Choisissez une touche libre dans les réglages.</value>
+  </data>
+  <data name="TradeInPerson" xml:space="preserve">
+    <value>avec onglets premium (en ligne)</value>
+  </data>
+  <data name="CaptureGameWindow" xml:space="preserve">
+    <value>Ne capturer que la fenêtre du jeu</value>
+  </data>
+  <data name="TipCaptureGameWindow" xml:space="preserve">
+    <value>Le jeu est lu dans sa propre fenêtre : les prix restent ainsi hors de la vue du programme, et un logiciel d'enregistrement (application NVIDIA, OBS, Game Bar) peut enregistrer le bureau et montre les prix. Désactivé : l'écran est lu et les prix sont cachés de tout enregistrement. Demande Windows 11 ; sous Windows 10, l'écran est lu. Lire la fenêtre coûte aussi moins cher (environ 2 ms par lecture au lieu de 8).</value>
+  </data>
+  <data name="CaptureFellBack" xml:space="preserve">
+    <value>La capture de la fenêtre du jeu n'a pas donné d'image ; l'écran est lu à la place jusqu'au prochain démarrage. En attendant, les enregistrements ne montrent pas les prix.</value>
+  </data>
+  <data name="CaptureUnavailable" xml:space="preserve">
+    <value>Ce Windows ne peut pas capturer la fenêtre du jeu sans cadre autour (il faut Windows 11) ; l'écran est lu à la place. Les enregistrements ne montrent pas les prix.</value>
+  </data>
+  <data name="TipTradeInPerson" xml:space="preserve">
+    <value>Les offres du site d'échange qui comptent pour chaque prix de pierre de téléportation et de tablette, en direct et dans les onglets. Par défaut, seulement l'achat immédiat (Instant Buyout) : ce qu'Ange vend depuis les onglets de marchand, acheté aussitôt même si le vendeur est hors ligne. Coché : aussi les objets des onglets premium dont le vendeur est en ligne (message privé et échange en personne). Les vendeurs hors ligne ne comptent jamais : leurs annonces ont souvent des mois et sont vendues depuis longtemps.</value>
+  </data>
+  <data name="WaystoneStatus" xml:space="preserve">
+    <value>Pierre de téléportation (Palier {0}) · {1}</value>
+  </data>
+  <data name="WaystoneNoPrice" xml:space="preserve">
+    <value>aucune annonce</value>
+  </data>
+  <data name="WaystonePriceOff" xml:space="preserve">
+    <value>prix en direct désactivé</value>
+  </data>
+  <data name="TabWaystones" xml:space="preserve">
+    <value>Pierres</value>
+  </data>
+  <data name="GroupWaystoneSearch" xml:space="preserve">
+    <value>TEXTE DE RECHERCHE POUR LA RÉSERVE</value>
+  </data>
+  <data name="WaystoneCopy" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="WaystoneSearchLength" xml:space="preserve">
+    <value>{0} sur {1} caractères</value>
+  </data>
+  <data name="WaystoneSearchTooLong" xml:space="preserve">
+    <value>Trop long pour le champ de recherche du jeu : retirez un mod ou une valeur.</value>
+  </data>
+  <data name="WaystoneSearchCopied" xml:space="preserve">
+    <value>Texte de recherche copié</value>
+  </data>
+  <data name="WaystoneProfileNoPrice" xml:space="preserve">
+    <value>aucune annonce</value>
+  </data>
+  <data name="WaystonePriceAsking" xml:space="preserve">
+    <value>prix demandé…</value>
+  </data>
+  <data name="GroupWaystoneProfile" xml:space="preserve">
+    <value>PROFIL</value>
+  </data>
+  <data name="FieldItemRarity" xml:space="preserve">
+    <value>Rareté des objets</value>
+  </data>
+  <data name="FieldPackSize" xml:space="preserve">
+    <value>Taille des groupes</value>
+  </data>
+  <data name="FieldMonsterRarity" xml:space="preserve">
+    <value>Rareté des monstres</value>
+  </data>
+  <data name="FieldEffectiveness" xml:space="preserve">
+    <value>Efficacité des monstres</value>
+  </data>
+  <data name="FieldDropChance" xml:space="preserve">
+    <value>Chances de pierres</value>
+  </data>
+  <data name="FieldTier" xml:space="preserve">
+    <value>Palier</value>
+  </data>
+  <data name="FieldRevives" xml:space="preserve">
+    <value>Résurrections</value>
+  </data>
+  <data name="FieldTo" xml:space="preserve">
+    <value>à</value>
+  </data>
+  <data name="FieldCorrupted" xml:space="preserve">
+    <value>Corrompue</value>
+  </data>
+  <data name="WaystoneCorruptedAny" xml:space="preserve">
+    <value>peu importe</value>
+  </data>
+  <data name="WaystoneCorruptedYes" xml:space="preserve">
+    <value>corrompue</value>
+  </data>
+  <data name="WaystoneCorruptedNo" xml:space="preserve">
+    <value>non corrompue</value>
+  </data>
+  <data name="WaystoneAddMod" xml:space="preserve">
+    <value>+ Mod</value>
+  </data>
+  <data name="WaystoneMinValue" xml:space="preserve">
+    <value>au moins</value>
+  </data>
+  <data name="WaystoneTolerance" xml:space="preserve">
+    <value>Tolérance %</value>
+  </data>
+  <data name="TipWaystoneTolerance" xml:space="preserve">
+    <value>En pour cent. Les valeurs de la pierre, chacune diminuée d'autant, sont le minimum demandé au site d'échange : 59 % de rareté avec 10 % demande 54 % ou plus. Le minimum d'un profil compte comme atteint si la valeur n'est pas plus bas que cet écart. Les mods que le profil exclut y sont exclus aussi.</value>
+  </data>
+  <data name="TipWaystones" xml:space="preserve">
+    <value>Le texte de recherche va dans le champ de recherche d'un onglet de Réserve : il met en évidence les pierres de téléportation qui correspondent au profil. Le prix est celui de la pierre la moins chère décrite par le profil sur le site d'échange de pathofexile.com, demandé seulement par « Voir le prix » (Instant Buyout ; avec « avec onglets premium (en ligne) » dans les réglages, aussi les vendeurs en ligne). Le site fixe une limite de quelques requêtes par dix secondes ; le programme reste en dessous et ne demande le prix d'une pierre qu'une fois toutes les dix minutes au plus.</value>
+  </data>
+  <data name="GroupWaystoneMods" xml:space="preserve">
+    <value>MODS</value>
+  </data>
+  <data name="TipWaystoneFilter" xml:space="preserve">
+    <value>Tapez une partie du texte du mod : la liste ne montre que les mods qui la contiennent.</value>
+  </data>
+  <data name="WaystoneListings_one" xml:space="preserve">
+    <value>{0} annonce</value>
+  </data>
+  <data name="WaystoneListings_other" xml:space="preserve">
+    <value>{0} annonces</value>
+  </data>
+  <data name="TipWaystoneProfile" xml:space="preserve">
+    <value>Les profils enregistrés. Tapez un nouveau nom pour créer un profil à partir des champs tels qu'ils sont ; « Enregistrer » le garde. ✕ supprime le profil choisi.</value>
+  </data>
+  <data name="TipWaystoneSaveProfile" xml:space="preserve">
+    <value>Enregistrer ce profil (les profils sont enregistrés à part des réglages du programme)</value>
+  </data>
+  <data name="WaystoneProfileSaved" xml:space="preserve">
+    <value>Profil « {0} » enregistré</value>
+  </data>
+  <data name="TipWaystoneRefreshPrice" xml:space="preserve">
+    <value>Demander au site d'échange l'objet le moins cher que le profil décrit. Seul ce bouton interroge le site : il n'accepte que quelques requêtes en dix secondes, et le prix en direct dans le jeu en a besoin aussi.</value>
+  </data>
+  <data name="WaystonePricesLoading" xml:space="preserve">
+    <value>chargement des prix…</value>
+  </data>
+  <data name="GroupProperties" xml:space="preserve">
+    <value>PROPRIÉTÉS</value>
+  </data>
+  <data name="HighlightTiers" xml:space="preserve">
+    <value>Marquer les mods S et A sur l'infobulle</value>
+  </data>
+  <data name="TipHighlightTiers" xml:space="preserve">
+    <value>Sur l'infobulle d'une tablette ou d'une pierre de téléportation : un cadre doré avec un S ou un cadre vert avec un A autour de chaque mod que vous avez mis dans ce palier, et un cadre doré sans lettre autour de chaque total d'une pierre qui atteint son minimum (onglets Pierres et Tablettes, Paliers des mods). Tout est lu à l'écran : aucune requête au site d'échange, et cela marche aussi sans le prix en direct. Avec Alt maintenu, l'équipement magique et rare est marqué aussi (onglet Équipement).</value>
+  </data>
+  <data name="LiveTradePrice" xml:space="preserve">
+    <value>Prix en direct du site d'échange</value>
+  </data>
+  <data name="TipLiveTradePrice" xml:space="preserve">
+    <value>Prix en direct près de l'infobulle d'une pierre de téléportation ou d'une tablette : le site d'échange est interrogé sur l'offre comparable la moins chère, et le prix apparaît au bout à droite de la barre de titre. Désactivé : rien n'est demandé ni dessiné sur l'infobulle ; la touche « Forcer le prix en direct » interroge quand même le site.</value>
+  </data>
+  <data name="NoticeTitle" xml:space="preserve">
+    <value>AVANT LE PREMIER DÉMARRAGE</value>
+  </data>
+  <data name="NoticeText" xml:space="preserve">
+    <value>poe2pricer est un outil tiers pour Path of Exile 2. Avant de l'utiliser à côté du jeu, sachez ce qu'il fait.
+
+• Il lit l'image de la fenêtre du jeu et dessine des prix par-dessus : de lui-même quand l'une des fenêtres s'ouvre, ou avec Alt+F, selon vos réglages.
+• Il n'appuie sur aucune touche et ne clique sur rien.
+• Il n'ouvre pas le processus du jeu, ne lit pas sa mémoire et ne modifie pas ses fichiers. Le seul fichier qu'il lit est celui des réglages du jeu, pour la taille du texte et la langue.
+• Il ne se connecte jamais aux serveurs du jeu. Ses requêtes vont à poe.ninja et poecdn (prix et images d'objets), au site d'échange, au tableau des rumeurs de la communauté (gnejs.app et une feuille Google publique) et à GitHub.
+• Grinding Gear Games n'approuve aucun outil tiers et peut agir contre tout compte à sa discrétion. Personne ne peut promettre qu'un outil restera toléré. Vous l'utilisez à vos risques.
+
+Ce que GGG a dit des outils tiers, avec les sources, et ce que cela signifie pour ce programme : Aide → « Outils tiers et GGG ».</value>
+  </data>
+  <data name="NoticeRun" xml:space="preserve">
+    <value>Démarrer</value>
+  </data>
+  <data name="NoticeQuit" xml:space="preserve">
+    <value>Quitter</value>
+  </data>
+  <data name="UnsavedTitle" xml:space="preserve">
+    <value>CHANGEMENTS NON ENREGISTRÉS</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Abandonner</value>
+  </data>
+  <data name="UnsavedProfileQuit" xml:space="preserve">
+    <value>« {0} » a des changements non enregistrés. Les enregistrer avant de quitter le programme ?</value>
+  </data>
+  <data name="TradeUnreachable" xml:space="preserve">
+    <value>site d'échange inaccessible ({0}), nouvel essai dans {1} s</value>
+  </data>
+  <data name="TooltipNotRead" xml:space="preserve">
+    <value>texte de l'infobulle non lu (langue du jeu ?), pas de prix</value>
+  </data>
+  <data name="ProfileRemoved" xml:space="preserve">
+    <value>Profil « {0} » supprimé.</value>
+  </data>
+  <data name="InvalidInTab" xml:space="preserve">
+    <value>Non enregistré : un champ de l'onglet {0} ne contient pas de nombre.</value>
+  </data>
+  <data name="ModUnknown" xml:space="preserve">
+    <value>Le mod « {0} » n'est plus dans la liste du jeu ; sa ligne reste vide. Choisissez-le de nouveau et enregistrez.</value>
+  </data>
+  <data name="GameLanguageNotRead" xml:space="preserve">
+    <value>La langue du jeu « {0} » n'est pas lue : les prix demandent le client du jeu en anglais, en allemand ou en français.</value>
+  </data>
+  <data name="SwitchRumours" xml:space="preserve">
+    <value>Expédition (Rumeurs)</value>
+  </data>
+  <data name="SwitchRemnant" xml:space="preserve">
+    <value>Expédition (Vestiges)</value>
+  </data>
+  <data name="TabRunes" xml:space="preserve">
+    <value>Runes</value>
+  </data>
+  <data name="GroupRunes" xml:space="preserve">
+    <value>Runes de la liste des Vestiges</value>
+  </data>
+  <data name="ColumnRune" xml:space="preserve">
+    <value>Rune</value>
+  </data>
+  <data name="ColumnEffect" xml:space="preserve">
+    <value>Effet</value>
+  </data>
+  <data name="ColumnClass" xml:space="preserve">
+    <value>Classe</value>
+  </data>
+  <data name="RuneClassLoot" xml:space="preserve">
+    <value>Butin</value>
+  </data>
+  <data name="RuneClassWeaker" xml:space="preserve">
+    <value>Plus faible</value>
+  </data>
+  <data name="RuneClassDanger" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+  <data name="RuneClassNeutral" xml:space="preserve">
+    <value>Neutre</value>
+  </data>
+  <data name="RunesHint" xml:space="preserve">
+    <value>La classe d'une rune donne la couleur de son point dans la liste des Vestiges, sur la rune qu'une ligne transmet aux groupes suivants de la chaîne d'explosifs. Butin : plus de rareté ou plus de monstres rares. Plus faible : plus de monstres, rien de plus pour le butin. Danger : seulement des monstres plus durs. Neutre : blanc. Les valeurs par défaut sont la lecture que le programme fait des données du jeu ; réglez-les à votre goût. Enregistré avec les réglages.</value>
+  </data>
+  <data name="ResetRunes" xml:space="preserve">
+    <value>Classes par défaut</value>
+  </data>
+  <data name="OverlayRuneChain" xml:space="preserve">
+    <value>Chaîne de runes · {0}</value>
+  </data>
+  <data name="OverlayTabTotal" xml:space="preserve">
+    <value>Onglet</value>
+  </data>
+  <data name="ResetChain" xml:space="preserve">
+    <value>Réinitialiser la chaîne de runes</value>
+  </data>
+  <data name="RunesNotSaved" xml:space="preserve">
+    <value>Les classes des runes n'ont pas pu être écrites : {0}</value>
+  </data>
+  <data name="OnlyMatching" xml:space="preserve">
+    <value>Ne chercher que si un groupe correspond</value>
+  </data>
+  <data name="TipTabletOnlyMatching" xml:space="preserve">
+    <value>Près d'une infobulle, le site d'échange n'est interrogé que pour une tablette qui remplit au moins un groupe : tous les mods d'un groupe « et », ou l'un des mods d'un groupe « ou », avec les valeurs que vous avez fixées. Les groupes « sans » ne comptent pas ici. Toute autre tablette affiche ✗ et ne coûte aucune requête ; la touche « Forcer le prix en direct » interroge quand même le site. Le texte de recherche et « Voir le prix » restent tels quels.</value>
+  </data>
+  <data name="TipWaystoneOnlyMatching" xml:space="preserve">
+    <value>Près d'une infobulle, le site d'échange n'est interrogé que pour une pierre de téléportation qui remplit au moins un groupe (tous les mods d'un groupe « et », ou l'un des mods d'un groupe « ou », avec les valeurs que vous avez fixées) ou qui atteint l'une des valeurs du profil : rareté des objets, taille des groupes, rareté des monstres, efficacité ou chances de pierres. Les groupes « sans » ne comptent pas ici. Toute autre pierre affiche ✗ et ne coûte aucune requête, sauf si un autre profil la cherche ; la touche « Forcer le prix en direct » interroge quand même le site. Le texte de recherche et « Voir le prix » restent tels quels.</value>
+  </data>
+  <data name="TooltipUnwanted" xml:space="preserve">
+    <value>rien de ce que le profil cherche, non demandé</value>
+  </data>
+  <data name="GroupModTiers" xml:space="preserve">
+    <value>PALIERS DES MODS</value>
+  </data>
+  <data name="TierSummary" xml:space="preserve">
+    <value>{0} en S, {1} en A : près d'une infobulle, eux seuls comptent.</value>
+  </data>
+  <data name="TierSummaryValues" xml:space="preserve">
+    <value>Près d'une infobulle, seules comptent les pierres qui atteignent l'une de ces valeurs.</value>
+  </data>
+  <data name="TierSummaryBoth" xml:space="preserve">
+    <value>{0} en S, {1} en A : près d'une infobulle, il faut l'un de ces mods ou l'une de ces valeurs.</value>
+  </data>
+  <data name="TierMinimums" xml:space="preserve">
+    <value>Au moins l'une de ces valeurs :</value>
+  </data>
+  <data name="TipTierMinimums" xml:space="preserve">
+    <value>Chaque mod d'une pierre ajoute un bonus fixe à ces totaux, et ce sont les totaux qui la font vendre. Une pierre qui en atteint un est demandée avec ceux qu'elle atteint, moins la tolérance ; une pierre qui n'en atteint aucun et n'a aucun mod dans un palier affiche ✗ et ne coûte aucune requête. Laissez un champ vide pour ignorer cette valeur. Si tous sont vides et qu'aucun mod n'est dans un palier, les profils décident.</value>
+  </data>
+  <data name="TierNone" xml:space="preserve">
+    <value>Aucun mod n'est dans un palier : près d'une infobulle, les groupes ci-dessous comptent.</value>
+  </data>
+  <data name="TierReset" xml:space="preserve">
+    <value>Par défaut</value>
+  </data>
+  <data name="TierClear" xml:space="preserve">
+    <value>Tout effacer</value>
+  </data>
+  <data name="TipModTiers" xml:space="preserve">
+    <value>S fait vendre un objet à lui seul, A ajoute à son prix. Près d'une infobulle, le site d'échange n'est interrogé que pour un objet qui a au moins l'un de ces mods, et seulement sur ceux qu'il a ; tout le reste est laissé de côté. Tout autre objet affiche ✗ et ne coûte aucune requête. La touche « Forcer le prix en direct » demande l'objet tel qu'il est. À côté d'une lettre (≥), la valeur à partir de laquelle elle compte ; vide : toute valeur. Un mod peut être dans les deux : donnez une valeur à une lettre, puis cliquez sur l'autre, par exemple S à partir de 3 et A à partir de 1. Sous les deux, il ne compte pas. Cliquez de nouveau sur une lettre pour retirer le mod de son palier. Si aucun mod n'est dans un palier, les groupes ci-dessous décident. Les groupes font toujours le texte de recherche et « Voir le prix ».</value>
+  </data>
+  <data name="GearReading" xml:space="preserve">
+    <value>lecture …</value>
+  </data>
+  <data name="GearNotCertain" xml:space="preserve">
+    <value>incertain : une ligne n'a pas pu être lue</value>
+  </data>
+  <data name="GearNothing" xml:space="preserve">
+    <value>aucun mod de la liste</value>
+  </data>
+  <data name="GearStatus" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="TabGear" xml:space="preserve">
+    <value>Équipement</value>
+  </data>
+  <data name="GroupGear" xml:space="preserve">
+    <value>MARQUES D'ÉQUIPEMENT</value>
+  </data>
+  <data name="GearSummary" xml:space="preserve">
+    <value>{0} mods sont marqués.</value>
+  </data>
+  <data name="GearSummaryNone" xml:space="preserve">
+    <value>Rien n'est marqué sur cette sorte d'objet.</value>
+  </data>
+  <data name="GearMagic" xml:space="preserve">
+    <value>Objet magique</value>
+  </data>
+  <data name="GearRare" xml:space="preserve">
+    <value>Objet rare</value>
+  </data>
+  <data name="GearSFrom" xml:space="preserve">
+    <value>S dès</value>
+  </data>
+  <data name="GearAFrom" xml:space="preserve">
+    <value>A dès</value>
+  </data>
+  <data name="GearLevel" xml:space="preserve">
+    <value>niveau d'objet {0}</value>
+  </data>
+  <data name="TipGearClass" xml:space="preserve">
+    <value>La sorte d'objet. Chacune a ses propres mods et ses propres paliers.</value>
+  </data>
+  <data name="TipGear" xml:space="preserve">
+    <value>Maintenez Alt sur un objet magique ou rare de l'inventaire : un cadre doré avec un S ou un cadre vert avec un A entoure chaque mod qui atteint le palier choisi ici, T1 étant le meilleur palier du jeu. « S dès T2 » veut dire T2 ou mieux, « – » jamais. ✗ près du titre : lu, et rien de la liste. ? : une ligne n'a pas pu être lue avec certitude. Un objet magique corrompu ne reçoit pas de marque. L'équipement n'a jamais de prix, et le site d'échange n'est jamais interrogé à son sujet. Un choix compte aussitôt. Les marques demandent « Marquer les mods S et A sur l'infobulle » dans l'onglet Réglages, et un client du jeu en anglais ou en français.</value>
+  </data>
+</root>
