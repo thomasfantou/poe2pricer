@@ -13,7 +13,7 @@ public sealed class StashTabTotalTests(InventoryFixture world) : IClassFixture<I
 
     private static GameCapture.Frame Frame(Mat picture) => GameCapture.Stored(picture.Clone());
 
-    private static Mat Tab() => StashPictures.Read(StashPictures.Streamed);
+    private static Mat Tab() => StashPictures.Read(StashPictures.Carved);
 
     private StashSlot[] Slots()
     {
@@ -23,7 +23,7 @@ public sealed class StashTabTotalTests(InventoryFixture world) : IClassFixture<I
 
     // The items the table of the tab names and the catalogue has.
     private int Worth(params int[] without) =>
-        Slots().Where(s => s.Name is not null && world.Book.Find(s.Name) is not null && StashPictures.Counts.ContainsKey(s.Index) && !without.Contains(s.Index)).Sum(s => StashPictures.Counts[s.Index]);
+        Slots().Where(s => s.Name is not null && world.Book.Find(s.Name) is not null && StashPictures.CarvedCounts.ContainsKey(s.Index) && !without.Contains(s.Index)).Sum(s => StashPictures.CarvedCounts[s.Index]);
 
     private static string Text(int divine) => $"{divine}.00 div";
 
@@ -89,7 +89,7 @@ public sealed class StashTabTotalTests(InventoryFixture world) : IClassFixture<I
     public async Task An_item_taken_out_beside_its_tooltip_is_gone_at_once()
     {
         using var tab = Tab();
-        var slot = Slots()[24]; // 60 Exalted Orbs
+        var slot = Slots()[24]; // 21 Exalted Orbs
         using var taken = Without(WithTooltip(Tab(), new Rect(40, 195, 420, slot.Bounds.Y - 15 - 195)), slot);
         Assert.Equal(Text(Worth(without: 24)), Plate(await Follows(await Opened(tab), taken)).Text);
     }
