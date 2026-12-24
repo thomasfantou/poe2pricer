@@ -9,6 +9,8 @@
 > - prices in the inventory, also beside a special stash tab
 > - prices in the War Spoils window of Conquerors of Wraeclast
 > - recognises new items that poe.ninja has a price for and the original does not know
+> - French: the settings window, the help and the game itself (built from the game's published
+>   texts, **not yet checked in a French game**)
 > - fewer requests to the trade site: mod tiers, "Only search if a group matches", and a
 >   limit on all requests together
 >
@@ -116,7 +118,7 @@ the newest release from github.com.
   tab **Gear**, apart for magic and rare items; it comes filled in for weapons, amulets, boots,
   gloves, helmets, body armour and quivers, and every other mod can be added. The tier is told by
   the range the game prints with `Alt` held. Gear gets no price, and the trade site is never asked
-  for it. English game client only; not for unique items, jewels, flasks and charms.
+  for it. English and French game client only; not for unique items, jewels, flasks and charms.
 - **Only search if a group matches**: a tickbox above the groups of both tabs. The live price is
   then asked only for an item that fits one of the groups (a waystone also by one of its
   values, such as item rarity); any other shows `✗` and costs no request.
@@ -127,17 +129,23 @@ the newest release from github.com.
   windows opens and go when it closes. Or by key: `Alt+F` shows and hides them.
 - **Prices from poe.ninja**, refreshed every few minutes, in Exalted (or Chaos) and from one
   Divine on in Divine. Colours and marks: see "Numbers and marks" below.
-- **Keyboard and controller UI** of the game, **English and German** game client (waystones
-  and tablets too: their tooltips are read in both languages, the search text is written in
+- **Keyboard and controller UI** of the game, **English, German and French** game client (waystones
+  and tablets too: their tooltips are read in these languages, the search text is written in
   the client's), any window height (measured from 1080 to 2160 pixels), every Popup Size
   setting of the game.
 - **No calibration.** Every window is found by a piece of the game's own art.
 - **Runs in the notification area.** A click on the tray icon opens the settings window; the
   program can start with Windows and tells you when a newer version is out.
-- **Settings window in English, German or Russian.** The program language is separate from
-  the game language: Russian translates the controls, tooltips, status messages and tray
-  notifications; game recognition still supports English and German. Item/mod names and
-  community-provided rumour data keep their existing language, as do logs and diagnostics.
+- **Settings window in English, German, French or Russian.** With the window in **French** the
+  game is read in French too, whatever the game's settings file says. An English game is still
+  read then, but the search text for the stash is French and finds nothing in it. The other
+  languages of the window leave the game language alone: Russian translates the controls,
+  tooltips, status messages and tray notifications, and the game is read in English, German or
+  French. Community-provided rumour data keeps its language, as do logs and diagnostics.
+- **French is not checked in a real game yet.** It was built from the texts the game publishes,
+  without a picture of a French client. Two things are guesses: the handwriting of the island
+  rumours (taken to be the German client's) and the wording of a few rows of the remnant list
+  ("unique belt", "random currency"). A row it does not recognise gets no price.
   **Help** opens the guide in the selected program language, with Russian screenshots of the
   program when Russian is selected; the guide also has its own language switcher.
 
@@ -227,7 +235,7 @@ All three keys can be changed in the settings window.
 - Windows 10 version 2004 (build 19041) or later, 64-bit. Reading the game from its own window
   (prices in recordings) needs Windows 11; Windows 10 reads the screen.
 - The Windows text recognition for English (United States); see above.
-- Path of Exile 2 in **English or German**. In other game languages only the Ritual window and
+- Path of Exile 2 in **English, German or French**. In other game languages only the Ritual window and
   the stash tabs are read (they work on pictures, not on text).
 - Game window with an aspect ratio of 16:10 or wider; any height (measured from 1080 to 2160
   pixels); any Popup Size setting of the game; any **UI Text Size** (large and extra large
@@ -263,7 +271,7 @@ All three keys can be changed in the settings window.
 
 ## Troubleshooting
 
-**No prices appear.** The window must be one of those above, the game in English or German
+**No prices appear.** The window must be one of those above, the game in English, German or French
 (the Ritual window and the stash tabs work in any language). Waystone and tablet tooltips need
 the live price switched on in Settings → Prices and display, and the "Stash" switch of the automatic scan
 (or `Alt+F`). Press `Alt+F` once; with the automatic scan off, that is the only way. The log in
@@ -440,9 +448,10 @@ the pictures above were made).
 ## Translations
 
 Program texts live in `src/Poe2Pricer.Core/Languages/Strings.resx` (English),
-`Strings.de.resx` (German) and `Strings.ru.resx` (Russian). Keep resource keys and formatting
-placeholders such as `{0:N0}` unchanged. Russian counted texts use `_one` (1, 21), `_few`
-(2–4, 22–24) and `_other` (0, 5–20); English and German keep `_one` and `_other`.
+`Strings.de.resx` (German), `Strings.fr.resx` (French) and `Strings.ru.resx` (Russian). Keep
+resource keys and formatting placeholders such as `{0:N0}` unchanged. Russian counted texts use `_one` (1, 21), `_few`
+(2–4, 22–24) and `_other` (0, 5–20); English, German and French keep `_one`
+and `_other` (in French 0 counts as one).
 
 ## How the recognition works
 
@@ -475,13 +484,15 @@ templates; `data/ui/glyphs` holds the digits, brackets and per cent sign of its 
 lettering, cut from screenshots, for a number the text recognition leaves out; `data/ui/counter`
 the digits of its explosives counter, cut from screenshots at window heights 1080, 1440 and
 2160, one set for the controller's line and one for the keyboard's button), `data/names`
-(German item names), `data/waystones` and `data/tablets` (the mod lines
-in English and German, with the trade site's ids; `tools/waystone_mods.py`,
+(German and French item names), `data/waystones` and `data/tablets` (the mod lines
+in English, German and French, with the trade site's ids; `tools/waystone_mods.py`,
 `tools/tablet_mods.py`), `data/gear` (the bases and mods of each item type with the range of every
 tier, from [RePoE](https://repoe-fork.github.io/poe2/)'s export of the game files;
-`tools/gear_mods.py`), `data/runes` (the 33 runes of Expedition remnants with their names,
+`tools/gear_mods.py`; `fr.json` has their French wording), `data/runes` (the 33 runes of Expedition
+remnants with their names,
 effects and pictures; `tools/rune_data.py` builds it from the game files) and the rumour texts are material of Grinding Gear Games, taken from the game files, from poe.ninja and the trade site (names and slot sizes) and from web.poecdn.com and poe2db.tw (pictures). The pictures above are
-cut-outs of the game with the overlay drawn on. See `THIRD_PARTY_NOTICES.md` for this and for
+cut-outs of the game with the overlay drawn on. `tools/french_texts.py` writes the French in these
+files from RePoE's export. See `THIRD_PARTY_NOTICES.md` for this and for
 the licences of the libraries and fonts used.
 
 ## Acknowledgements
@@ -495,7 +506,8 @@ the licences of the libraries and fonts used.
   Cheatsheet" sheet: the community ratings of the island rumours, loaded at run time.
 - [pedro-quiterio/PoeAncientsPriceHelper](https://github.com/pedro-quiterio/PoeAncientsPriceHelper),
   [Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2) and Sidekick: looked at for
-  how an overlay for this game behaves. No code was taken.
+  how an overlay for this game behaves. No code was taken. The French labels of the item tooltips
+  are from Exiled Exchange 2 (MIT).
 - Russian translation: generated by OpenAI Codex, reviewed and corrected by
   [OtShellNick](https://github.com/OtShellNick) ([#5](https://github.com/saxe78/poe2pricer/pull/5)).
 - Libraries and fonts: see `THIRD_PARTY_NOTICES.md`.

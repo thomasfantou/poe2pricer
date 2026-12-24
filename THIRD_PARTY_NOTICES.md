@@ -58,7 +58,8 @@ third-party dependencies retain their respective rights and licenses.
 https://github.com/googlefonts/caveat (`fonts/ttf/Caveat-Bold.ttf`). The German client of Path of
 Exile 2 writes the rumour lines of the panel in this font (it carries the older version 1.500,
 `art/2dart/fonts/caveat-bold.ttf`, which the project no longer publishes). poe2pricer draws the
-German rumour lines with it to recognise them by their picture (`RumourLineArt.cs`).
+German rumour lines with it to recognise them by their picture (`RumourLineArt.cs`), and the French
+ones too: which font the French client uses is not known.
 
 Licence (`data/fonts/Caveat-OFL.txt`):
 
@@ -215,8 +216,8 @@ thresholds, the hue bound and everything else in `RuneBook` were measured and wr
 ## Runes of Expedition remnants (`data/runes`, game material)
 
 `runes.json` names the 33 runes a Runic Remnant can carry, with the name and the effect lines
-the game shows for each ("Monsters gain: Increased Monster Rarity") in English, German and
-Russian, and the program's default class of each rune; `tome/` and `remnant/` hold the picture
+the game shows for each ("Monsters gain: Increased Monster Rarity") in English, German,
+French and Russian, and the program's default class of each rune; `tome/` and `remnant/` hold the picture
 of each rune as the game draws it in the Runeshape list (50 px) and on the bar above a
 remnant (60 px). `tools/rune_data.py` builds all of it from the game's own data files, read
 from a Steam installation with poe-dat (SnosMe/poe-dat-viewer, MIT): the tables
@@ -237,7 +238,7 @@ tooltip lettering is set in the typeface Fontin SmallCaps by Jos Buivenga (exljb
 https://www.exljbris.com), which is **not** included: poe2pricer ships no font file of it and
 draws no text with it, only these cut-outs of the game's own rendering.
 
-## Item names and modifier lists (`data/names`, `data/waystones`, `data/tablets`, game data)
+## Item names and modifier lists (`data/names`, `data/waystones`, `data/tablets`, `data/gear/fr.json`, game data)
 
 `data/names/de.json` holds what the German client calls each item, from the game's tables
 BaseItemTypes and Words as published by https://github.com/repoe-fork/dat-export.
@@ -248,13 +249,19 @@ tablets in English and German with their value ranges, from the game's own data 
 Gear Games and are **not** covered by the MIT licence of this program; as of 2026-12-12 (patch
 1.0.0).
 
+The French of all of these, `data/names/fr.json`, the French of the runes (`data/runes/runes.json`)
+and of the gear mods (`data/gear/fr.json`) come from the same game tables as published by
+https://repoe-fork.github.io/poe2/ (`tools/french_texts.py`), as of 2026-12-24. What the French
+client prints around them on a tooltip ("Rareté des objets", "Palier", …) was looked up in
+https://github.com/Kvan7/Exiled-Exchange-2 (MIT), which reads the same lines.
+
 ## Rumour texts (game data)
 
 The 20 texts of the Island Rumours ("All that glitters...", "Somethin' fishy...", …) and the names
 of their islands are built into poe2pricer (`RumourTexts.cs`), so that nothing is fetched from
 third-party servers at run time. They come from the game tables of Path of Exile 2 (the table of
-endgame maps; cross-checked with the public export https://github.com/repoe-fork/dat-export). The
-texts are material of Grinding Gear Games.
+endgame maps; cross-checked with the public export https://github.com/repoe-fork/dat-export); the
+French ones from https://poe2db.tw/fr/Waystones. The texts are material of Grinding Gear Games.
 
 ## Velopack 1.2.161 (Velopack Ltd., Caelan Sayler)
 

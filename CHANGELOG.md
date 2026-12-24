@@ -3,6 +3,14 @@
 All notable changes to poe2pricer, newest first. The release notes on GitHub say the same
 with more words: https://github.com/saxe78/poe2pricer/releases
 
+## Unreleased (this fork)
+
+### Added
+- French: the settings window, the messages and the help. With the window in French the game is
+  read in French too: remnant list, waystone, tablet and gear tooltips, island rumours, and the
+  search texts for the stash. An English game is still read, but the French search text finds
+  nothing in it. Built from the texts the game publishes; not yet checked in a French game.
+
 ## 1.6.1 — 2026-12-17
 
 Built and tested against Path of Exile 2 1.0.0.

@@ -57,9 +57,10 @@
   .lightbox img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; box-shadow: 0 24px 80px rgba(0, 0, 0, .6); transform: scale(.94); transition: transform .22s ease; }
   .lightbox.open img { transform: scale(1); }
   .lightbox figcaption { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #C9D6DC; font-size: 14px; }
-  /* One file, three languages: show only the selected language; English is the default. */
-  html[data-lang="de"] .en, html[data-lang="ru"] .en { display: none !important; }
+  /* One file, four languages: show only the selected language; English is the default. */
+  html[data-lang="de"] .en, html[data-lang="fr"] .en, html[data-lang="ru"] .en { display: none !important; }
   html:not([data-lang="de"]) .de { display: none !important; }
+  html:not([data-lang="fr"]) .fr { display: none !important; }
   html:not([data-lang="ru"]) .ru { display: none !important; }
   .ru { overflow-wrap: normal; word-break: normal; hyphens: none; }
   .ru code { overflow-wrap: anywhere; }
@@ -81,19 +82,21 @@
     <p class="tagline en">Market prices from poe.ninja · Favours · Remnants · Island Rumours · Stash tabs · Waystones · Tablets</p>
 <p class="tagline ru">Рыночные цены с poe.ninja · Ритуал · Останки · Слухи об островах · Сундук · Путевые камни · Плитки</p>
     <p class="tagline de">Marktpreise von poe.ninja · Gaben · Relikte · Inselgerüchte · Truhen-Tabs · Waystones · Tablets</p>
+<p class="tagline fr">Prix du marché de poe.ninja · Faveurs · Vestiges · Rumeurs de l'île · Réserve · Pierres de téléportation · Tablettes</p>
     <!-- The version is written here by tools/build_release.py. -->
     <p class="meta"><span id="version-label">Version</span> <span id="version">1.6.1</span> · saxe78 · <a href="https://github.com/saxe78/poe2pricer">github.com/saxe78/poe2pricer</a> · MIT</p>
   </div>
   <div class="switch" role="group" aria-label="Language">
     <button type="button" data-set="en">English</button>
     <button type="button" data-set="de">Deutsch</button>
+    <button type="button" data-set="fr">Français</button>
     <button type="button" data-set="ru">Русский</button>
   </div>
 </div>
 
 
 <h2 id="what"><span class="en">What it does</span>
-<span class="ru">Что делает программа</span><span class="de">Was es tut</span></h2>
+<span class="ru">Что делает программа</span><span class="de">Was es tut</span><span class="fr">Ce que fait le programme</span></h2>
 <p class="en">poe2pricer reads the picture of the Path of Exile 2 window and writes prices from poe.ninja
 next to what it recognises: the <strong>Ritual</strong> window (Favours), the <strong>Expedition
 remnant list</strong> (Runeshape Combinations), the <strong>special stash tabs</strong> and the
@@ -115,10 +118,20 @@ darüber. Was es abruft: Preise von poe.ninja und die zugehörigen Gegenstandsbi
 die Gerüchte-Wertungen von Gnejs PoE Tools und einem öffentlichen Google-Sheet, Waystone- und
 Tablet-Preise von der Trade-Seite von pathofexile.com (die Werte und Mods des Items, sonst nichts), und
 einmal je Start die neueste Veröffentlichung von github.com (abschaltbar).</p>
+<p class="fr">poe2pricer lit l'image de la fenêtre de Path of Exile 2 et écrit les prix de poe.ninja à côté de
+ce qu'il reconnaît : la fenêtre du <strong>Rituel</strong> (Faveurs), la <strong>liste des Vestiges
+d'Expédition</strong> (Runeshape Combinations), les <strong>onglets spéciaux de la Réserve</strong> et le
+panneau des <strong>Rumeurs de l'île</strong> de l'Atlas ; il donne aussi le prix des <strong>pierres de
+téléportation</strong> et des <strong>tablettes</strong> sur leur infobulle, d'après le site d'échange. Il
+n'appuie sur aucune touche, ne clique sur rien et n'envoie rien sur vous : il ne fait que lire l'image du
+jeu et dessiner par-dessus. Ce qu'il demande : les prix à poe.ninja et les images d'objets auxquelles ils
+renvoient à web.poecdn.com, les notes des rumeurs à Gnejs PoE Tools et à une feuille Google publique, les
+prix des pierres et des tablettes au site d'échange de pathofexile.com (les valeurs et les mods de l'objet,
+rien d'autre), et une fois par démarrage la version la plus récente à github.com (peut être désactivé).</p>
 
 
 <h2 id="start"><span class="en">Getting started</span>
-<span class="ru">Первый запуск</span><span class="de">Erste Schritte</span></h2>
+<span class="ru">Первый запуск</span><span class="de">Erste Schritte</span><span class="fr">Premiers pas</span></h2>
 <ol class="en">
   <li>Run <code>poe2pricer-app-win-Setup.exe</code> (installs for your user account, installs updates on a click),
       or unpack the zip anywhere and start <code>poe2pricer.exe</code>. The installed folder holds the
@@ -156,20 +169,55 @@ einmal je Start die neueste Veröffentlichung von github.com (abschaltbar).</p>
       sobald eines der Fenster aufgeht. <kbd>Alt</kbd>+<kbd>F</kbd> zeigt oder versteckt sie von
       Hand.</li>
 </ol>
-<div class="note en">The game must run in <strong>English or German</strong> for the remnant list,
+<ol class="fr">
+  <li>Lancez <code>poe2pricer-app-win-Setup.exe</code> (il installe le programme pour votre compte, et les
+      mises à jour en un clic), ou décompressez le zip où vous voulez et lancez <code>poe2pricer.exe</code>.
+      Dans le dossier installé, le programme se trouve dans <code>current</code>, que chaque mise à jour
+      remplace ; à côté, un lanceur <code>poe2pricer.exe</code> démarre toujours la version actuelle.</li>
+  <li>Le premier démarrage commence par un avertissement : ce que le programme fait et ne fait pas, et que
+      GGG n'approuve aucun outil tiers ; « Démarrer » continue, « Quitter » arrête (voir
+      <a href="#thirdparty">Outils tiers et GGG</a>). Le programme vérifie ensuite que Windows a la
+      <strong>reconnaissance de texte pour l'anglais (États-Unis)</strong> ; il en a besoin même si le jeu est
+      en français. Si elle manque, il propose de l'installer : Windows demande les droits d'administrateur et
+      télécharge la fonctionnalité linguistique, ce qui prend de 3 à 10 minutes. Si une mise à jour de Windows
+      attend un redémarrage, le programme vous demande de redémarrer Windows d'abord (Paramètres → Windows
+      Update → Redémarrer maintenant).</li>
+  <li>Le premier démarrage ouvre la fenêtre des réglages. Les suivants vont directement dans la zone de
+      notification ; un clic sur l'icône ouvre la fenêtre.</li>
+  <li>Lancez le jeu. Avec le scan automatique (activé par défaut), les prix apparaissent d'eux-mêmes dès que
+      l'une des fenêtres s'ouvre. <kbd>Alt</kbd>+<kbd>F</kbd> les affiche ou les masque à la main.</li>
+</ol>
+<div class="note en">The game must run in <strong>English, German or French</strong> for the remnant list,
 the tooltips (waystones, tablets, omens) and the rumours: they are read as text. The Ritual window and
 the stash tabs work in any game language. Any <strong>UI Text Size</strong>: large and extra large are checked at 1080, 1440, 2160
 and 3440, every window
-(<a href="https://github.com/saxe78/poe2pricer/issues/1">issue #1</a>). Any Popup Size is fine.</div>
-<div class="note ru"><strong>Язык программы и язык игры — разные настройки.</strong> Русский перевод охватывает интерфейс программы и эту справку. Для списка останков, подсказок предметов (путевые камни, плитки, знамения) и слухов нужен <strong>английский или немецкий клиент игры</strong>: эти окна распознаются по тексту. Ритуал и вкладки сундука работают при любом языке игры. Названия модификаторов, типов плиток и строки поиска следуют языку клиента, а данные сообщества сохраняют исходный язык. Игровые скриншоты ниже поэтому оставлены на английском; снимки самой программы — на русском. Поддерживается любой размер текста интерфейса: large и extra large проверены при разрешениях 1080, 1440, 2160 и 3440 во всех поддерживаемых окнах (<a href="https://github.com/saxe78/poe2pricer/issues/1">обсуждение № 1</a>). Размер всплывающих окон (Popup Size) может быть любым.</div>
+(<a href="https://github.com/saxe78/poe2pricer/issues/1">issue #1</a>). Any Popup Size is fine. French was
+built from the game's published texts and has not been checked in a French client yet; while the program itself is in
+French, it reads the game in French whatever the game's settings file says.</div>
+<div class="note ru"><strong>Язык программы и язык игры — разные настройки.</strong> Русский перевод охватывает интерфейс программы и эту справку. Для списка останков, подсказок предметов (путевые камни, плитки, знамения) и слухов нужен <strong>английский, немецкий или французский клиент игры</strong>: эти окна распознаются по тексту. Ритуал и вкладки сундука работают при любом языке игры. Названия модификаторов, типов плиток и строки поиска следуют языку клиента, а данные сообщества сохраняют исходный язык. Игровые скриншоты ниже поэтому оставлены на английском; снимки самой программы — на русском. Поддерживается любой размер текста интерфейса: large и extra large проверены при разрешениях 1080, 1440, 2160 и 3440 во всех поддерживаемых окнах (<a href="https://github.com/saxe78/poe2pricer/issues/1">обсуждение № 1</a>). Размер всплывающих окон (Popup Size) может быть любым. Французский добавлен по опубликованным текстам игры и ещё не проверен на французском клиенте; пока сама программа на французском, она читает игру на французском, что бы ни было указано в файле настроек игры.</div>
 <div class="note de">Das Spiel muss für Relikt-Liste, Tooltips (Waystones, Tablets, Omen) und Gerüchte auf
-<strong>Englisch oder Deutsch</strong> laufen: sie werden als Text gelesen. Ritual-Fenster und Truhen-Tabs
+<strong>Englisch, Deutsch oder Französisch</strong> laufen: sie werden als Text gelesen. Ritual-Fenster und Truhen-Tabs
 gehen in jeder Spielsprache. Jede <strong>UI Text Size</strong>: „large“ und „extra large“ sind an den
 Bildern bei 1080, 1440, 2160 und 3440 geprüft, jedes Fenster
-(<a href="https://github.com/saxe78/poe2pricer/issues/1">Issue #1</a>). Die Popup Size ist beliebig.</div>
+(<a href="https://github.com/saxe78/poe2pricer/issues/1">Issue #1</a>). Die Popup Size ist beliebig. Französisch
+ist nach den veröffentlichten Texten des Spiels gebaut und noch nicht an einem französischen Client geprüft; solange das
+Programm selbst auf Französisch steht, liest es das Spiel auf Französisch, was auch immer in der Einstellungsdatei des
+Spiels steht.</div>
+<div class="note fr"><strong>Tant que le programme est en français, il lit le jeu en français</strong>, quoi que
+dise le fichier de réglages du jeu ; il compare aussi avec les textes anglais. La liste des Vestiges, les
+infobulles (pierres de téléportation, tablettes, présages) et les rumeurs sont lues comme du texte :
+il faut pour elles un jeu en <strong>français ou en anglais</strong> (un jeu en allemand est lu
+quand le programme est dans une autre langue que le français). La fenêtre du Rituel et les
+onglets de la Réserve marchent dans toutes les langues. <strong>La lecture du jeu en français a été faite
+d'après les textes publiés du jeu et n'a pas encore été vérifiée dans un vrai client français</strong> : si une
+fenêtre reste sans prix, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> enregistre ce qui a été lu. Les images de ce guide montrent
+le jeu et le programme en anglais. <strong>UI Text Size</strong> (taille du texte) : toutes conviennent ;
+« large » et « extra large » sont vérifiées à 1080, 1440, 2160 et 3440, dans chaque fenêtre
+(<a href="https://github.com/saxe78/poe2pricer/issues/1">issue nº 1</a>). Popup Size (taille des fenêtres
+contextuelles) : toutes conviennent.</div>
 
 <h2 id="league"><span class="en">Choose your league</span>
-<span class="ru">Выбор лиги</span><span class="de">Liga wählen</span></h2>
+<span class="ru">Выбор лиги</span><span class="de">Liga wählen</span><span class="fr">Choisir sa ligue</span></h2>
 <p class="en">In the settings window, <strong>League</strong> is set to "Auto (current league)": the newest
 league poe.ninja lists. Pick another one if you play elsewhere, for example Standard or a
 hardcore league. In Standard poe.ninja lists no prices for most uniques; they show "?".</p>
@@ -177,11 +225,14 @@ hardcore league. In Standard poe.ninja lists no prices for most uniques; they sh
 <p class="de">Im Einstellungsfenster steht <strong>Liga</strong> auf „Auto (aktuelle Liga)“: die neueste Liga,
 die poe.ninja führt. Wähle eine andere, wenn du woanders spielst, etwa Standard oder eine
 Hardcore-Liga. In Standard führt poe.ninja für die meisten Uniques keine Preise; dort steht „?“.</p>
+<p class="fr">Dans la fenêtre des réglages, <strong>Ligue</strong> est sur « Auto (ligue actuelle) » : la ligue la plus
+récente que poe.ninja connaît. Choisissez-en une autre si vous jouez ailleurs, par exemple en Standard ou dans
+une ligue extrême. En Standard, poe.ninja n'a pas de prix pour la plupart des uniques ; ils affichent « ? ».</p>
 
 <h2 id="prices"><span class="en">See prices</span>
-<span class="ru">Отображение цен</span><span class="de">Preise sehen</span></h2>
+<span class="ru">Отображение цен</span><span class="de">Preise sehen</span><span class="fr">Voir les prix</span></h2>
 <h3 id="marks"><span class="en">What the numbers and marks mean</span>
-<span class="ru">Числа, цвета и обозначения</span><span class="de">Was Zahlen und Zeichen bedeuten</span></h3>
+<span class="ru">Числа, цвета и обозначения</span><span class="de">Was Zahlen und Zeichen bedeuten</span><span class="fr">Ce que veulent dire les nombres et les signes</span></h3>
 <p class="en">Prices are in Exalted Orbs (or Chaos, see Settings); from one Divine on they are shown in Divine Orbs
 with the Divine icon. The colour is the price band, so it follows the exchange rate: grey under 0.02 div,
 white under 0.2 div, yellow under 1 div, orange from 1 div. The most valuable item of a window is marked in green. Prices are refreshed every few minutes;
@@ -191,6 +242,11 @@ white under 0.2 div, yellow under 1 div, orange from 1 div. The most valuable it
 Divine-Symbol. Die Farbe ist die Preisstufe und folgt dem Kurs: grau unter 0,02 div, weiß unter 0,2 div,
 gelb unter 1 div, orange ab 1 div. Der wertvollste Gegenstand eines Fensters ist grün markiert. Preise werden alle paar Minuten aktualisiert;
 <strong>Preisupdate</strong> im Einstellungsfenster holt sie sofort.</p>
+<p class="fr">Les prix sont en Orbes exaltés (ou en Orbes du chaos, voir les réglages) ; à partir d'un Orbe divin, ils
+sont en Orbes divins, avec leur icône. La couleur est la tranche de prix et suit donc le taux de change : gris
+sous 0,02 divin, blanc sous 0,2 divin, jaune sous 1 divin, orange à partir de 1 divin. L'objet le plus cher d'une
+fenêtre est marqué en vert. Les prix sont actualisés toutes les quelques minutes ; <strong>Actualiser</strong>,
+dans la fenêtre des réglages, les charge aussitôt.</p>
 <table class="en">
   <tr><th>Mark</th><th>Meaning</th></tr>
   <tr><td><code>?</code></td><td>Recognised, but poe.ninja lists no price for it.</td></tr>
@@ -214,9 +270,20 @@ gelb unter 1 div, orange ab 1 div. Der wertvollste Gegenstand eines Fensters ist
   <tr><td>rotes <code>✗</code> auf einer Rune</td><td>In der Relikt-Liste: die Runenkette trägt diese Rune schon, die Wahl der Zeile bringt nichts Neues. Hohl, solange das Glied vorläufig ist.</td></tr>
   <tr><td>gerahmte Kacheln oben</td><td>Solange die Relikt-Liste offen ist, die Runenkette dieser Map: eine Kachel je Rune in der Reihenfolge der Wahl, gerahmt in der Klassenfarbe, die Zahl im Titel. Ein dünner Rahmen ist ein vorläufiges Glied (weder Esc noch das Gamepad war lesbar). Die Maus auf einer Kachel zeigt Name und Wirkung.</td></tr>
 </table>
+<table class="fr">
+  <tr><th>Signe</th><th>Ce qu'il veut dire</th></tr>
+  <tr><td><code>?</code></td><td>Reconnu, mais poe.ninja n'a pas de prix pour cet objet.</td></tr>
+  <tr><td><code>&lt;</code></td><td>Sous votre seuil de prix.</td></tr>
+  <tr><td><code>!</code> (rouge)</td><td>Un présage grisé dont le symbole seul ne dit pas la sorte. Mettez dessus la souris ou le curseur de la manette : le programme lit son infobulle, et le prix suit.</td></tr>
+  <tr><td><code>▲</code> <code>▼</code></td><td>Dans la liste des Vestiges : la meilleure récompense est hors de vue, dans cette direction.</td></tr>
+  <tr><td><code>…</code> <code>–</code> <code>⏳</code></td><td>Sur l'infobulle d'une pierre de téléportation ou d'une tablette : prix demandé, aucune annonce, site d'échange occupé (voir <a href="#waystones">Pierres de téléportation</a>).</td></tr>
+  <tr><td>point sous une rune</td><td>Dans la liste des Vestiges : la rune que la ligne transmet, dans la couleur de sa classe. Doré : bon pour le butin (plus de rareté ou plus de monstres rares). Vert : plus de monstres. Rouge : des monstres plus durs. Blanc : ni l'un ni l'autre. Vous réglez les classes dans l'onglet Runes.</td></tr>
+  <tr><td><code>✗</code> rouge sur une rune</td><td>Dans la liste des Vestiges : la chaîne de runes porte déjà cette rune, choisir la ligne n'apporte rien de nouveau. Évidé tant que le maillon est provisoire.</td></tr>
+  <tr><td>cases encadrées en haut</td><td>Tant que la liste des Vestiges est ouverte, la chaîne de runes de cette carte : une case par rune dans l'ordre choisi, encadrée dans la couleur de sa classe, le nombre dans le titre, une ligne par expédition. Un cadre fin est un maillon provisoire (ni Échap ni la manette n'ont pu être lus). Une ligne pâle avec un ✓ vert est une expédition dont tous les explosifs sont posés. La souris sur une case montre son nom et son effet.</td></tr>
+</table>
 
 <h3><span class="en">Ritual window (Favours)</span>
-<span class="ru">Награды Ритуала (Favours)</span><span class="de">Ritual-Fenster (Gaben)</span></h3>
+<span class="ru">Награды Ритуала (Favours)</span><span class="de">Ritual-Fenster (Gaben)</span><span class="fr">Fenêtre du Rituel (Faveurs)</span></h3>
 <p class="en">Every item in the grid gets its price; the most valuable one is marked. Items under a tooltip
 or a notification are left alone until it is gone. Prices below your price floor show a grey
 "&lt;" instead of a number.</p>
@@ -224,10 +291,13 @@ or a notification are left alone until it is gone. Prices below your price floor
 <p class="de">Jeder Gegenstand im Raster bekommt seinen Preis; der wertvollste ist markiert. Gegenstände unter
 einem Tooltip oder einer Meldung bleiben frei, bis sie weg ist. Preise unter deiner Schwelle zeigen
 ein graues „&lt;“ statt einer Zahl.</p>
-<figure><img src="ritual.png" width="900" height="908" alt="Ritual: a price at every item, the best one marked." data-alt-en="Ritual: a price at every item, the best one marked." data-alt-ru="Награды Ритуала: цены предметов и выделение самой дорогой награды."><figcaption class="en">Ritual: a price at every item, the best one marked.</figcaption>
-<figcaption class="ru">Ритуал: цена у каждого предмета, самый дорогой выделен.</figcaption><figcaption class="de">Ritual: ein Preis an jedem Gegenstand, der beste markiert.</figcaption></figure>
+<p class="fr">Chaque objet de la grille reçoit son prix ; le plus cher est marqué. Les objets couverts par une
+infobulle ou une notification sont laissés de côté jusqu'à ce qu'elle disparaisse. Les prix sous votre seuil
+affichent un « &lt; » gris au lieu d'un nombre.</p>
+<figure><img src="ritual.png" width="900" height="908" alt="Ritual: a price at every item, the best one marked." data-alt-en="Ritual: a price at every item, the best one marked." data-alt-fr="Rituel : un prix sur chaque objet, le meilleur est marqué." data-alt-ru="Награды Ритуала: цены предметов и выделение самой дорогой награды."><figcaption class="en">Ritual: a price at every item, the best one marked.</figcaption>
+<figcaption class="ru">Ритуал: цена у каждого предмета, самый дорогой выделен.</figcaption><figcaption class="de">Ritual: ein Preis an jedem Gegenstand, der beste markiert.</figcaption><figcaption class="fr">Rituel : un prix sur chaque objet, le meilleur est marqué.</figcaption></figure>
 <h3><span class="en">Expedition remnant list (Runeshape Combinations)</span>
-<span class="ru">Список останков Экспедиции (Runeshape Combinations)</span><span class="de">Relikt-Liste der Expedition (Runenformen-Kombinationen)</span></h3>
+<span class="ru">Список останков Экспедиции (Runeshape Combinations)</span><span class="de">Relikt-Liste der Expedition (Runenformen-Kombinationen)</span><span class="fr">Liste des Vestiges d'Expédition (Runeshape Combinations)</span></h3>
 <p class="en">Every reward row gets the price of the whole row: "3x Exalted Orb" is priced as three. When
 the best reward is scrolled out of view, an arrow at the edge of the list points to it. Skill
 rows ("Skill Level 20: …") have no market and get no price. Rows below the price floor show
@@ -237,6 +307,10 @@ nothing.</p>
 beste Belohnung aus dem Sichtbereich gescrollt, zeigt ein Pfeil am Rand der Liste dorthin.
 Skill-Zeilen („Skill Level 20: …“) haben keinen Markt und bekommen keinen Preis. Zeilen unter der
 Schwelle zeigen nichts.</p>
+<p class="fr">Chaque ligne de récompense reçoit le prix de la ligne entière : trois Orbes exaltés valent le prix de
+trois. Quand la meilleure récompense est hors de vue, une flèche au bord de la liste l'indique. Les lignes
+d'aptitudes (« Skill Level 20: … » en anglais) n'ont pas de marché et ne reçoivent pas de prix. Les lignes sous le
+seuil de prix n'affichent rien.</p>
 <p class="en">In an Expedition, the highlighted rune of a row is passed on to every later pack of the
 explosive chain. That rune gets a dot in the colour of its class, and a ✗ when the <strong>rune
 chain</strong> carries it already (see <a href="#marks">What the numbers and marks mean</a>). With
@@ -254,6 +328,12 @@ Sprengkette weitergegeben. Diese Rune bekommt einen Punkt in der Farbe ihrer Kla
 Mit der Maus auf einer Zeile stehen Name und Wirkung der Rune über der Liste, in den Worten des Spiels;
 mit dem Controller für die Zeile, auf der sein Cursor steht. Welche Rune als was zählt, stellst du im
 Reiter <strong>Runen</strong> ein.</p>
+<p class="fr">Dans une Expédition, la rune en évidence d'une ligne est transmise à tous les groupes suivants de la
+chaîne d'explosifs. Cette rune reçoit un point dans la couleur de sa classe, et un ✗ quand la <strong>chaîne de
+runes</strong> la porte déjà (voir <a href="#marks">Ce que veulent dire les nombres et les signes</a>). Avec la
+souris sur une ligne, le nom et l'effet de la rune sont écrits au-dessus de la liste avec les mots du jeu ; à la
+manette, pour la ligne où se trouve le curseur. Vous réglez la classe de chaque rune dans l'onglet
+<strong>Runes</strong>.</p>
 <p class="en">The rune chain, the runes your chosen remnants pass on in this map, stands at the top of the
 screen while the remnant list is open, one tile per rune in the order chosen; the mouse on a tile shows its name and effect. The link
 is the row you click, or with a controller the row the cursor's arrow points at when you press the
@@ -291,21 +371,35 @@ als gesetzt zeigt, wird ihre Zeile blass und bekommt einen grünen Haken, und da
 eine neue Zeile; der Zähler wird bei den Fensterhöhen 1080, 1440 und 2160 gelesen, ein Logbuch ist eine
 Expedition. Den Map-Wechsel liest das Programm aus den Gebietszeilen der logs\Client.txt des
 Spiels; sonst nichts aus dieser Datei.</p>
-<figure><img src="window-runes.png" width="780" height="776" alt="The Runes tab: each rune with its effect and the class it is given." data-alt-en="The Runes tab: each rune with its effect and the class it is given." data-alt-ru="Вкладка «Руны»: каждая руна с её эффектом и классом." data-src-en="window-runes.png" data-src-ru="window-runes-ru.png"><figcaption class="en">The Runes tab: picture, name and effect of every rune, and its class.</figcaption>
-<figcaption class="ru">Вкладка «Руны»: изображение, название и эффект каждой руны и её класс.</figcaption><figcaption class="de">Der Reiter Runen: Bild, Name und Wirkung jeder Rune und ihre Klasse.</figcaption></figure>
-<figure><img src="remnant-runes.png" width="740" height="840" alt="Remnant list: a coloured dot under the highlighted rune of each row, a ✗ badge where the chain carries that rune already, the price at the right." data-alt-en="Remnant list: a coloured dot under the highlighted rune of each row, a ✗ badge where the chain carries that rune already, the price at the right." data-alt-ru="Список останков: цветная точка под выделенной руной каждой строки, значок ✗ там, где цепь уже несёт эту руну, цена справа."><figcaption class="en">Remnant list: a coloured dot under the highlighted rune of each row, a ✗ badge where the chain carries that rune already, the price at the right.</figcaption><figcaption class="ru">Список останков: цветная точка под выделенной руной каждой строки, значок ✗ там, где цепь уже несёт эту руну, цена справа.</figcaption><figcaption class="de">Relikt-Liste: ein farbiger Punkt unter der hervorgehobenen Rune jeder Zeile, ein ✗ dort, wo die Kette die Rune schon trägt, der Preis rechts.</figcaption></figure>
-<figure><img src="rune-chain.png" width="640" height="140" alt="The rune chain at the top of the screen: three tiles framed red, gold and green (thin: provisional); the mouse on the gold one shows its name and effect." data-alt-en="The rune chain at the top of the screen: three tiles framed red, gold and green (thin: provisional); the mouse on the gold one shows its name and effect." data-alt-ru="Цепь рун вверху экрана: три плитки в красной, золотой и зелёной рамке (тонкая — предположительное звено); мышь на золотой показывает её название и эффект."><figcaption class="en">The rune chain at the top of the screen: three tiles framed red, gold and green (thin: provisional); the mouse on the gold one shows its name and effect.</figcaption><figcaption class="ru">Цепь рун вверху экрана: три плитки в красной, золотой и зелёной рамке (тонкая — предположительное звено); мышь на золотой показывает её название и эффект.</figcaption><figcaption class="de">Die Runenkette oben am Bildschirm: drei Kacheln rot, gold und grün gerahmt (dünn: vorläufig); die Maus auf der goldenen zeigt Name und Wirkung.</figcaption></figure>
+<p class="fr">La chaîne de runes, c'est-à-dire les runes que vos Vestiges choisis transmettent dans cette carte, est en
+haut de l'écran tant que la liste des Vestiges est ouverte : une case par rune dans l'ordre choisi ; la souris sur
+une case montre son nom et son effet. Le maillon est la ligne sur laquelle vous cliquez ou, à la manette, celle que
+montre la flèche du curseur quand vous appuyez sur le bouton de validation ; Échap ou le bouton d'annulation ferme
+la liste sans maillon. Quand ni Échap ni la manette ne peuvent être lus, le maillon reste provisoire. La chaîne
+recommence avec la carte suivante et survit à un passage au repaire ; <strong>Réinitialiser la chaîne de
+runes</strong>, dans l'onglet Runes, la vide à la main. Une carte avec plusieurs expéditions a une ligne par
+expédition : dès que le compteur d'explosifs du jeu (à la manette, le bloc sous « Map Content » ; au clavier, le
+nombre au-dessus du bouton des explosifs) dit que tous ceux d'une expédition sont posés, sa ligne pâlit et reçoit une
+coche verte, et le Vestige suivant commence une nouvelle ligne ; le compteur est lu aux hauteurs de fenêtre 1080,
+1440 et 2160, et un journal de bord compte pour une expédition. Pour savoir que la carte a changé, le programme lit
+les lignes de zone du fichier logs\Client.txt du jeu ; rien d'autre de ce fichier.</p>
+<figure><img src="window-runes.png" width="780" height="776" alt="The Runes tab: each rune with its effect and the class it is given." data-alt-en="The Runes tab: each rune with its effect and the class it is given." data-alt-fr="L'onglet Runes, en anglais : chaque rune avec son effet et sa classe." data-alt-ru="Вкладка «Руны»: каждая руна с её эффектом и классом." data-src-en="window-runes.png" data-src-ru="window-runes-ru.png"><figcaption class="en">The Runes tab: picture, name and effect of every rune, and its class.</figcaption>
+<figcaption class="ru">Вкладка «Руны»: изображение, название и эффект каждой руны и её класс.</figcaption><figcaption class="de">Der Reiter Runen: Bild, Name und Wirkung jeder Rune und ihre Klasse.</figcaption><figcaption class="fr">L'onglet Runes : image, nom et effet de chaque rune, et sa classe.</figcaption></figure>
+<figure><img src="remnant-runes.png" width="740" height="840" alt="Remnant list: a coloured dot under the highlighted rune of each row, a ✗ badge where the chain carries that rune already, the price at the right." data-alt-en="Remnant list: a coloured dot under the highlighted rune of each row, a ✗ badge where the chain carries that rune already, the price at the right." data-alt-fr="Liste des Vestiges : un point de couleur sous la rune en évidence de chaque ligne, un ✗ là où la chaîne porte déjà cette rune, le prix à droite." data-alt-ru="Список останков: цветная точка под выделенной руной каждой строки, значок ✗ там, где цепь уже несёт эту руну, цена справа."><figcaption class="en">Remnant list: a coloured dot under the highlighted rune of each row, a ✗ badge where the chain carries that rune already, the price at the right.</figcaption><figcaption class="ru">Список останков: цветная точка под выделенной руной каждой строки, значок ✗ там, где цепь уже несёт эту руну, цена справа.</figcaption><figcaption class="de">Relikt-Liste: ein farbiger Punkt unter der hervorgehobenen Rune jeder Zeile, ein ✗ dort, wo die Kette die Rune schon trägt, der Preis rechts.</figcaption><figcaption class="fr">Liste des Vestiges : un point de couleur sous la rune en évidence de chaque ligne, un ✗ là où la chaîne porte déjà cette rune, le prix à droite.</figcaption></figure>
+<figure><img src="rune-chain.png" width="640" height="140" alt="The rune chain at the top of the screen: three tiles framed red, gold and green (thin: provisional); the mouse on the gold one shows its name and effect." data-alt-en="The rune chain at the top of the screen: three tiles framed red, gold and green (thin: provisional); the mouse on the gold one shows its name and effect." data-alt-fr="La chaîne de runes en haut de l'écran : trois cases encadrées de rouge, de doré et de vert (cadre fin : provisoire) ; la souris sur la dorée montre son nom et son effet." data-alt-ru="Цепь рун вверху экрана: три плитки в красной, золотой и зелёной рамке (тонкая — предположительное звено); мышь на золотой показывает её название и эффект."><figcaption class="en">The rune chain at the top of the screen: three tiles framed red, gold and green (thin: provisional); the mouse on the gold one shows its name and effect.</figcaption><figcaption class="ru">Цепь рун вверху экрана: три плитки в красной, золотой и зелёной рамке (тонкая — предположительное звено); мышь на золотой показывает её название и эффект.</figcaption><figcaption class="de">Die Runenkette oben am Bildschirm: drei Kacheln rot, gold und grün gerahmt (dünn: vorläufig); die Maus auf der goldenen zeigt Name und Wirkung.</figcaption><figcaption class="fr">La chaîne de runes en haut de l'écran : trois cases encadrées de rouge, de doré et de vert (cadre fin : provisoire) ; la souris sur la dorée montre son nom et son effet.</figcaption></figure>
 <h3><span class="en">Special stash tabs</span>
-<span class="ru">Специальные вкладки сундука</span><span class="de">Besondere Truhen-Tabs</span></h3>
+<span class="ru">Специальные вкладки сундука</span><span class="de">Besondere Truhen-Tabs</span><span class="fr">Onglets spéciaux de la Réserve</span></h3>
 <p class="en">Orbs, essences, breach, delirium, expedition, ritual, abyss, tablets and socketables: every
 filled slot gets the price per item. A slot below the price floor shows a grey "&lt;".</p>
 <p class="ru">Сферы, сущности, Разлом, Делириум, Экспедиция, Ритуал, Бездна, плитки и вставляемые предметы: у каждой занятой ячейки показывается цена за один предмет. Если она ниже порога, появляется серый знак «&lt;».</p>
 <p class="de">Orbs, Essenzen, Breach, Delirium, Expedition, Ritual, Abyss, Tablets und Sockelbares: jedes
 belegte Feld bekommt den Preis je Stück. Ein Feld unter der Schwelle zeigt ein graues „&lt;“.</p>
-<figure><img src="stash.png" width="900" height="914" alt="Orbs tab: a price at every filled slot, Divine values in orange with the Divine icon, &lt; below the price floor, ? without a market price" data-alt-en="Orbs tab: a price at every filled slot, Divine values in orange with the Divine icon, &lt; below the price floor, ? without a market price" data-alt-ru="Вкладка сфер: цены занятых ячеек, знаки порога и отсутствующей цены."><figcaption class="en">Orbs tab: a price at every filled slot.</figcaption>
-<figcaption class="ru">Вкладка сфер: цена у каждой занятой ячейки.</figcaption><figcaption class="de">Orbs-Tab: ein Preis an jedem belegten Feld.</figcaption></figure>
+<p class="fr">Orbes, essences, Brèche, Délire, Expédition, Rituel, Abysse, tablettes et objets à enchâsser : chaque case
+remplie reçoit le prix par objet. Une case sous le seuil de prix affiche un « &lt; » gris.</p>
+<figure><img src="stash.png" width="900" height="914" alt="Orbs tab: a price at every filled slot, Divine values in orange with the Divine icon, &lt; below the price floor, ? without a market price" data-alt-en="Orbs tab: a price at every filled slot, Divine values in orange with the Divine icon, &lt; below the price floor, ? without a market price" data-alt-fr="Onglet des orbes : un prix sur chaque case remplie, les valeurs en Orbes divins en orange avec leur icône, &lt; sous le seuil de prix, ? sans prix de marché" data-alt-ru="Вкладка сфер: цены занятых ячеек, знаки порога и отсутствующей цены."><figcaption class="en">Orbs tab: a price at every filled slot.</figcaption>
+<figcaption class="ru">Вкладка сфер: цена у каждой занятой ячейки.</figcaption><figcaption class="de">Orbs-Tab: ein Preis an jedem belegten Feld.</figcaption><figcaption class="fr">Onglet des orbes : un prix sur chaque case remplie.</figcaption></figure>
 <h2 id="waystones"><span class="en">Waystones</span>
-<span class="ru">Путевые камни</span><span class="de">Waystones</span></h2>
+<span class="ru">Путевые камни</span><span class="de">Waystones</span><span class="fr">Pierres de téléportation</span></h2>
 <p class="en">The <strong>Waystones</strong> tab of the program window holds your waystone profiles. A
 profile says what a waystone must have. From it come three things: a <strong>search text</strong>
 for the stash search of the game, the profile's <strong>price</strong> on the trade site, and the
@@ -315,11 +409,15 @@ words in which the <strong>live price</strong> at a waystone's tooltip is asked.
 Profil sagt, was ein Waystone haben muss. Daraus entstehen drei Dinge: ein <strong>Suchtext</strong>
 für die Stash-Suche des Spiels, der <strong>Preis</strong> des Profils auf der Trade-Seite, und die
 Worte, in denen der <strong>Live-Preis</strong> am Tooltip eines Waystones gefragt wird.</p>
-<figure><img src="window-waystones.png" width="780" height="775" alt="The Waystones tab: profile with tolerance, properties, one mod group, the search text." data-alt-en="The Waystones tab: profile with tolerance, properties, one mod group, the search text." data-alt-ru="Русская вкладка «Путевые камни»: профиль, свойства, группа из двух модификаторов и строка поиска." data-src-en="window-waystones.png" data-src-ru="window-waystones-ru.png"><figcaption class="en">The Waystones tab with a profile: properties, one "and" group with two mods, the search text built from it.</figcaption>
-<figcaption class="ru">Вкладка «Путевые камни»: пример профиля с характеристиками, группой «и» из двух модификаторов и сформированной строкой поиска. Названия модификаторов остаются на языке клиента игры.</figcaption><figcaption class="de">Der Tab Waystones mit einem Profil: Item-Eigenschaften, eine „und“-Gruppe mit zwei Mods, der daraus gebaute Suchtext.</figcaption></figure>
+<p class="fr">L'onglet <strong>Pierres</strong> de la fenêtre du programme contient vos profils de pierres de
+téléportation. Un profil dit ce qu'une pierre doit avoir. Trois choses en découlent : un <strong>texte de
+recherche</strong> pour la Réserve du jeu, le <strong>prix</strong> du profil sur le site d'échange, et les termes dans
+lesquels le <strong>prix en direct</strong> est demandé près de l'infobulle d'une pierre.</p>
+<figure><img src="window-waystones.png" width="780" height="775" alt="The Waystones tab: profile with tolerance, properties, one mod group, the search text." data-alt-en="The Waystones tab: profile with tolerance, properties, one mod group, the search text." data-alt-fr="L'onglet Pierres, en anglais : profil avec sa tolérance, propriétés, un groupe de mods, le texte de recherche." data-alt-ru="Русская вкладка «Путевые камни»: профиль, свойства, группа из двух модификаторов и строка поиска." data-src-en="window-waystones.png" data-src-ru="window-waystones-ru.png"><figcaption class="en">The Waystones tab with a profile: properties, one "and" group with two mods, the search text built from it.</figcaption>
+<figcaption class="ru">Вкладка «Путевые камни»: пример профиля с характеристиками, группой «и» из двух модификаторов и сформированной строкой поиска. Названия модификаторов остаются на языке клиента игры.</figcaption><figcaption class="de">Der Tab Waystones mit einem Profil: Item-Eigenschaften, eine „und“-Gruppe mit zwei Mods, der daraus gebaute Suchtext.</figcaption><figcaption class="fr">L'onglet Pierres avec un profil : les propriétés, un groupe « et » avec deux mods, et le texte de recherche qui en est tiré.</figcaption></figure>
 
 <h3><span class="en">Profiles</span>
-<span class="ru">Профили</span><span class="de">Profile</span></h3>
+<span class="ru">Профили</span><span class="de">Profile</span><span class="fr">Profils</span></h3>
 <ul class="en">
   <li>Pick a profile from the list, or type a new name into it to start one.</li>
   <li><strong>✓</strong> saves the profile (on its own, the other settings are not touched);
@@ -345,9 +443,20 @@ Worte, in denen der <strong>Live-Preis</strong> am Tooltip eines Waystones gefra
   viel Prozent, damit genug Angebote gefunden werden, und lässt einen Wert, der so viel unter einem
   Mindestwert liegt, noch als erfüllt gelten.</li>
 </ul>
+<ul class="fr">
+  <li>Choisissez un profil dans la liste, ou tapez-y un nouveau nom pour en commencer un.</li>
+  <li><strong>✓</strong> enregistre le profil (lui seul, sans toucher aux autres réglages) ;
+  <strong>Enregistrer</strong>, en bas, l'enregistre avec tout le reste. <strong>✕</strong> le supprime ; quand le
+  dernier s'en va, il reste un « default » vide.</li>
+  <li>Choisir un autre profil, ou <strong>Quitter</strong>, alors que celui qui est affiché a des changements non
+  enregistrés, pose la question : <em>Enregistrer</em>, <em>Abandonner</em> (retour à l'état enregistré) ou
+  <em>Annuler</em> (rester). Changer d'onglet ne demande rien ; les changements restent dans l'onglet.</li>
+  <li><strong>Tolérance %</strong>, sous la liste, abaisse d'autant les valeurs que demande le prix en direct, pour
+  trouver assez d'annonces, et compte comme atteinte une valeur qui manque un minimum de cet écart au plus.</li>
+</ul>
 
 <h3><span class="en">Properties</span>
-<span class="ru">Свойства</span><span class="de">Item-Eigenschaften</span></h3>
+<span class="ru">Свойства</span><span class="de">Item-Eigenschaften</span><span class="fr">Propriétés</span></h3>
 <p class="en">Item rarity, pack size, monster rarity, monster effectiveness and waystone drop chance are
 each "at least". Tier and revives take a range ("15 to 16"; one side may stay empty). Corrupted:
 any, yes or no. An empty field asks nothing.</p>
@@ -355,14 +464,19 @@ any, yes or no. An empty field asks nothing.</p>
 <p class="de">Item Rarity, Pack Size, Monster Rarity, Monster Effectiveness und Waystone Drop Chance gelten
 jeweils als „mindestens“. Stufe und Revives nehmen einen Bereich („15 bis 16“; eine Seite darf leer
 bleiben). Corrupted: egal, ja oder nein. Ein leeres Feld fragt nichts.</p>
+<p class="fr">Rareté des objets, taille des groupes, rareté des monstres, efficacité des monstres et chances de pierres
+veulent dire chacune « au moins ». Le palier et les résurrections prennent un intervalle (« 15 à 16 » ; un côté peut
+rester vide). Corrompue : peu importe, corrompue ou non corrompue. Un champ vide ne demande rien.</p>
 
 <h3><span class="en">Mods in groups</span>
-<span class="ru">Группы модификаторов</span><span class="de">Mods in Gruppen</span></h3>
+<span class="ru">Группы модификаторов</span><span class="de">Mods in Gruppen</span><span class="fr">Mods en groupes</span></h3>
 <p class="en">Mods stand in groups, as in the stat filters of the trade site. Each group has its kind in its
 head:</p>
 <p class="ru">Модификаторы объединяются в группы, как фильтры характеристик на торговой площадке. В заголовке группы выбирается правило:</p>
 <p class="de">Mods stehen in Gruppen, wie bei den Stat-Filtern der Trade-Seite. Jede Gruppe hat ihre Art im
 Kopf:</p>
+<p class="fr">Les mods sont rangés en groupes, comme dans les filtres du site d'échange. Chaque groupe porte sa sorte dans
+son en-tête :</p>
 <table class="en">
   <tr><th>Kind</th><th>The waystone must have</th></tr>
   <tr><td>and</td><td>every mod of the group, each at least its value</td></tr>
@@ -375,6 +489,12 @@ Kopf:</p>
   <tr><td>und</td><td>jeden Mod der Gruppe, jeden mindestens mit seinem Wert</td></tr>
   <tr><td>oder</td><td>mindestens einen Mod der Gruppe</td></tr>
   <tr><td>nicht</td><td>keinen der Mods der Gruppe (kein Wertfeld)</td></tr>
+</table>
+<table class="fr">
+  <tr><th>Sorte</th><th>La pierre doit avoir</th></tr>
+  <tr><td>et</td><td>chaque mod du groupe, chacun au moins à sa valeur</td></tr>
+  <tr><td>ou</td><td>au moins un mod du groupe</td></tr>
+  <tr><td>sans</td><td>aucun des mods du groupe (pas de champ de valeur)</td></tr>
 </table>
 <ul class="en">
   <li>All groups must hold at once. Group 1 is "and"; <strong>Add group</strong> puts an "or" group
@@ -398,6 +518,15 @@ Kopf:</p>
   auf einem Item); eine andere Gruppe darf ihn wieder nennen.</li>
   <li>Das Wertfeld: der kleinste Wert; leer zeigt es die Spanne, die der Mod würfelt.</li>
 </ul>
+<ul class="fr">
+  <li>Tous les groupes doivent être remplis ensemble. Le groupe 1 est « et » ; <strong>+ Groupe</strong> ajoute un
+  groupe « ou » juste après le sien, avec sa première ligne ; la sorte se change dans l'en-tête du groupe.</li>
+  <li><strong>+ Mod</strong> ajoute une ligne au groupe ; ✕ retire une ligne ou un groupe. Un groupe contient huit mods
+  au plus (une pierre en porte huit), quatre pour une tablette.</li>
+  <li>Taper dans une ligne réduit sa liste aux mods qui contiennent le texte. Un mod choisi dans un groupe n'y est pas
+  proposé une seconde fois (une ligne n'existe qu'une fois sur un objet) ; un autre groupe peut le reprendre.</li>
+  <li>Le champ de valeur : la valeur minimale ; vide, il montre l'intervalle dans lequel le mod est tiré.</li>
+</ul>
 <p class="en">Example: group 1 "and" with more Monster Life ≥ 20; group 2 "or" with Ailment Threshold ≥ 60
 and Stun Threshold ≥ 60; group 3 "not" with Ignited Ground. That is: more life, at least one of the
 two thresholds, and no ignited ground.</p>
@@ -405,21 +534,28 @@ two thresholds, and no ignited ground.</p>
 <p class="de">Beispiel: Gruppe 1 „und“ mit more Monster Life ≥ 20; Gruppe 2 „oder“ mit Ailment Threshold ≥ 60
 und Stun Threshold ≥ 60; Gruppe 3 „nicht“ mit Ignited Ground. Das heißt: mehr Leben, mindestens eine
 der beiden Schwellen, und kein entzündeter Boden.</p>
+<p class="fr">Exemple : groupe 1 « et » avec « Davantage de Vie des Monstres » ≥ 20 ; groupe 2 « ou » avec « Seuil
+d'Altération » ≥ 60 et « Seuil d'Étourdissement » ≥ 60 ; groupe 3 « sans » avec « Sol embrasé ». C'est-à-dire : plus de
+vie, au moins l'un des deux seuils, et pas de sol embrasé.</p>
 
 <h3><span class="en">Search text for the stash</span>
-<span class="ru">Строка поиска для сундука</span><span class="de">Suchtext für den Stash</span></h3>
+<span class="ru">Строка поиска для сундука</span><span class="de">Suchtext für den Stash</span><span class="fr">Texte de recherche pour la Réserve</span></h3>
 <p class="en"><strong>Copy</strong> puts it on the clipboard; paste it into the search box of a stash tab, and
 the waystones that match the profile light up. It is written in the words of your game client
-(English or German). The game's search box takes 250 characters; the counter under the text says
+(English, German or French). The game's search box takes 250 characters; the counter under the text says
 how many are used, and a text that is too long is marked.</p>
-<p class="ru">Нажмите <strong>«Копировать»</strong> и вставьте текст в поле поиска вкладки сундука: камни, соответствующие профилю, подсветятся. Строка формируется на языке клиента игры (английском или немецком). Поиск в игре допускает 250 символов; счётчик под строкой показывает использованное количество, слишком длинная строка отмечается.</p>
+<p class="ru">Нажмите <strong>«Копировать»</strong> и вставьте текст в поле поиска вкладки сундука: камни, соответствующие профилю, подсветятся. Строка формируется на языке клиента игры (английском, немецком или французском). Поиск в игре допускает 250 символов; счётчик под строкой показывает использованное количество, слишком длинная строка отмечается.</p>
 <p class="de"><strong>Kopieren</strong> legt ihn in die Zwischenablage; füge ihn in das Suchfeld eines Stash-Tabs
 ein, und die Waystones, die zum Profil passen, leuchten auf. Er steht in den Worten deines Spielclients
-(Englisch oder Deutsch). Das Suchfeld des Spiels nimmt 250 Zeichen; der Zähler unter dem Text sagt, wie
+(Englisch, Deutsch oder Französisch). Das Suchfeld des Spiels nimmt 250 Zeichen; der Zähler unter dem Text sagt, wie
 viele belegt sind, und ein zu langer Text wird markiert.</p>
+<p class="fr"><strong>Copier</strong> le met dans le presse-papiers ; collez-le dans le champ de recherche d'un onglet de la
+Réserve, et les pierres qui correspondent au profil s'illuminent. Il est écrit dans la langue du jeu ; tant que le
+programme est en français, il est donc en français et ne trouve rien dans un jeu en anglais. Le champ de recherche du
+jeu prend 250 caractères ; le compteur sous le texte dit combien sont utilisés, et un texte trop long est signalé.</p>
 
 <h3><span class="en">The profile's price</span>
-<span class="ru">Цена профиля</span><span class="de">Preis des Profils</span></h3>
+<span class="ru">Цена профиля</span><span class="de">Preis des Profils</span><span class="fr">Le prix du profil</span></h3>
 <p class="en"><strong>Refresh price</strong> asks the trade site of pathofexile.com for the cheapest waystone the
 profile describes; the answer shows the price, the number of listings and the time it was asked.
 Before that an Exalted Orb and "→ Refresh price" stand there: nothing is asked by itself (the
@@ -436,9 +572,16 @@ Ein abgefragter Preis bleibt beim Profil, solange das Programm läuft. Es zähle
 „inkl. Premium-Stash (online)“ in Einstellungen → Preise und Anzeige auch die von Verkäufern, die online sind;
 Verkäufer offline nie. Ab vier Angeboten zählt das zweitgünstigste, damit ein einzelner Preisdrücker
 nicht zählt.</p>
+<p class="fr"><strong>Voir le prix</strong> demande au site d'échange de pathofexile.com la pierre la moins chère que le profil
+décrit ; la réponse montre le prix, le nombre d'annonces et l'heure de la demande. Avant cela, il y a là un Orbe exalté
+et « → Voir le prix » : rien n'est demandé de soi-même (la limite du site d'échange est partagée avec le prix en direct
+dans le jeu). Un prix demandé est gardé pour le profil tant que le programme tourne. Comptent les offres en achat
+immédiat (Instant Buyout) et, avec « avec onglets premium (en ligne) » dans Réglages → Prix et affichage, aussi celles
+des vendeurs en ligne ; jamais celles des vendeurs hors ligne. À partir de quatre annonces, c'est la deuxième moins
+chère qui compte, pour qu'un seul prix faussé ne compte pas.</p>
 
 <h3><span class="en">Live price at the tooltip</span>
-<span class="ru">Цена у подсказки предмета</span><span class="de">Live-Preis am Tooltip</span></h3>
+<span class="ru">Цена у подсказки предмета</span><span class="de">Live-Preis am Tooltip</span><span class="fr">Prix en direct près de l'infobulle</span></h3>
 <p class="en">Switched on in Settings → Prices and display ("Live price from the trade site", one switch for waystones
 and tablets), the program reads the tooltip of the waystone under your mouse or cursor (in a stash
 tab, the inventory, anywhere) and writes its price at the right end of the title bar. The "Stash"
@@ -449,8 +592,12 @@ shows them.</p>
 Waystones und Tablets), liest das Programm den Tooltip des Waystones unter Maus oder Cursor (im Stash-Tab,
 im Inventar, überall) und schreibt seinen Preis rechts an die Titelleiste. Der Schalter „Truhe“ des
 Auto-Scans gilt auch für die Tooltips; ist er aus, zeigt <kbd>Alt</kbd>+<kbd>F</kbd> sie.</p>
-<figure><img src="waystone.png" width="900" height="435" alt="Waystone tooltip with its price at the right end of the title bar." data-alt-en="Waystone tooltip with its price at the right end of the title bar." data-alt-ru="Подсказка путевого камня с ценой в правой части заголовка."><figcaption class="en">A waystone's tooltip with its live price at the title bar.</figcaption>
-<figcaption class="ru">Подсказка путевого камня с ценой в заголовке.</figcaption><figcaption class="de">Der Tooltip eines Waystones mit seinem Live-Preis an der Titelleiste.</figcaption></figure>
+<p class="fr">Une fois activé dans Réglages → Prix et affichage (« Prix en direct du site d'échange », un seul réglage pour les
+pierres et les tablettes), le programme lit l'infobulle de la pierre sous la souris ou le curseur (dans un onglet de la
+Réserve, dans l'inventaire, partout) et écrit son prix au bout à droite de la barre de titre. La case « Réserve » du
+scan automatique vaut aussi pour les infobulles ; si elle est décochée, <kbd>Alt</kbd>+<kbd>F</kbd> les affiche.</p>
+<figure><img src="waystone.png" width="900" height="435" alt="Waystone tooltip with its price at the right end of the title bar." data-alt-en="Waystone tooltip with its price at the right end of the title bar." data-alt-fr="Infobulle d'une pierre de téléportation avec son prix au bout à droite de la barre de titre." data-alt-ru="Подсказка путевого камня с ценой в правой части заголовка."><figcaption class="en">A waystone's tooltip with its live price at the title bar.</figcaption>
+<figcaption class="ru">Подсказка путевого камня с ценой в заголовке.</figcaption><figcaption class="de">Der Tooltip eines Waystones mit seinem Live-Preis an der Titelleiste.</figcaption><figcaption class="fr">L'infobulle d'une pierre avec son prix en direct sur la barre de titre.</figcaption></figure>
 <table class="en">
   <tr><th>At the title bar</th><th>Meaning</th></tr>
   <tr><td>a price</td><td>The cheapest listing of a waystone like this one (counted as above).</td></tr>
@@ -465,6 +612,13 @@ Auto-Scans gilt auch für die Tooltips; ist er aus, zeigt <kbd>Alt</kbd>+<kbd>F<
   <tr><td><code>…</code></td><td>Die Trade-Seite wird gefragt.</td></tr>
   <tr><td><code>–</code></td><td>Kein Angebot. Nach einer Weile wird neu gefragt.</td></tr>
   <tr><td><code>⏳</code></td><td>Nicht gefragt: die Trade-Seite ist ausgelastet oder nicht erreichbar; die Statuszeile sagt, wann neu gefragt wird.</td></tr>
+</table>
+<table class="fr">
+  <tr><th>Sur la barre de titre</th><th>Ce que cela veut dire</th></tr>
+  <tr><td>un prix</td><td>L'annonce la moins chère pour une pierre comme celle-ci (comptée comme ci-dessus).</td></tr>
+  <tr><td><code>…</code></td><td>Le site d'échange est interrogé.</td></tr>
+  <tr><td><code>–</code></td><td>Aucune annonce. Redemandé après un moment.</td></tr>
+  <tr><td><code>⏳</code></td><td>Non demandé : le site d'échange est occupé ou inaccessible ; la ligne d'état dit dans combien de temps il sera de nouveau interrogé.</td></tr>
 </table>
 <p class="en">The price takes a moment: the trade site allows a few requests in ten seconds, and the program
 keeps under that. An answer is kept for ten minutes: the same waystone shown again within that time
@@ -481,9 +635,16 @@ Fehlerseite) wartet das Programm eine Minute, bevor es wieder fragt, nach jedem 
 so lange, höchstens zehn Minuten. <kbd>Alt</kbd>+<kbd>D</kbd> („Live-Preis erzwingen“) fragt den Waystone unter der Maus exakt so,
 wie er ist, an den Profilen vorbei, auch bei ausgeschaltetem Live-Preis. Konnte vom Tooltip nichts gelesen
 werden (kein Wert, kein Mod), wird nicht gefragt; die Statuszeile sagt „Tooltip-Text nicht gelesen“.</p>
+<p class="fr">Le prix prend un instant : le site d'échange n'accepte que quelques requêtes en dix secondes, et le programme reste
+en dessous. Une réponse est gardée dix minutes : la même pierre montrée de nouveau dans ce délai n'est pas redemandée.
+Après un échec du site (inaccessible, page d'erreur), le programme attend une minute avant de redemander, le double après
+chaque nouvel échec, dix minutes au plus. <kbd>Alt</kbd>+<kbd>D</kbd> (« Forcer le prix en direct ») demande la pierre sous
+la souris exactement telle qu'elle est, sans passer par les profils, même quand le prix en direct est désactivé. Si rien
+d'une infobulle n'a pu être lu (aucune valeur, aucun mod), aucun prix n'est demandé ; la ligne d'état dit « texte de
+l'infobulle non lu ».</p>
 
 <h3><span class="en">How the question is formed</span>
-<span class="ru">Как формируется запрос</span><span class="de">Wie die Frage entsteht</span></h3>
+<span class="ru">Как формируется запрос</span><span class="de">Wie die Frage entsteht</span><span class="fr">Comment la question est formée</span></h3>
 <p class="en">The <strong>profile</strong> says <em>what</em> is asked about, the <strong>waystone</strong> gives the numbers. With several
 profiles saved, the one the waystone has most in common with (the most conditions met; an "or" group
 counts as one; the one in use in the tab on a tie) sets the question: the properties and mods it
@@ -501,18 +662,30 @@ den der Waystone nicht hat, oder ein ausgeschlossener, den er hat, bleibt weg; d
 dieses Waystones, nicht der eines besseren. Ohne Profil, oder wenn vom Profil für diesen Waystone nichts
 übrig bleibt, wird er exakt gefragt, wie er ist, jeder Wert und jeder Mod; das findet weniger Angebote,
 und ein starker Waystone findet womöglich keines („–“).</p>
+<p class="fr">Le <strong>profil</strong> dit <em>ce qui</em> est demandé, la <strong>pierre</strong> donne les nombres. Avec plusieurs
+profils enregistrés, celui avec lequel la pierre a le plus en commun (le plus de conditions remplies ; un groupe « ou »
+compte pour une ; à égalité, celui qui est choisi dans l'onglet) forme la question : les propriétés et les mods qu'il
+nomme, chacun avec la valeur de la pierre, abaissée de la tolérance. Un mod voulu que la pierre n'a pas, ou un mod exclu
+qu'elle a, est laissé de côté : le prix est ainsi celui de cette pierre, pas d'une meilleure. Sans profil, ou quand rien
+du profil ne reste pour cette pierre, elle est demandée exactement telle qu'elle est, avec chaque valeur et chaque mod ;
+cela trouve moins d'annonces, et une pierre forte peut n'en trouver aucune (« – »).</p>
 
-<h3><span class="en">German game client</span>
-<span class="ru">Немецкий клиент игры</span><span class="de">Deutscher Spielclient</span></h3>
-<p class="en">Waystone and tablet tooltips are read in English and in German, with <kbd>Alt</kbd> held (the
-title in English) or without. In a German client the search text, the mod lists and the kinds of
-tablets in the program window are German; a profile keeps the English names of its mods and holds
-in both languages.</p>
-<p class="ru">Подсказки путевых камней и плиток читаются на английском и немецком — с зажатой <kbd>Alt</kbd> (английское название) или без неё. В немецком клиенте строки поиска, списки модификаторов и типы плиток в программе будут немецкими. Профиль сохраняет английские названия модификаторов и работает с обоими поддерживаемыми языками игры. Выбор RU в программе не меняет язык распознавания.</p>
-<p class="de">Waystone- und Tablet-Tooltips werden auf Englisch und auf Deutsch gelesen, mit gedrückter
-<kbd>Alt</kbd>-Taste (der Titel englisch) oder ohne. Im deutschen Client sind Suchtext, Mod-Listen und
-Tablet-Arten im Programmfenster deutsch; ein Profil behält die englischen Namen seiner Mods und gilt in
-beiden Sprachen.</p>
+<h3><span class="en">German or French game client</span>
+<span class="ru">Немецкий или французский клиент игры</span><span class="de">Deutscher oder französischer Spielclient</span><span class="fr">Client du jeu en allemand ou en français</span></h3>
+<p class="en">Waystone and tablet tooltips are read in English, German and French, with <kbd>Alt</kbd> held (the
+title in English) or without. In a German or French client the search text, the mod lists and the kinds of
+tablets in the program window are in its language; a profile keeps the English names of its mods and holds
+in every language.</p>
+<p class="ru">Подсказки путевых камней и плиток читаются на английском, немецком и французском — с зажатой <kbd>Alt</kbd> (английское название) или без неё. В немецком и французском клиенте строки поиска, списки модификаторов и типы плиток в программе будут на языке клиента. Профиль сохраняет английские названия модификаторов и работает со всеми поддерживаемыми языками игры. Выбор RU в программе не меняет язык распознавания.</p>
+<p class="de">Waystone- und Tablet-Tooltips werden auf Englisch, Deutsch und Französisch gelesen, mit gedrückter
+<kbd>Alt</kbd>-Taste (der Titel englisch) oder ohne. Im deutschen oder französischen Client sind Suchtext, Mod-Listen und
+Tablet-Arten im Programmfenster in dessen Sprache; ein Profil behält die englischen Namen seiner Mods und gilt in
+jeder Sprache.</p>
+<p class="fr">Les infobulles des pierres et des tablettes sont lues en anglais, en allemand ou en français, avec
+<kbd>Alt</kbd> maintenu (le titre est alors en anglais) ou sans. Le français est lu tant que le programme est en français
+ou que le jeu l'est ; les textes anglais sont alors reconnus aussi. Le texte de recherche, les listes de mods et les
+sortes de tablettes de la fenêtre du programme sont dans la langue du jeu ; un profil garde les noms anglais de ses mods
+et vaut dans toutes les langues.</p>
 
 <p class="en">Nothing is sent to the game for this: the tooltip is read from the picture like every other
 window. The trade site is asked without an account or session; a request holds the profile's or
@@ -521,9 +694,12 @@ the item's values and mods, nothing about you.</p>
 <p class="de">Dafür wird nichts ins Spiel gesendet: der Tooltip wird wie jedes andere Fenster aus dem Bild
 gelesen. Die Trade-Seite wird ohne Konto oder Sitzung gefragt; eine Anfrage enthält die Werte und Mods des
 Profils oder des Items, nichts über dich.</p>
+<p class="fr">Rien n'est envoyé au jeu pour cela : l'infobulle est lue sur l'image, comme toutes les autres fenêtres. Le site
+d'échange est interrogé sans compte ni session ; une requête contient les valeurs et les mods du profil ou de l'objet, rien
+sur vous.</p>
 
 <h2 id="tablets"><span class="en">Tablets</span>
-<span class="ru">Плитки</span><span class="de">Tablets</span></h2>
+<span class="ru">Плитки</span><span class="de">Tablets</span><span class="fr">Tablettes</span></h2>
 <p class="en">The <strong>Tablets</strong> tab works like the Waystones tab, with one profile per kind of tablet:
 pick the kind (Breach, Expedition, Delirium, Ritual, Irradiated, Overseer, Abyss, Temple) and the
 fields below belong to it. A kind with a profile is marked "●" in the list. ✓ saves the kind's
@@ -533,8 +709,12 @@ profile; ✕ clears its fields, and tablets of that kind are then asked for exac
 (Breach, Expedition, Delirium, Ritual, Irradiated, Overseer, Abyss, Temple), und die Felder darunter
 gehören zu ihr. Eine Art mit Profil ist in der Liste mit „●“ markiert. ✓ speichert das Profil der Art;
 ✕ leert ihre Felder, und Tablets dieser Art werden dann exakt gefragt, wie sie sind.</p>
-<figure><img src="window-tablets.png" width="780" height="775" alt="The Tablets tab: Overseer Tablet profile with uses left and an or group of two mods." data-alt-en="The Tablets tab: Overseer Tablet profile with uses left and an or group of two mods." data-alt-ru="Русская вкладка «Плитки»: профиль Overseer Tablet с применениями и группой «или»." data-src-en="window-tablets.png" data-src-ru="window-tablets-ru.png"><figcaption class="en">The Tablets tab: an Overseer Tablet profile with uses left and an "or" group.</figcaption>
-<figcaption class="ru">Вкладка «Плитки»: профиль Overseer Tablet с оставшимися применениями и группой «или». Типы плиток и модификаторы показаны на языке клиента игры.</figcaption><figcaption class="de">Der Tab Tablets: ein Profil für das Overseer Tablet mit Nutzungen und einer „oder“-Gruppe.</figcaption></figure>
+<p class="fr">L'onglet <strong>Tablettes</strong> marche comme l'onglet Pierres, avec un profil par sorte de tablette : choisissez
+la sorte (Brèche, Expédition, Délire, Rituel, irradiée, Superviseur, Abysse, Temple), et les champs au-dessous valent pour
+elle. Une sorte qui a un profil est marquée « ● » dans la liste. ✓ enregistre le profil de la sorte ; ✕ vide ses champs,
+et les tablettes de cette sorte sont alors demandées exactement telles qu'elles sont.</p>
+<figure><img src="window-tablets.png" width="780" height="775" alt="The Tablets tab: Overseer Tablet profile with uses left and an or group of two mods." data-alt-en="The Tablets tab: Overseer Tablet profile with uses left and an or group of two mods." data-alt-fr="L'onglet Tablettes, en anglais : profil pour la Tablette du Superviseur avec les utilisations restantes et un groupe « ou » de deux mods." data-alt-ru="Русская вкладка «Плитки»: профиль Overseer Tablet с применениями и группой «или»." data-src-en="window-tablets.png" data-src-ru="window-tablets-ru.png"><figcaption class="en">The Tablets tab: an Overseer Tablet profile with uses left and an "or" group.</figcaption>
+<figcaption class="ru">Вкладка «Плитки»: профиль Overseer Tablet с оставшимися применениями и группой «или». Типы плиток и модификаторы показаны на языке клиента игры.</figcaption><figcaption class="de">Der Tab Tablets: ein Profil für das Overseer Tablet mit Nutzungen und einer „oder“-Gruppe.</figcaption><figcaption class="fr">L'onglet Tablettes : un profil pour la Tablette du Superviseur, avec les utilisations restantes et un groupe « ou ».</figcaption></figure>
 <ul class="en">
   <li><strong>Uses left</strong> (under Properties): a tablet starts with 10 uses and loses one per map;
   the profile asks for at least this many.</li>
@@ -562,10 +742,23 @@ gehören zu ihr. Eine Art mit Profil ist in der Liste mit „●“ markiert. �
   <li>Auf einem Overseer Tablet lesen sich „an additional Essence“ (oder Shrine) und „# additional
   Essences“ (oder Shrines) bei 1 gleich; ein Profil, das eines davon nennt, fragt nach beiden.</li>
 </ul>
-<figure><img src="tablet.png" width="900" height="354" alt="Overseer Tablet tooltip with its price at the right end of the title bar." data-alt-en="Overseer Tablet tooltip with its price at the right end of the title bar." data-alt-ru="Подсказка Overseer Tablet с ценой в правой части заголовка."><figcaption class="en">An Overseer Tablet's tooltip with its live price.</figcaption>
-<figcaption class="ru">Подсказка Overseer Tablet с ценой.</figcaption><figcaption class="de">Der Tooltip eines Overseer Tablets mit seinem Live-Preis.</figcaption></figure>
+<ul class="fr">
+  <li><strong>Utilisations restantes</strong> (sous Propriétés) : une tablette commence avec 10 utilisations et en perd une
+  par carte ; le profil en demande au moins autant.</li>
+  <li><strong>Mods</strong> : les lignes que toute tablette peut porter et celles que seule cette sorte peut avoir, en groupes
+  comme pour les pierres, quatre par groupe au plus.</li>
+  <li><strong>Texte de recherche</strong> : la sorte par son nom, les utilisations, les mods.</li>
+  <li><strong>Prix</strong> : la tablette la moins chère de la sorte que le profil décrit (sans les uniques), demandée par
+  « Voir le prix », comptée comme pour les pierres.</li>
+  <li><strong>Prix en direct près de l'infobulle</strong> : comme pour les pierres ; la sorte de la tablette choisit le
+  profil, et une sorte sans profil est demandée exactement telle qu'est la tablette.</li>
+  <li>Sur une Tablette du Superviseur, « une Essence supplémentaire » (ou un Autel) et « # Essences supplémentaires » (ou
+  Autels) disent la même chose quand il y en a une ; un profil qui nomme l'une est demandé pour les deux.</li>
+</ul>
+<figure><img src="tablet.png" width="900" height="354" alt="Overseer Tablet tooltip with its price at the right end of the title bar." data-alt-en="Overseer Tablet tooltip with its price at the right end of the title bar." data-alt-fr="Infobulle d'une Tablette du Superviseur avec son prix au bout à droite de la barre de titre." data-alt-ru="Подсказка Overseer Tablet с ценой в правой части заголовка."><figcaption class="en">An Overseer Tablet's tooltip with its live price.</figcaption>
+<figcaption class="ru">Подсказка Overseer Tablet с ценой.</figcaption><figcaption class="de">Der Tooltip eines Overseer Tablets mit seinem Live-Preis.</figcaption><figcaption class="fr">L'infobulle d'une Tablette du Superviseur avec son prix en direct.</figcaption></figure>
 <h2 id="rumours"><span class="en">Island Rumours</span>
-<span class="ru">Слухи об островах</span><span class="de">Inselgerüchte</span></h2>
+<span class="ru">Слухи об островах</span><span class="de">Inselgerüchte</span><span class="fr">Rumeurs de l'île</span></h2>
 <p class="en">On the Atlas, the Island Rumours panel of an uncharted island lists the rumours of the island.
 poe2pricer shows a table beside the panel as soon as it has come to rest: for each rumour its
 island, its mods, the community tier (S+ to F) and a note. The ratings and notes come from Gnejs
@@ -577,8 +770,12 @@ zeigt neben dem Fenster eine Tabelle, sobald es zur Ruhe gekommen ist: je Gerüc
 Mods, die Community-Wertung (S+ bis F) und eine Notiz. Wertungen und Notizen kommen von Gnejs PoE
 Tools (Wertungen und Notizen von Jestra1220) und werden zur Laufzeit geladen; das
 Einstellungsfenster zeigt Quelle und Stand.</p>
-<figure><img src="rumours.png" width="900" height="429" alt="Island Rumours: the card beside the panel after two rolls." data-alt-en="Island Rumours: the card beside the panel after two rolls." data-alt-ru="Слухи об островах: ранг экспедиции и таблица слухов после двух обновлений."><figcaption class="en">Island Rumours: the card beside the panel after two rolls — expedition tier, the rumours with their tiers, a new one marked, a rotated one under the line.</figcaption>
-<figcaption class="ru">Слухи об островах после двух обновлений: ранг экспедиции, ранги слухов, отметка нового слуха и ранее увиденный слух под чертой.</figcaption><figcaption class="de">Inselgerüchte: die Karte neben dem Fenster nach zwei Würfen — Expeditionstier, die Gerüchte mit ihren Stufen, ein neues markiert, ein ausrotiertes unter dem Strich.</figcaption></figure>
+<p class="fr">Sur l'Atlas, le panneau des Rumeurs d'une île inexplorée énumère les rumeurs de cette île. Dès que le panneau est
+immobile, poe2pricer affiche un tableau à côté : pour chaque rumeur, son île, ses mods, le palier de la communauté (de S+ à F)
+et une note. Les paliers et les notes viennent de Gnejs PoE Tools (paliers et notes de Jestra1220), sont en anglais et sont
+chargés depuis Internet par le programme ; la fenêtre des réglages montre la source et la date de sa mise à jour.</p>
+<figure><img src="rumours.png" width="900" height="429" alt="Island Rumours: the card beside the panel after two rolls." data-alt-en="Island Rumours: the card beside the panel after two rolls." data-alt-fr="Rumeurs de l'île : le tableau à côté du panneau après deux tirages." data-alt-ru="Слухи об островах: ранг экспедиции и таблица слухов после двух обновлений."><figcaption class="en">Island Rumours: the card beside the panel after two rolls — expedition tier, the rumours with their tiers, a new one marked, a rotated one under the line.</figcaption>
+<figcaption class="ru">Слухи об островах после двух обновлений: ранг экспедиции, ранги слухов, отметка нового слуха и ранее увиденный слух под чертой.</figcaption><figcaption class="de">Inselgerüchte: die Karte neben dem Fenster nach zwei Würfen — Expeditionstier, die Gerüchte mit ihren Stufen, ein neues markiert, ein ausrotiertes unter dem Strich.</figcaption><figcaption class="fr">Rumeurs de l'île : le tableau à côté du panneau après deux tirages — le palier d'expédition, les rumeurs avec leurs paliers, une nouvelle marquée, une ancienne sous le trait.</figcaption></figure>
 <p class="en">The panel shows three rumours at a time; moving an item in the inventory rolls them anew, and
 the panel closes and opens again. poe2pricer recognises the island by the sea chart around its
 ship marker and collects the rumours over the rolls (opening the panel again without moving
@@ -611,6 +808,18 @@ oder zoomt oder zwischen Tastatur und Controller wechselt, lässt der Karte wom�
 Gemeinsames — der Atlas ist perspektivisch gezeichnet, eine verschobene Karte zeigt dieselbe Insel
 anders verzerrt —, und das Programm beginnt für dieselbe Insel eine neue Sammlung; Öffnen ohne
 Bewegen des Atlas wird immer erkannt.</p>
+<p class="fr">Le panneau montre trois rumeurs à la fois ; déplacer un objet de l'inventaire en tire d'autres, et le panneau se ferme
+et se rouvre. poe2pricer reconnaît l'île à la carte marine autour de son repère et rassemble les rumeurs d'un tirage à l'autre
+(rouvrir le panneau sans rien déplacer montre les trois mêmes et ne compte pas comme un tirage) : sous le tableau se trouve
+le <strong>palier d'expédition</strong> de l'île avec le nombre de rumeurs vues et de tirages, plus bas les rumeurs déjà vues que
+le panneau ne montre pas en ce moment, et une rumeur montrée pour la première fois sur cette île est marquée <em>nouveau</em>.
+Le palier d'expédition est la moyenne des paliers de toutes les rumeurs vues là (les vôtres comptent d'abord) ; affiché est le
+plus haut palier que cette moyenne atteint. Moins de trois rumeurs sur le panneau veut dire que l'île n'en a pas d'autres :
+<em>complet</em> ; avec trois, le tableau vous rappelle de déplacer un objet pour en voir d'autres. Ce qui est rassemblé dure
+tant que le programme tourne ; une île à retenir se marque dans le jeu. Une limite : faire glisser l'Atlas ou zoomer entre deux
+ouvertures, ou passer du clavier à la manette, peut laisser trop peu de carte en commun — l'Atlas est dessiné en perspective, et
+une carte déplacée montre la même île déformée autrement — et le programme recommence alors à zéro pour la même île ; rouvrir le
+panneau sans bouger l'Atlas est toujours reconnu.</p>
 <p class="en">The <strong>Rumours</strong> tab of the settings window lists the community table. There you
 can give a rumour your own tier and a note; your own tier overrides the community tier and is
 marked with * in the game. Rumours the table does not know can be added with "+ Add custom row".
@@ -622,11 +831,15 @@ du einem Gerücht eine eigene Wertung und eine Notiz geben; die eigene Wertung g
 Community-Wertung vor und ist im Spiel mit * markiert. Gerüchte, die die Tabelle nicht kennt,
 lassen sich mit „+ Eigene Zeile hinzufügen“ anlegen. Unter der Tabelle stehen die Gewichte der
 Stufen für das Expeditionstier (anfangs S+ 6 … F 1). Alles gilt nach <strong>Speichern</strong>.</p>
+<p class="fr">L'onglet <strong>Rumeurs</strong> de la fenêtre des réglages montre le tableau de la communauté. Vous pouvez y donner à
+une rumeur votre propre palier et une note ; votre palier remplace celui de la communauté et porte un * dans le jeu. Les rumeurs
+que le tableau ne connaît pas s'ajoutent avec « + Ajouter une ligne ». Sous le tableau se trouvent les poids des paliers pour le
+palier d'expédition (de S+ 6 à F 1 au départ). Tout est pris en compte à l'<strong>enregistrement</strong>.</p>
 
 <h2 id="settings"><span class="en">Settings</span>
-<span class="ru">Настройки</span><span class="de">Einstellungen</span></h2>
-<figure><img src="window-settings.png" width="780" height="775" alt="The Settings tab of the program window." data-alt-en="The Settings tab of the program window." data-alt-ru="Вкладка «Настройки» на русском языке." data-src-en="window-settings.png" data-src-ru="window-settings-ru.png"><figcaption class="en">The Settings tab.</figcaption>
-<figcaption class="ru">Вкладка «Настройки» с русским интерфейсом.</figcaption><figcaption class="de">Der Tab Einstellungen.</figcaption></figure>
+<span class="ru">Настройки</span><span class="de">Einstellungen</span><span class="fr">Réglages</span></h2>
+<figure><img src="window-settings.png" width="780" height="775" alt="The Settings tab of the program window." data-alt-en="The Settings tab of the program window." data-alt-fr="L'onglet Réglages de la fenêtre du programme, en anglais." data-alt-ru="Вкладка «Настройки» на русском языке." data-src-en="window-settings.png" data-src-ru="window-settings-ru.png"><figcaption class="en">The Settings tab.</figcaption>
+<figcaption class="ru">Вкладка «Настройки» с русским интерфейсом.</figcaption><figcaption class="de">Der Tab Einstellungen.</figcaption><figcaption class="fr">L'onglet Réglages.</figcaption></figure>
 <table class="en">
   <tr><th>Setting</th><th>What it does</th></tr>
   <tr><td>League</td><td>Which league's prices are shown. "Auto" follows the current league.</td></tr>
@@ -642,7 +855,7 @@ Stufen für das Expeditionstier (anfangs S+ 6 … F 1). Alles gilt nach <strong>
   <tr><td>Start with Windows</td><td>Starts poe2pricer in the tray when you sign in. Applied or removed on save.</td></tr>
   <tr><td>Check for updates</td><td>Asks github.com once at every start whether a newer version is out. Installed with the setup: the message names it; a click downloads and installs it and starts poe2pricer again, nothing happens without the click. Unpacked from a zip: the message leads to the download page.</td></tr>
   <tr><td>Game settings file</td><td>The game's options file (poe2_production_Config.ini). The program reads the Popup Size, the UI Text Size and the game language from it; normally it finds the file by itself.</td></tr>
-  <tr><td>Program language</td><td>English, German or Russian for the settings window and the messages (independent of the game language).</td></tr>
+  <tr><td>Program language</td><td>English, German, French or Russian for the settings window and the messages. In French the game is read in French too, whatever its settings file says; the other languages leave the game language alone.</td></tr>
 </table>
 <table class="ru settings-table">
   <tr><th>Настройка</th><th>Назначение</th></tr>
@@ -659,7 +872,7 @@ Stufen für das Expeditionstier (anfangs S+ 6 … F 1). Alles gilt nach <strong>
   <tr><td>Запускать с Windows</td><td>Запускает poe2pricer в трее при входе в Windows. Изменение применяется при сохранении.</td></tr>
   <tr><td>Проверять обновления</td><td>Один раз при запуске проверяет новую версию на github.com. Для установленной программы нажатие на уведомление скачивает и устанавливает обновление с перезапуском. Без нажатия обновление не устанавливается. Для ZIP-версии открывается страница загрузки.</td></tr>
   <tr><td>Файл настроек игры</td><td>Файл poe2_production_Config.ini. Из него читаются размер всплывающих окон (Popup Size), размер текста интерфейса (UI Text Size) и язык игры. Обычно программа находит его сама.</td></tr>
-  <tr><td>Язык программы</td><td>Английский, немецкий или русский для окна программы, сообщений и справки. Язык распознавания игры выбирается отдельно из настроек самого клиента; русский интерфейс не добавляет распознавание русского клиента.</td></tr>
+  <tr><td>Язык программы</td><td>Английский, немецкий, французский или русский для окна программы, сообщений и справки. Язык распознавания игры выбирается отдельно из настроек самого клиента (кроме французского: с ним и игра читается на французском); русский интерфейс не добавляет распознавание русского клиента.</td></tr>
 </table>
 <table class="de">
   <tr><th>Einstellung</th><th>Wirkung</th></tr>
@@ -676,16 +889,35 @@ Stufen für das Expeditionstier (anfangs S+ 6 … F 1). Alles gilt nach <strong>
   <tr><td>Mit Windows starten</td><td>Startet poe2pricer beim Anmelden im Tray. Wird beim Speichern gesetzt oder entfernt.</td></tr>
   <tr><td>Nach Updates suchen</td><td>Fragt bei jedem Start einmal bei github.com an, ob eine neuere Version da ist. Mit dem Setup installiert: die Meldung nennt sie; ein Klick lädt sie herunter, installiert sie und startet poe2pricer neu, ohne Klick geschieht nichts. Aus dem Zip entpackt: die Meldung führt zur Download-Seite.</td></tr>
   <tr><td>Datei der Spieleinstellungen</td><td>Die Optionsdatei des Spiels (poe2_production_Config.ini). Das Programm liest daraus Popup Size, UI Text Size und Spielsprache; normalerweise findet es die Datei selbst.</td></tr>
-  <tr><td>Sprache des Programms</td><td>Englisch, Deutsch oder Russisch für Einstellungsfenster und Meldungen (unabhängig von der Spielsprache).</td></tr>
+  <tr><td>Sprache des Programms</td><td>Englisch, Deutsch, Französisch oder Russisch für Einstellungsfenster und Meldungen. Auf Französisch wird auch das Spiel auf Französisch gelesen, was auch immer in seiner Einstellungsdatei steht; die anderen Sprachen ändern nichts an der Spielsprache.</td></tr>
+</table>
+<table class="fr">
+  <tr><th>Réglage</th><th>Ce qu'il fait</th></tr>
+  <tr><td>Ligue</td><td>La ligue dont les prix sont affichés. « Auto » suit la ligue actuelle.</td></tr>
+  <tr><td>Prix en</td><td>L'unité des prix sous un Orbe divin : Orbes exaltés (par défaut) ou Orbes du chaos, pour la fin d'une ligue, quand les exaltés ne valent plus grand-chose. À partir d'un Orbe divin, les prix sont toujours en Orbes divins.</td></tr>
+  <tr><td>Masquer les prix sous</td><td>Le seuil de prix, en Orbes exaltés, du chaos ou divins. Vaut pour les Faveurs, les récompenses des Vestiges (valeur de la ligne entière) et les onglets de la Réserve (prix par objet). Sans effet sur la marque du meilleur objet.</td></tr>
+  <tr><td>Ne capturer que la fenêtre du jeu</td><td>Activé (par défaut) : le jeu est lu dans sa propre fenêtre, et un logiciel d'enregistrement (application NVIDIA, OBS, Game Bar) peut enregistrer le bureau et montre les prix. Demande Windows 11 ; sous Windows 10, l'écran est lu. Désactivé : l'écran est lu et les prix restent hors de tout enregistrement, comme jusqu'à la version 1.2.0. Lire la fenêtre coûte aussi moins cher. Si la fenêtre ne donne pas d'image (ou une image noire alors que l'écran montre le jeu), le programme lit l'écran de lui-même et le dit dans la fenêtre.</td></tr>
+  <tr><td>Prix en direct du site d'échange</td><td>Donne le prix de la pierre ou de la tablette sous la souris ou le curseur, sur son infobulle (voir <a href="#waystones">Pierres de téléportation</a>). Un seul réglage pour les deux.</td></tr>
+  <tr><td>avec onglets premium (en ligne)</td><td>Les annonces qui comptent pour chaque prix de pierre et de tablette : par défaut, seulement l'achat immédiat (Instant Buyout) ; coché, aussi les objets des onglets premium dont le vendeur est en ligne. Les vendeurs hors ligne ne comptent jamais.</td></tr>
+  <tr><td>Raccourcis</td><td>« Afficher ou masquer », « Diagnostic » et « Forcer le prix en direct ». Cliquez sur un champ, puis appuyez sur la touche ou la combinaison. Les touches n'agissent que quand le jeu est au premier plan. Une touche « Forcer le prix en direct » qui est déjà l'une des deux autres est désactivée, avec un message.</td></tr>
+  <tr><td>Diagnostic étendu</td><td>Désactivé par défaut. Activé, le programme garde aussi des images des moments où il a décidé seul (pour l'instant : un nouveau tirage remarqué dans la fenêtre du Rituel, et une première lecture de cette fenêtre corrigée par une suivante), quelques-unes de chaque sorte, dans le dossier de diagnostic, pour un rapport de bug. Désactivé, seule la touche de diagnostic y écrit. Dans les deux cas, rien n'est envoyé.</td></tr>
+  <tr><td>Scan automatique</td><td>Les fenêtres qui affichent les prix d'elles-mêmes tant qu'elles sont ouvertes : Rituel, Expédition (Rumeurs), Expédition (Vestiges : prix et runes), Réserve (aussi les infobulles des pierres et des tablettes). Le raccourci les affiche toujours dans toutes.</td></tr>
+  <tr><td>Intervalles</td><td>Tous les combien le programme regarde le jeu, quand aucune fenêtre n'est affichée et quand il y en a une. Si le jeu saccade, augmentez les deux.</td></tr>
+  <tr><td>Démarrer avec Windows</td><td>Lance poe2pricer dans la zone de notification quand vous ouvrez votre session. Ajouté ou retiré à l'enregistrement.</td></tr>
+  <tr><td>Rechercher les mises à jour</td><td>Demande une fois à chaque démarrage à github.com s'il existe une version plus récente. Programme installé : le message la nomme ; un clic la télécharge, l'installe et relance poe2pricer, et rien ne se passe sans ce clic. Programme décompressé d'un zip : le message mène à la page de téléchargement.</td></tr>
+  <tr><td>Fichier de réglages du jeu</td><td>Le fichier d'options du jeu (poe2_production_Config.ini). Le programme y lit la taille des fenêtres contextuelles (Popup Size), la taille du texte (UI Text Size) et la langue du jeu ; normalement, il trouve le fichier de lui-même.</td></tr>
+  <tr><td>Langue du programme</td><td>Anglais, allemand, français ou russe pour la fenêtre des réglages et les messages. En français, le jeu est lu en français aussi, quoi que dise son fichier de réglages ; les autres langues ne changent rien à la langue dans laquelle le jeu est lu.</td></tr>
 </table>
 <p class="en">Closing the window minimises it to the tray; <strong>Exit</strong> quits the program. Settings
 are kept in <code>%LOCALAPPDATA%\poe2pricer</code>.</p>
 <p class="ru">Закрытие окна сворачивает программу в трей; кнопка <strong>«Выйти»</strong> завершает её работу. Настройки хранятся в <code>%LOCALAPPDATA%\poe2pricer</code>.</p>
 <p class="de">Schließen des Fensters minimiert es in den Tray; <strong>Beenden</strong> beendet das Programm.
 Einstellungen liegen in <code>%LOCALAPPDATA%\poe2pricer</code>.</p>
+<p class="fr">Fermer la fenêtre la réduit dans la zone de notification ; <strong>Quitter</strong> arrête le programme. Les réglages
+sont gardés dans <code>%LOCALAPPDATA%\poe2pricer</code>.</p>
 
 <h2 id="hotkeys"><span class="en">Hotkeys</span>
-<span class="ru">Горячие клавиши</span><span class="de">Tastenkürzel</span></h2>
+<span class="ru">Горячие клавиши</span><span class="de">Tastenkürzel</span><span class="fr">Raccourcis</span></h2>
 <table class="en">
   <tr><th>Key</th><th>Action</th></tr>
   <tr><td><kbd>Alt</kbd>+<kbd>F</kbd></td><td>Show or hide the prices for the window that is open in the game.</td></tr>
@@ -699,17 +931,25 @@ Einstellungen liegen in <code>%LOCALAPPDATA%\poe2pricer</code>.</p>
   <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td><td>Eine Diagnose (Screenshot und was das Programm daraus gemacht hat) nach <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code> speichern.</td></tr>
   <tr><td><kbd>Alt</kbd>+<kbd>D</kbd></td><td>„Live-Preis erzwingen“: am Tooltip eines Waystones oder Tablets seinen Preis exakt so fragen, wie es ist, jeder Wert und jeder Mod, an den Profilen vorbei, bis Maus oder Cursor es verlassen; auch bei ausgeschaltetem Live-Preis.</td></tr>
 </table>
+<table class="fr">
+  <tr><th>Touche</th><th>Action</th></tr>
+  <tr><td><kbd>Alt</kbd>+<kbd>F</kbd></td><td>Afficher ou masquer les prix de la fenêtre ouverte dans le jeu.</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td><td>Enregistrer un diagnostic (une capture d'écran et ce que le programme en a tiré) dans <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code>.</td></tr>
+  <tr><td><kbd>Alt</kbd>+<kbd>D</kbd></td><td>« Forcer le prix en direct » : près de l'infobulle d'une pierre ou d'une tablette, demander son prix exactement tel qu'est l'objet, avec chaque valeur et chaque mod, sans passer par les profils, jusqu'à ce que la souris ou le curseur le quitte ; même quand le prix en direct est désactivé.</td></tr>
+</table>
 <p class="en">All three keys can be changed in the settings window. They work only while the game is in the
 foreground.</p>
 <p class="ru">Все три сочетания можно изменить в настройках. Они работают только при активном окне игры.</p>
 <p class="de">Alle drei Tasten lassen sich im Einstellungsfenster ändern. Sie wirken nur, während das Spiel im
 Vordergrund ist.</p>
+<p class="fr">Les trois touches se changent dans la fenêtre des réglages. Elles n'agissent que quand le jeu est au premier
+plan.</p>
 
 <h2 id="trouble"><span class="en">Tips &amp; troubleshooting</span>
-<span class="ru">Советы и решение проблем</span><span class="de">Tipps &amp; Fehlersuche</span></h2>
+<span class="ru">Советы и решение проблем</span><span class="de">Tipps &amp; Fehlersuche</span><span class="fr">Conseils et dépannage</span></h2>
 <ul class="en">
   <li><strong>No prices appear.</strong> The window must be one of those above, the game in
-      English or German for the text windows. Waystone and tablet tooltips need the live price on
+      English, German or French for the text windows. Waystone and tablet tooltips need the live price on
       (Settings → Prices and display) and the "Stash" switch of the auto-scan, or <kbd>Alt</kbd>+<kbd>F</kbd>. Press
       <kbd>Alt</kbd>+<kbd>F</kbd> once. The log in <code>%LOCALAPPDATA%\poe2pricer\log.txt</code>
       says what the program saw; lines starting with "hidden:" name the reason.</li>
@@ -744,7 +984,7 @@ Vordergrund ist.</p>
       <code>dism.exe</code>, no scripts.</li>
 </ul>
 <ul class="ru">
-  <li><strong>Цены не появляются.</strong> Окно должно быть одним из описанных выше; для окон с распознаванием текста нужен английский или немецкий клиент игры. Для подсказок путевых камней и плиток включите цену с торговой площадки («Настройки → Цены и отображение») и автосканирование сундука либо нажмите <kbd>Alt</kbd>+<kbd>F</kbd>. В файле <code>%LOCALAPPDATA%\poe2pricer\log.txt</code> записано, что увидела программа; строки с <code>hidden:</code> называют причину скрытия.</li>
+  <li><strong>Цены не появляются.</strong> Окно должно быть одним из описанных выше; для окон с распознаванием текста нужен английский, немецкий или французский клиент игры. Для подсказок путевых камней и плиток включите цену с торговой площадки («Настройки → Цены и отображение») и автосканирование сундука либо нажмите <kbd>Alt</kbd>+<kbd>F</kbd>. В файле <code>%LOCALAPPDATA%\poe2pricer\log.txt</code> записано, что увидела программа; строки с <code>hidden:</code> называют причину скрытия.</li>
   <li><strong>Сочетание клавиш с Shift не работает в игре.</strong> Начиная с Path of Exile 2 1.0 клавиша Shift переводит ввод в поле поиска открытого окна. Выберите сочетание без Shift в разделе «Настройки → Горячие клавиши»; с версии 1.6.0 диагностика по умолчанию сохраняется сочетанием <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>.</li>
   <li><strong>Цены появляются с задержкой или игра подтормаживает.</strong> Увеличьте оба интервала в разделе «Настройки → Автосканирование» либо отключите ненужные типы окон. Сочетание <kbd>Alt</kbd>+<kbd>F</kbd> работает и при выключенном автосканировании. Одна проверка занимает около 2 мс при включённом захвате окна игры и около 8 мс при выключенном.</li>
   <li><strong>В записи нет цен или NVIDIA app не записывает рабочий стол.</strong> При включённом захвате окна игры (Windows 11) цены видны в записях. В Windows 10 или при выключенном захвате окна цены скрываются из снимков экрана; NVIDIA app воспринимает это как защищённое видео. Чтобы записывать только игру, отключите захват рабочего стола: Alt+Z → настройки → Video capture.</li>
@@ -756,7 +996,7 @@ Vordergrund ist.</p>
 </ul>
 <ul class="de">
   <li><strong>Es erscheinen keine Preise.</strong> Das Fenster muss eines der oben genannten sein, das
-      Spiel für die Textfenster auf Englisch oder Deutsch. Tooltips von Waystones und Tablets brauchen
+      Spiel für die Textfenster auf Englisch, Deutsch oder Französisch. Tooltips von Waystones und Tablets brauchen
       den eingeschalteten Live-Preis (Einstellungen → Preise und Anzeige) und den Schalter „Truhe“ des Auto-Scans,
       oder <kbd>Alt</kbd>+<kbd>F</kbd>.
       Einmal <kbd>Alt</kbd>+<kbd>F</kbd> drücken. Das Protokoll in
@@ -793,14 +1033,50 @@ Vordergrund ist.</p>
       signiert. Der Quelltext ist öffentlich; die Installation der Texterkennung läuft über Windows'
       eigenes <code>dism.exe</code>, ohne Skripte.</li>
 </ul>
+<ul class="fr">
+  <li><strong>Aucun prix n'apparaît.</strong> La fenêtre doit être l'une de celles décrites plus haut, et le jeu en
+      français ou en anglais pour les fenêtres lues comme du texte. Les infobulles des pierres et des
+      tablettes demandent le prix en direct (Réglages → Prix et affichage) et la case « Réserve » du scan automatique,
+      ou <kbd>Alt</kbd>+<kbd>F</kbd>. Appuyez une fois sur <kbd>Alt</kbd>+<kbd>F</kbd>. Le journal
+      <code>%LOCALAPPDATA%\poe2pricer\log.txt</code> dit ce que le programme a vu ; les lignes qui commencent par
+      « hidden: » donnent la raison.</li>
+  <li><strong>Un raccourci avec Maj ne marche pas dans le jeu.</strong> Depuis Path of Exile 2 1.0, Maj saute dans le
+      champ de recherche de la fenêtre ouverte. Choisissez une combinaison sans Maj dans Réglages → Raccourcis ; la
+      touche par défaut du diagnostic est <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> depuis la version 1.6.0.</li>
+  <li><strong>Les prix arrivent tard ou le jeu saccade.</strong> Augmentez les deux intervalles dans Réglages → Scan
+      automatique, ou décochez-y les fenêtres dont vous n'avez pas besoin ; <kbd>Alt</kbd>+<kbd>F</kbd> marche même si
+      toutes sont décochées. Un regard coûte environ 2 ms avec « Ne capturer que la fenêtre du jeu » et 8 ms sans.</li>
+  <li><strong>Un enregistrement ne montre pas les prix, ou l'application NVIDIA refuse d'enregistrer le
+      bureau.</strong> Avec « Ne capturer que la fenêtre du jeu » (Windows 11), les prix font partie de chaque
+      enregistrement. Sous Windows 10, ou sans ce réglage, ils sont cachés des captures, ce que l'application NVIDIA
+      traite comme une vidéo protégée : désactivez sa capture du bureau (Alt+Z → paramètres → capture vidéo) pour
+      n'enregistrer que le jeu.</li>
+  <li><strong>« poe2pricer a besoin de la reconnaissance de texte anglaise de Windows. »</strong> Laissez le programme
+      l'installer, ou installez-la vous-même : Paramètres Windows → Heure et langue → Langue et région → Ajouter une
+      langue → Anglais (États-Unis), en cochant la fonctionnalité facultative « Reconnaissance optique de caractères ».
+      Si Windows demande ensuite un redémarrage, passez par Paramètres → Windows Update → Redémarrer maintenant.</li>
+  <li><strong>La fenêtre des réglages a disparu.</strong> Elle est dans la zone de notification : cliquez sur l'icône de
+      poe2pricer, ou lancez de nouveau <code>poe2pricer.exe</code>, ce qui ramène la fenêtre du programme déjà ouvert au
+      premier plan.</li>
+  <li><strong>Pas de prix avec Ctrl maintenu.</strong> La comparaison du jeu (infobulles côte à côte) les dessine à
+      environ 85 % de leur taille, ce que le programme ne reconnaît pas. Relâchez d'abord Ctrl.</li>
+  <li><strong>Une pierre ou une tablette affiche « – ».</strong> Le site d'échange n'a pas d'annonce semblable ; une pierre
+      demandée exactement telle qu'elle est (aucun profil ne convient) en trouve rarement une. Un profil pour ces pierres
+      ne demande que ce qu'il nomme.</li>
+  <li><strong>Windows SmartScreen ou un antivirus vous met en garde.</strong> Le programme n'est pas signé. Son code
+      source est public ; l'installation de la reconnaissance de texte passe par <code>dism.exe</code>, l'outil de Windows,
+      sans aucun script.</li>
+</ul>
 
 <h2 id="thirdparty"><span class="en">Third-party tools and GGG</span>
-<span class="ru">Сторонние программы и GGG</span><span class="de">Drittprogramme und GGG</span></h2>
+<span class="ru">Сторонние программы и GGG</span><span class="de">Drittprogramme und GGG</span><span class="fr">Outils tiers et GGG</span></h2>
 <p class="en">poe2pricer is a third-party tool, and Grinding Gear Games approves none. What they have said about
 such tools, in their words:</p>
 <p class="ru">poe2pricer — сторонняя программа, а Grinding Gear Games не одобряет никакие сторонние программы. Вот что представители GGG сообщали о таких инструментах:</p>
 <p class="de">poe2pricer ist ein Drittprogramm, und Grinding Gear Games gibt keines frei. Was sie zu solchen
 Programmen gesagt haben, in ihren Worten (englisch, weil eine Übersetzung kein Zitat mehr wäre):</p>
+<p class="fr">poe2pricer est un outil tiers, et Grinding Gear Games n'en approuve aucun. Voici ce qu'ils ont dit de ces outils,
+traduit de l'anglais :</p>
 <ul class="en">
   <li>The policy, relayed by Bex_GGG in 2020: "You may not run programs that interact with the Path of Exile
   game client. It's okay to run things that are entirely external to the game."
@@ -834,9 +1110,24 @@ Programmen gesagt haben, in ihren Worten (englisch, weil eine Übersetzung kein 
   Klausel 7, verbieten das Verändern des Clients oder seiner Daten, "automated software or bots" in Bezug auf
   die Dienste und die Verbindung zu den Servern über etwas anderes als den Spiel-Client.</li>
 </ul>
+<ul class="fr">
+  <li>La règle, transmise par Bex_GGG en 2020 : « Vous ne pouvez pas utiliser de programmes qui interagissent avec le client
+  de Path of Exile. Vous pouvez utiliser des choses entièrement extérieures au jeu. »
+  (<a href="https://devtrackers.gg/pathofexile/p/cdea4d78-psa-waves-of-players-being-banned-for-use-of-third-party-tool-poe-overlay">source</a>,
+  une copie du fil de Reddit)</li>
+  <li>L'assistance, Sian_GGG, en novembre 2024 : « nous ne pouvons pas nous prononcer sur la légalité des outils tiers, car
+  nous ne sommes pas en mesure de vérifier entièrement et précisément comment ils marchent », avec le conseil d'éviter
+  « tout programme qui automatise ou fait plus d'une action par appui sur une touche ou par clic, ainsi que tout ce qui
+  interagit avec le client du jeu pour donner un avantage sur les autres joueurs ou fournir des informations qui ne sont
+  normalement pas visibles. » (<a href="https://www.pathofexile.com/forum/view-thread/3584808">source</a>)</li>
+  <li>Les <a href="https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy">conditions d'utilisation</a>, clause 7,
+  interdisent de modifier le client ou ses données, d'utiliser des « logiciels automatisés ou des bots » en rapport avec les
+  services, et de se connecter aux serveurs autrement que par le client du jeu.</li>
+</ul>
 <p class="en">Where poe2pricer stands to that, so you can judge for yourself:</p>
 <p class="ru">Как работает poe2pricer в контексте этих правил — чтобы вы могли оценить это самостоятельно:</p>
 <p class="de">Wo poe2pricer dazu steht, damit du selbst urteilen kannst:</p>
+<p class="fr">Où poe2pricer se situe par rapport à cela, pour que vous puissiez en juger vous-même :</p>
 <ul class="en">
   <li>It sends no input to the game: no key, no click, nothing on a timer. The "one action per key press" rule is
   about inputs, and this tool makes none, whether a scan runs by itself or on <kbd>Alt</kbd>+<kbd>F</kbd>.</li>
@@ -869,6 +1160,19 @@ Programmen gesagt haben, in ihren Worten (englisch, weil eine Übersetzung kein 
   <li>Es zeigt Preise von außerhalb des Spiels, wie jeder Preisprüfer. Das ist der Teil "information that isn't
   normally visible", und er gilt für alle gleichermaßen.</li>
 </ul>
+<ul class="fr">
+  <li>Il n'envoie aucune commande au jeu : pas de touche, pas de clic, rien à intervalles réguliers. La règle « une action par
+  appui » porte sur les commandes, et cet outil n'en envoie aucune, qu'un scan se fasse de lui-même ou avec
+  <kbd>Alt</kbd>+<kbd>F</kbd>.</li>
+  <li>Il lit l'image du jeu par le compositeur du bureau (Windows.Graphics.Capture) ou sur l'écran (GDI). Ni l'un ni l'autre
+  n'envoie de message au jeu, n'ouvre son processus ou ne lit sa mémoire.</li>
+  <li>Il ne se connecte jamais aux serveurs du jeu. Ses requêtes vont à poe.ninja, au site d'échange (dans les limites que le
+  site indique à chaque réponse, « 5 requêtes en 10 secondes » au moment où ceci est écrit, et après un refus seulement une
+  fois passée l'attente qu'il indique ; sous un User-Agent qui nomme le programme, sa version et son dépôt), à poecdn, aux
+  sources des rumeurs et à GitHub.</li>
+  <li>Il affiche des prix venus de l'extérieur du jeu, comme tous les outils de prix. C'est la partie « informations qui ne
+  sont normalement pas visibles », et elle vaut pour eux tous.</li>
+</ul>
 <p class="en">No one can promise that GGG keeps tolerating price overlays; the Terms let them act without notice.
 The one documented action against such a tool, in 2020, concerned a tool that flooded the trade site with
 millions of failed requests, not the reading of the screen. The switches for the scans and the hotkeys are in
@@ -879,9 +1183,13 @@ ein Vorgehen ohne Ankündigung. Der eine belegte Fall gegen ein solches Programm
 die Trade-Seite mit Millionen fehlgeschlagener Anfragen überflutete, nicht das Lesen des Bildschirms. Die
 Schalter für die Scans und die Tasten stehen in den Einstellungen, und das Programm sagt all das einmal, vor
 seinem ersten Start.</p>
+<p class="fr">Personne ne peut promettre que GGG tolérera toujours les outils qui affichent des prix ; les conditions leur
+permettent d'agir sans prévenir. La seule mesure connue contre un tel outil, en 2020, visait un outil qui inondait le site
+d'échange de millions de requêtes en échec, pas la lecture de l'écran. Les cases du scan et les raccourcis sont dans les
+réglages, et le programme dit tout cela une fois, avant son premier démarrage.</p>
 
 <h2 id="bug"><span class="en">Report a bug</span>
-<span class="ru">Сообщить об ошибке</span><span class="de">Fehler melden</span></h2>
+<span class="ru">Сообщить об ошибке</span><span class="de">Fehler melden</span><span class="fr">Signaler un bug</span></h2>
 <p class="en">Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> while the wrong price is on screen, then
 open an issue at <a href="https://github.com/saxe78/poe2pricer/issues">github.com/saxe78/poe2pricer/issues</a>
 with the files from <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code> and the relevant lines
@@ -891,10 +1199,16 @@ of <code>log.txt</code>. The diagnosis picture shows your game as it was at that
 dann ein Issue unter <a href="https://github.com/saxe78/poe2pricer/issues">github.com/saxe78/poe2pricer/issues</a>
 anlegen, mit den Dateien aus <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code> und den passenden
 Zeilen aus <code>log.txt</code>. Das Diagnosebild zeigt dein Spiel, wie es in dem Moment war; die Datei daneben enthält deine Einstellungen (ohne Dateipfade) und das Gelesene.</p>
+<p class="fr">Appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> pendant que le mauvais prix est à l'écran, puis ouvrez une issue
+sur <a href="https://github.com/saxe78/poe2pricer/issues">github.com/saxe78/poe2pricer/issues</a> avec les fichiers de
+<code>%LOCALAPPDATA%\poe2pricer\diagnostics</code> et les lignes concernées de <code>log.txt</code>. L'image du diagnostic
+montre votre jeu tel qu'il était à ce moment ; le fichier à côté contient vos réglages (sans les chemins de fichiers) et ce
+qui a été lu.</p>
 
 <p class="tagline foot en">poe2pricer is not affiliated with Grinding Gear Games or poe.ninja.</p>
 <p class="tagline foot ru">poe2pricer не связан с Grinding Gear Games или poe.ninja.</p>
 <p class="tagline foot de">poe2pricer steht in keiner Verbindung zu Grinding Gear Games oder poe.ninja.</p>
+<p class="tagline foot fr">poe2pricer n'est affilié ni à Grinding Gear Games ni à poe.ninja.</p>
 
 </div>
 <figure class="lightbox" id="lightbox" aria-hidden="true"><img src="" alt=""><figcaption></figcaption></figure>
@@ -922,18 +1236,18 @@ Zeilen aus <code>log.txt</code>. Das Diagnosebild zeigt dein Spiel, wie es in de
   })();
 </script>
 <script>
-  // The program passes ?lang=en/de/ru. Hash links and the browser language also work.
+  // The program passes ?lang=en/de/fr/ru. Hash links and the browser language also work.
   (function () {
     var root = document.documentElement;
     var buttons = document.querySelectorAll(".switch button");
-    var languages = ["en", "de", "ru"];
+    var languages = ["en", "de", "fr", "ru"];
     function known(lang) { return languages.indexOf(lang) !== -1; }
     function set(lang) {
       lang = known(lang) ? lang : "en";
       root.setAttribute("data-lang", lang);
       root.setAttribute("lang", lang);
-      document.title = { en: "poe2pricer — Guide", de: "poe2pricer — Anleitung", ru: "poe2pricer — Справка" }[lang];
-      document.querySelector(".switch").setAttribute("aria-label", { en: "Language", de: "Sprache", ru: "Язык" }[lang]);
+      document.title = { en: "poe2pricer — Guide", de: "poe2pricer — Anleitung", fr: "poe2pricer — Guide", ru: "poe2pricer — Справка" }[lang];
+      document.querySelector(".switch").setAttribute("aria-label", { en: "Language", de: "Sprache", fr: "Langue", ru: "Язык" }[lang]);
       document.getElementById("version-label").textContent = lang === "ru" ? "Версия" : "Version";
       for (var i = 0; i < buttons.length; i++)
         buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-set") === lang ? "true" : "false");
