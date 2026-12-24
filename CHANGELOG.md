@@ -1,15 +1,31 @@
 # Changelog
 
 All notable changes to poe2pricer, newest first. The release notes on GitHub say the same
-with more words: https://github.com/saxe78/poe2pricer/releases
+with more words: https://github.com/thomasfantou/poe2pricer/releases
 
-## Unreleased (this fork)
+Up to 1.6.1 these are the versions of the original by saxe78, https://github.com/saxe78/poe2pricer;
+from 1.6.2 on those of this fork, which has numbers of its own.
+
+## 1.6.2 — 2026-12-24
+
+The first release of this fork, made from 1.6.1 of the original.
 
 ### Added
+- GeForce NOW: the game is found in the GeForce NOW window, and the black bars around the stream
+  are left out.
+- Prices in the inventory, also beside a special stash tab, and the total of the open stash tab.
+- Prices in the War Spoils window of Conquerors of Wraeclast.
+- New items that poe.ninja has a price for are recognised without a new version.
+- Mod tiers S and A for waystones and tablets, with marks in the tooltip, and "Only search if a
+  group matches": fewer requests to the trade site, and a limit on all of them together.
+- Gear marks: with `Alt` held, the mods worth crafting on are marked at magic and rare gear.
 - French: the settings window, the messages and the help. With the window in French the game is
   read in French too: remnant list, waystone, tablet and gear tooltips, island rumours, and the
   search texts for the stash. An English game is still read, but the French search text finds
   nothing in it. Built from the texts the game publishes; not yet checked in a French game.
+
+### Changed
+- Updates are looked for at the releases of this fork.
 
 ## 1.6.1 — 2026-12-17
 

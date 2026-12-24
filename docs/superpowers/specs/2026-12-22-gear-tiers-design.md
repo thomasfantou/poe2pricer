@@ -212,7 +212,7 @@ changes.
 ## Constraints
 
 - Tests never use the network. The user's screenshots serve as test pictures, cut to the tooltip:
-  `C:\Users\Koko\Videos\Captures\Path of Exile 2 on GeForce NOW …`, boots `03_06_2026 19_05_57` without
+  their captures `Path of Exile 2 on GeForce NOW …`, boots `03_06_2026 19_05_57` without
   and `19_06_11` with Alt, wand `18_11_2026 16_42_04` without and `16_42_05` with Alt.
 - **Before the reading is called done: three new screenshots from the user with Alt held**, a magic
   weapon with % physical, a rare weapon with flat physical or the hybrid, and an amulet, with quality if

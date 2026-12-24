@@ -119,7 +119,7 @@
         "type": "Project",
         "dependencies": {
           "CommunityToolkit.Mvvm": "[8.4.2, )",
-          "Poe2Pricer.Core": "[1.6.1, )"
+          "Poe2Pricer.Core": "[1.6.2, )"
         }
       }
     },

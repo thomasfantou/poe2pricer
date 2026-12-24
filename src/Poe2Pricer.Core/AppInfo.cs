@@ -6,9 +6,10 @@ public static class AppInfo
 {
     // What changed in each version, on github.com; the version number in the window header
     // links to it (opens in the browser on a click, the program itself requests nothing).
-    public const string ChangelogPage = "https://github.com/saxe78/poe2pricer/blob/main/CHANGELOG.md";
+    public const string ChangelogPage = "https://github.com/thomasfantou/poe2pricer/blob/main/CHANGELOG.md";
 
-    // The repository: where a site operator who sees the program in a log finds its author.
+    // The repository of the original program: where a site operator who sees the program in a log
+    // finds who wrote it. The releases of this version are another one's (UpdateCheck.Repository).
     public const string Repository = "https://github.com/saxe78/poe2pricer";
 
     // How every request of the program introduces itself (poe.ninja, poecdn, the trade site,

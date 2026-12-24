@@ -9,7 +9,8 @@ namespace Poe2Pricer.Core.Market;
 // and version as its user agent and nothing else.
 public sealed class UpdateCheck : IDisposable
 {
-    public const string Repository = "saxe78/poe2pricer";
+    // This version's own, not the original's: that one has none of what was added here.
+    public const string Repository = "thomasfantou/poe2pricer";
     public const string RepositoryPage = "https://github.com/" + Repository;
     public const string ReleasesPage = RepositoryPage + "/releases";
 

@@ -14,8 +14,8 @@
 > - fewer requests to the trade site: mod tiers, "Only search if a group matches", and a
 >   limit on all requests together
 >
-> The [releases](https://github.com/saxe78/poe2pricer/releases) linked below are those of the
-> original and have none of this; for this version, [build it from source](#build-from-source).
+> The releases linked below are those of this version. The original has its own, without any of
+> this; the program looks for updates here, not there.
 
 Price overlay for Path of Exile 2. It reads the picture of the game window and writes prices
 from poe.ninja next to what it recognises. It presses no keys, clicks nothing and sends nothing
@@ -169,7 +169,7 @@ under 0.2 div, yellow under 1 div, orange from 1 div; the best item of a window 
 
 ## Download and install
 
-1. Download from the [Releases](https://github.com/saxe78/poe2pricer/releases) page, one of
+1. Download from the [Releases](https://github.com/thomasfantou/poe2pricer/releases) page, one of
    the files below. Every release is built by GitHub Actions from its tag; `SHA256SUMS.txt` in
    the release and the public log of the run name the checksum of each file.
    - `poe2pricer-app-win-Setup.exe`: installs for your user account, no administrator rights,

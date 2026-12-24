@@ -53,6 +53,8 @@ jobs:
           # OpenCvSharp's runtime package can bring an FFmpeg wrapper the program does not use.
           $ffmpeg = Get-ChildItem out -Recurse -File | Where-Object Name -match 'ffmpeg'
           if ($ffmpeg) { throw "FFmpeg wrapper in the publish: $($ffmpeg.FullName)" }
+          # The licences go with every copy of the program.
+          foreach ($folder in 'out/fd', 'out/sc') { Copy-Item LICENSE, THIRD_PARTY_NOTICES.md $folder -ErrorAction Stop }
 
       - name: Zips
         shell: pwsh
@@ -74,7 +76,7 @@ jobs:
           # packId not "poe2pricer": the setup installs to %LOCALAPPDATA%\<packId>, and that folder
           # holds the program's settings — an existing one would count as "already installed".
           vpk pack --packId poe2pricer-app --packVersion $env:VERSION --packDir out/sc --runtime win-x64 --channel win `
-            --mainExe poe2pricer.exe --packTitle poe2pricer --packAuthors saxe78 --icon assets/poe2pricer.ico `
+            --mainExe poe2pricer.exe --packTitle poe2pricer --packAuthors "saxe78, thomasfantou" --icon assets/poe2pricer.ico `
             --shortcuts StartMenuRoot --noPortable --outputDir installer
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Copy-Item installer/* dist/
